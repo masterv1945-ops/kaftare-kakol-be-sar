@@ -32,7 +32,7 @@ public class MainActivity extends Activity {
     private PermissionRequest pendingWebPerm;
     private GeolocationPermissions.Callback pendingGeo;
     private String pendingGeoOrigin;
-    private static final int RC_FILE = 11, RC_PERM = 12, RC_GEO = 13, RC_NOTIF = 14;
+    private static final int RC_FILE = 11, RC_PERM = 12, RC_GEO = 13, RC_NOTIF = 14, RC_ASK = 15;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -98,6 +98,7 @@ public class MainActivity extends Activity {
 
     @Override public void onRequestPermissionsResult(int rc, String[] perms, int[] res) {
         super.onRequestPermissionsResult(rc, perms, res);
+        if (rc == RC_ASK || rc == RC_NOTIF) web.evaluateJavascript("window.__permDone&&__permDone()", null);
         if (rc == RC_PERM && pendingWebPerm != null) {
             PermissionRequest r = pendingWebPerm; pendingWebPerm = null;
             List<String> ok = new ArrayList<>();
@@ -180,6 +181,22 @@ public class MainActivity extends Activity {
             }
         }
         @JavascriptInterface public boolean isApp() { return true; }
+        private String permName(String k) {
+            if ("mic".equals(k)) return Manifest.permission.RECORD_AUDIO;
+            if ("cam".equals(k)) return Manifest.permission.CAMERA;
+            if ("notif".equals(k)) return Build.VERSION.SDK_INT >= 33 ? Manifest.permission.POST_NOTIFICATIONS : null;
+            return null;
+        }
+        @JavascriptInterface public String perm(String k) {
+            String n = permName(k);
+            if (n == null) return "notif".equals(k) ? "granted" : "unsupported";
+            return checkSelfPermission(n) == PackageManager.PERMISSION_GRANTED ? "granted" : "prompt";
+        }
+        @JavascriptInterface public void askPerm(String k) {
+            final String n = permName(k);
+            if (n == null || checkSelfPermission(n) == PackageManager.PERMISSION_GRANTED) { runOnUiThread(() -> web.evaluateJavascript("window.__permDone&&__permDone()", null)); return; }
+            runOnUiThread(() -> requestPermissions(new String[]{n}, RC_ASK));
+        }
         @JavascriptInterface public void setSpeaker(boolean on) { runOnUiThread(() -> route(on)); }
     }
 }
