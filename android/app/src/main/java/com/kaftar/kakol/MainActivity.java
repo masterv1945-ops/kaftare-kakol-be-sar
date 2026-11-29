@@ -4,7 +4,8 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.Bitmap;
+import android.media.AudioDeviceInfo;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -126,8 +127,42 @@ public class MainActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); web.saveState(b); }
 
     @Override protected void onDestroy() {
+        audioStop();
         stopService(new Intent(this, CallService.class));
         super.onDestroy();
+    }
+
+    private int prevMode = AudioManager.MODE_NORMAL;
+    private boolean audioSet = false;
+
+    /** put the phone into "call" audio mode (otherwise the remote voice can come out of the earpiece at near-zero volume) */
+    private void audioStart() {
+        AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+        if (!audioSet) { prevMode = am.getMode(); audioSet = true; }
+        am.setMode(AudioManager.MODE_IN_COMMUNICATION);
+        try {
+            int max = am.getStreamMaxVolume(AudioManager.STREAM_VOICE_CALL);
+            if (am.getStreamVolume(AudioManager.STREAM_VOICE_CALL) < max * 0.7) am.setStreamVolume(AudioManager.STREAM_VOICE_CALL, (int) Math.round(max * 0.8), 0);
+        } catch (Exception ignored) {}
+        route(true);
+    }
+
+    private void audioStop() {
+        if (!audioSet) return;
+        AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+        try { if (Build.VERSION.SDK_INT >= 31) am.clearCommunicationDevice(); else am.setSpeakerphoneOn(false); } catch (Exception ignored) {}
+        am.setMode(prevMode); audioSet = false;
+    }
+
+    private void route(boolean speaker) {
+        AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+        try {
+            if (Build.VERSION.SDK_INT >= 31) {
+                int want = speaker ? AudioDeviceInfo.TYPE_BUILTIN_SPEAKER : AudioDeviceInfo.TYPE_BUILTIN_EARPIECE;
+                for (AudioDeviceInfo d : am.getAvailableCommunicationDevices()) if (d.getType() == want) { am.setCommunicationDevice(d); return; }
+            }
+            am.setSpeakerphoneOn(speaker);
+        } catch (Exception ignored) {}
     }
 
     class Bridge {
@@ -137,13 +172,14 @@ public class MainActivity extends Activity {
                 runOnUiThread(() -> {
                     if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
                         requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, RC_NOTIF);
-                    getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                    getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); audioStart();
                     try { if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i); } catch (Exception ignored) {}
                 });
             } else {
-                runOnUiThread(() -> { getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); stopService(new Intent(MainActivity.this, CallService.class)); });
+                runOnUiThread(() -> { audioStop(); getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); stopService(new Intent(MainActivity.this, CallService.class)); });
             }
         }
         @JavascriptInterface public boolean isApp() { return true; }
+        @JavascriptInterface public void setSpeaker(boolean on) { runOnUiThread(() -> route(on)); }
     }
 }
