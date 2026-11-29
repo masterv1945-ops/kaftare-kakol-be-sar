@@ -1264,7 +1264,7 @@ body,#side,.chat-h,.composer,.m,.row{transition-property:background-color,border
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۷۰" title="نسخه ۱٫۷۰">۱.۷۰</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۷۱" title="نسخه ۱٫۷۱">۱.۷۱</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1796,7 +1796,7 @@ function openSettings() {
     </div>
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
-      ${sw('sVer', 'نمایش نشان نسخه (۱.۷۰)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۱.۷۱)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3824,6 +3824,14 @@ async function startCall(kind) {
   const c = active(); if (!c || starting) return;
   if (call || incoming) return toast('یک تماس دیگر در جریان است');
   if (!window.RTCPeerConnection || !navigator.mediaDevices) return toast('مرورگر شما از تماس پشتیبانی نمی‌کند. سایت باید با https باز شود.');
+  if (c.type === 'group') {   // a call is already running in this group: join it instead of starting a second one
+    const { data: ex } = await sb.from('calls').select('*').eq('conversation_id', c.id).in('status', ['ringing', 'active']).order('started_at', { ascending: false }).limit(1);
+    const row = ex && ex[0];
+    if (row) {
+      const { data: ps } = await sb.from('call_participants').select('user_id').eq('call_id', row.id).is('left_at', null);
+      if (ps && ps.length) { toast('یک تماس گروهی در جریان است؛ به همان می‌پیوندید'); return joinCall(row); }
+    }
+  }
   starting = true;
   try {
     const stream = await getMedia(kind); if (!stream) return;
