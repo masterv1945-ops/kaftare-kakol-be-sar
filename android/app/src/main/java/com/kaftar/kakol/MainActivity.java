@@ -4,6 +4,21 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.PixelFormat;
+import android.hardware.display.DisplayManager;
+import android.hardware.display.VirtualDisplay;
+import android.media.Image;
+import android.media.ImageReader;
+import android.media.projection.MediaProjection;
+import android.media.projection.MediaProjectionManager;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.SystemClock;
+import android.util.Base64;
+import android.util.DisplayMetrics;
+import java.io.ByteArrayOutputStream;
+import java.util.concurrent.atomic.AtomicBoolean;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.net.Uri;
@@ -32,7 +47,7 @@ public class MainActivity extends Activity {
     private PermissionRequest pendingWebPerm;
     private GeolocationPermissions.Callback pendingGeo;
     private String pendingGeoOrigin;
-    private static final int RC_FILE = 11, RC_PERM = 12, RC_GEO = 13, RC_NOTIF = 14, RC_ASK = 15;
+    private static final int RC_FILE = 11, RC_PERM = 12, RC_GEO = 13, RC_NOTIF = 14, RC_ASK = 15, RC_SCREEN = 16;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -113,7 +128,91 @@ public class MainActivity extends Activity {
         }
     }
 
+    // ---------- screen sharing (Android WebView has no getDisplayMedia, so the frames are captured natively and sent to the page) ----------
+    private MediaProjection projection;
+    private VirtualDisplay vdisplay;
+    private ImageReader reader;
+    private HandlerThread scrThread;
+    private Handler scrHandler;
+    private final AtomicBoolean evalBusy = new AtomicBoolean(false);
+    private long lastFrame = 0;
+    private boolean wantVideo = false;
+
+    private void startScreenFlow() {
+        MediaProjectionManager mpm = (MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE);
+        try { startActivityForResult(mpm.createScreenCaptureIntent(), RC_SCREEN); }
+        catch (Exception e) { js("window.__scrDenied&&__scrDenied()"); }
+    }
+
+    private void js(String code) { web.post(() -> web.evaluateJavascript(code, null)); }
+
+    private void beginCapture(int resultCode, Intent data) {
+        try {
+            MediaProjectionManager mpm = (MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE);
+            projection = mpm.getMediaProjection(resultCode, data);
+            scrThread = new HandlerThread("kk-screen"); scrThread.start(); scrHandler = new Handler(scrThread.getLooper());
+            projection.registerCallback(new MediaProjection.Callback() {
+                @Override public void onStop() { runOnUiThread(() -> { stopCapture(); js("window.__scrEnded&&__scrEnded()"); }); }
+            }, scrHandler);
+            DisplayMetrics dm = getResources().getDisplayMetrics();
+            float sc = Math.min(1f, 960f / Math.max(dm.widthPixels, dm.heightPixels));
+            final int cw = Math.max(2, Math.round(dm.widthPixels * sc) & ~1), ch = Math.max(2, Math.round(dm.heightPixels * sc) & ~1);
+            reader = ImageReader.newInstance(cw, ch, PixelFormat.RGBA_8888, 2);
+            vdisplay = projection.createVirtualDisplay("kk-screen", cw, ch, dm.densityDpi, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, reader.getSurface(), null, scrHandler);
+            reader.setOnImageAvailableListener(r -> {
+                Image img = null;
+                try {
+                    img = r.acquireLatestImage();
+                    if (img == null) return;
+                    long now = SystemClock.uptimeMillis();
+                    if (now - lastFrame < 110 || evalBusy.get()) return;
+                    lastFrame = now;
+                    Image.Plane p = img.getPlanes()[0];
+                    int rowPad = p.getRowStride() - p.getPixelStride() * cw;
+                    Bitmap bmp = Bitmap.createBitmap(cw + rowPad / p.getPixelStride(), ch, Bitmap.Config.ARGB_8888);
+                    bmp.copyPixelsFromBuffer(p.getBuffer());
+                    Bitmap crop = rowPad == 0 ? bmp : Bitmap.createBitmap(bmp, 0, 0, cw, ch);
+                    ByteArrayOutputStream bo = new ByteArrayOutputStream(60000);
+                    crop.compress(Bitmap.CompressFormat.JPEG, 55, bo);
+                    if (crop != bmp) crop.recycle();
+                    bmp.recycle();
+                    final String b64 = Base64.encodeToString(bo.toByteArray(), Base64.NO_WRAP);
+                    evalBusy.set(true);
+                    web.post(() -> web.evaluateJavascript("window.__scrFrame&&__scrFrame('" + b64 + "')", v -> evalBusy.set(false)));
+                } catch (Exception ignored) {
+                } finally { if (img != null) img.close(); }
+            }, scrHandler);
+        } catch (Exception e) {
+            stopCapture();
+            js("window.__scrDenied&&__scrDenied()");
+        }
+    }
+
+    private void stopCapture() { stopCapture(true); }
+
+    private void stopCapture(boolean restartSvc) {
+        boolean was = projection != null || vdisplay != null;
+        try { if (reader != null) reader.setOnImageAvailableListener(null, null); } catch (Exception ignored) {}
+        try { if (vdisplay != null) vdisplay.release(); } catch (Exception ignored) {}
+        try { if (reader != null) reader.close(); } catch (Exception ignored) {}
+        try { if (projection != null) projection.stop(); } catch (Exception ignored) {}
+        try { if (scrThread != null) scrThread.quitSafely(); } catch (Exception ignored) {}
+        vdisplay = null; reader = null; projection = null; scrThread = null; scrHandler = null; evalBusy.set(false);
+        // go back to a microphone-only foreground service
+        Intent i = new Intent(this, CallService.class).putExtra("video", wantVideo);
+        try { if (restartSvc && was && audioSet) { if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i); } } catch (Exception ignored) {}
+    }
+
     @Override protected void onActivityResult(int rc, int result, Intent data) {
+        if (rc == RC_SCREEN) {
+            if (result == RESULT_OK && data != null) {
+                final Intent d = data; final int res = result;
+                Intent i = new Intent(this, CallService.class).putExtra("video", wantVideo).putExtra("screen", true);
+                try { if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i); } catch (Exception ignored) {}
+                web.postDelayed(() -> beginCapture(res, d), 500);
+            } else js("window.__scrDenied&&__scrDenied()");
+            return;
+        }
         if (rc == RC_FILE && fileCb != null) {
             fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result, data));
             fileCb = null;
@@ -168,6 +267,7 @@ public class MainActivity extends Activity {
 
     class Bridge {
         @JavascriptInterface public void callState(boolean on, boolean video) {
+            wantVideo = video;
             Intent i = new Intent(MainActivity.this, CallService.class).putExtra("video", video);
             if (on) {
                 runOnUiThread(() -> {
@@ -177,7 +277,7 @@ public class MainActivity extends Activity {
                     try { if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i); } catch (Exception ignored) {}
                 });
             } else {
-                runOnUiThread(() -> { audioStop(); getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); stopService(new Intent(MainActivity.this, CallService.class)); });
+                runOnUiThread(() -> { stopCapture(false); audioStop(); getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); stopService(new Intent(MainActivity.this, CallService.class)); });
             }
         }
         @JavascriptInterface public boolean isApp() { return true; }
@@ -197,6 +297,8 @@ public class MainActivity extends Activity {
             if (n == null || checkSelfPermission(n) == PackageManager.PERMISSION_GRANTED) { runOnUiThread(() -> web.evaluateJavascript("window.__permDone&&__permDone()", null)); return; }
             runOnUiThread(() -> requestPermissions(new String[]{n}, RC_ASK));
         }
+        @JavascriptInterface public void startScreen() { runOnUiThread(MainActivity.this::startScreenFlow); }
+        @JavascriptInterface public void stopScreen() { runOnUiThread(MainActivity.this::stopCapture); }
         @JavascriptInterface public void setSpeaker(boolean on) { runOnUiThread(() -> route(on)); }
     }
 }

@@ -1264,7 +1264,7 @@ body,#side,.chat-h,.composer,.m,.row{transition-property:background-color,border
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۷۲" title="نسخه ۱٫۷۲">۱.۷۲</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۷۳" title="نسخه ۱٫۷۳">۱.۷۳</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1796,7 +1796,7 @@ function openSettings() {
     </div>
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
-      ${sw('sVer', 'نمایش نشان نسخه (۱.۷۲)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۱.۷۳)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3120,7 +3120,7 @@ function showGuide(force) {
     ['📞', 'وسط تماس با دکمه‌ی فلش پایین، تماس را کوچک کنید و در پیام‌رسان بگردید. در تماس تصویری دکمه‌ی پنجره‌ی شناور، تصویر را روی برنامه‌های دیگر نگه می‌دارد.'],
     ['📶', 'اینترنت ضعیف است؟ تماس صوتی پایدارتر از تصویری است؛ سایت هم خودش کیفیت را کم می‌کند و دوباره تلاش می‌کند.'],
     ['🔋', 'برای اینکه تماس در پس‌زمینه قطع نشود، در تنظیمات گوشی صرفه‌جویی باتری مرورگر را روی «بدون محدودیت» بگذارید.'],
-    ['🖥️', 'اشتراک صفحه (با صدای سیستم) فقط روی کامپیوتر و با Chrome یا Edge کار می‌کند.'],
+    ['🖥️', 'اشتراک صفحه (با صدای سیستم) روی کامپیوتر با Chrome یا Edge کار می‌کند؛ در برنامه‌ی اندروید هم صفحه (بدون صدای سیستم) به اشتراک گذاشته می‌شود.'],
     ['🔄', 'اگر نسخه‌ی تازه نیامد، صفحه را با رفرش کامل (یا پاک کردن حافظه‌ی مرورگر) دوباره باز کنید.'],
   ];
   openModal(`<div class="card guide" role="dialog" aria-label="راهنما و دسترسی‌ها">
@@ -4201,6 +4201,31 @@ function applyShare(pc, reneg) {   // put the shared screen (and mixed audio) on
   setVideoQuality(pc, 0);
   return need;
 }
+
+/* ---- Android app: Android WebView has no getDisplayMedia, so the app captures the screen natively and streams JPEG frames here ---- */
+if (window.KKNative && KKNative.startScreen && navigator.mediaDevices && !navigator.mediaDevices.getDisplayMedia) {
+  navigator.mediaDevices.getDisplayMedia = () => new Promise((resolve, reject) => {
+    let stream = null, gen = null, writer = null, cv = null, g = null, busy = false;
+    const useGen = typeof MediaStreamTrackGenerator === 'function' && typeof VideoFrame === 'function';
+    if (useGen) { gen = new MediaStreamTrackGenerator({ kind: 'video' }); writer = gen.writable.getWriter(); stream = new MediaStream([gen]); }
+    else { cv = document.createElement('canvas'); cv.width = 640; cv.height = 360; g = cv.getContext('2d'); stream = cv.captureStream(10); }
+    let first = true, ts = 0;
+    window.__scrFrame = async b64 => {
+      if (busy) return; busy = true;
+      try {
+        const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+        const bmp = await createImageBitmap(new Blob([u], { type: 'image/jpeg' }));
+        if (useGen) { const f = new VideoFrame(bmp, { timestamp: (ts += 100000) }); await writer.write(f); f.close(); }
+        else { if (cv.width !== bmp.width || cv.height !== bmp.height) { cv.width = bmp.width; cv.height = bmp.height; } g.drawImage(bmp, 0, 0); }
+        bmp.close && bmp.close();
+        if (first) { first = false; resolve(stream); }
+      } catch (_) {} finally { busy = false; }
+    };
+    window.__scrEnded = () => { const tr = stream.getVideoTracks()[0]; if (tr) { try { tr.stop(); } catch (_) {} tr.dispatchEvent(new Event('ended')); } };
+    window.__scrDenied = () => { reject(Object.assign(new Error('denied'), { name: 'NotAllowedError' })); };
+    KKNative.startScreen();
+  });
+}
 async function startShare() {
   if (!call || call.share) return;
   if (!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia)) { toast('این مرورگر یا گوشی اشتراک صفحه را پشتیبانی نمی‌کند؛ از Chrome یا Edge روی کامپیوتر استفاده کنید', 5000); return; }
@@ -4224,7 +4249,7 @@ async function startShare() {
       if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       sh.ctx = ctx; sh.mixTrack = dest.stream.getAudioTracks()[0];
     } catch (_) {}
-  } else toast('صدای سیستم همراه صفحه نبود (هنگام انتخاب، گزینهٔ «Share audio» را بزنید)');
+  } else if (!window.KKNative) toast('صدای سیستم همراه صفحه نبود (هنگام انتخاب، گزینهٔ «Share audio» را بزنید)');
   call.share = sh;
   track.addEventListener('ended', () => { if (call && call.share === sh) stopShare(); });
   call.peers.forEach(peer => { if (peer.pc && applyShare(peer.pc, true) && peer.descSent) sendOffer(peer, 'reneg').catch(e => diag('share: ' + (e && e.message || e))); });
@@ -4234,6 +4259,7 @@ async function startShare() {
 }
 function stopShare() {
   const c = call; if (!c || !c.share) return;
+  try { if (window.KKNative && KKNative.stopScreen) KKNative.stopScreen(); } catch (_) {}
   const sh = c.share; c.share = null;
   const cam = c.stream.getVideoTracks()[0], mic = c.stream.getAudioTracks()[0];
   c.peers.forEach(peer => {

@@ -32,6 +32,7 @@ public class CallService extends Service {
             if (Build.VERSION.SDK_INT >= 29) {
                 int type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
                 if (intent != null && intent.getBooleanExtra("video", false)) type |= ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA;
+                if (intent != null && intent.getBooleanExtra("screen", false)) type |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION;
                 startForeground(7, b.build(), type);
             } else startForeground(7, b.build());
         } catch (Exception e) { stopSelf(); return START_NOT_STICKY; }
