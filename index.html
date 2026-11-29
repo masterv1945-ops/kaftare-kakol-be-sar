@@ -1181,6 +1181,8 @@ body,#side,.chat-h,.composer,.m,.row{transition-property:background-color,border
 #lockOv .lk{width:min(320px,100%);text-align:center;display:flex;flex-direction:column;gap:10px}
 #lockOv input{text-align:center;font-size:26px;letter-spacing:.4em;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .archrow .si{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+
+.tk.part{opacity:.85}
 </style>
 </head>
 <body>
@@ -1262,7 +1264,7 @@ body,#side,.chat-h,.composer,.m,.row{transition-property:background-color,border
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۶۹" title="نسخه ۱٫۶۹">۱.۶۹</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۷۰" title="نسخه ۱٫۷۰">۱.۷۰</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1794,7 +1796,7 @@ function openSettings() {
     </div>
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
-      ${sw('sVer', 'نمایش نشان نسخه (۱.۶۹)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۱.۷۰)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -1900,6 +1902,7 @@ async function loadConvs() {
     const mem = (ms.data || []).filter(m => m.conversation_id === c.id);
     const o = mem.find(m => m.user_id !== me.id);
     if (c.type === 'direct' && o) readBy[c.id] = o.last_read_at;
+    else if (c.type !== 'direct') readBy[c.id] = mem.filter(m => m.user_id !== me.id).map(m => m.last_read_at || '');
     return {
       ...c,
       members: mem.map(m => m.user_id),
@@ -1915,10 +1918,10 @@ let refT;
 function refreshConvs() {
   clearTimeout(refT);
   refT = setTimeout(async () => {
-    const rb = activeId ? readBy[activeId] : null;
+    const rb = activeId ? JSON.stringify(readBy[activeId] || null) : null;
     await loadConvs();
     if (activeId && !active()) { activeId = null; renderMain(); }
-    else { renderHeader(); if (activeId && readBy[activeId] !== rb) refreshTicks(); }
+    else { renderHeader(); if (activeId && JSON.stringify(readBy[activeId] || null) !== rb) refreshTicks(); }
   }, 250);
 }
 const isMuted = c => c.mine && c.mine.muted_until && new Date(c.mine.muted_until) > new Date();
@@ -2359,6 +2362,11 @@ function tickHtml(m, c) {
   if (c.type === 'direct' && settings.read_receipts) {
     const r = readBy[c.id];
     return r && new Date(r) >= new Date(m.created_at) ? '<span class="tk read">✓✓</span>' : '<span class="tk">✓</span>';
+  }
+  if (c.type !== 'direct' && settings.read_receipts && Array.isArray(readBy[c.id]) && readBy[c.id].length) {
+    const t = new Date(m.created_at), seen = readBy[c.id].filter(r => r && new Date(r) >= t).length;
+    if (seen === readBy[c.id].length) return '<span class="tk read">✓✓</span>';
+    if (seen > 0) return '<span class="tk part">✓✓</span>';
   }
   return '<span class="tk">✓</span>';
 }
