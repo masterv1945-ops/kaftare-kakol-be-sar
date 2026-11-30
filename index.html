@@ -1286,7 +1286,7 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۷۹" title="نسخه ۱٫۷۹">۱.۷۹</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۸۰" title="نسخه ۱٫۸۰">۱.۸۰</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1820,7 +1820,7 @@ function openSettings() {
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۱.۷۹)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۱.۸۰)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2120,7 +2120,7 @@ $('#newGroup').onclick = () => {
 
 /* ================= context menu / long press ================= */
 function showCtx(x, y, reacts, items) {
-  const m = $('#ctx');
+  const m = $('#ctx'); m._opener = lastBtn;
   m.innerHTML = (reacts ? `<div class="cr">${reacts.map(e => `<button type="button" data-ce="${e}">${e}</button>`).join('')}</div>` : '') +
     items.map((it, i) => `<button type="button" class="ci" data-ci="${i}">${it[0]}</button>`).join('');
   m.hidden = false;
@@ -2136,7 +2136,20 @@ $('#ctx').addEventListener('click', e => {
   if (ce && m._react) { const f = m._react, em = ce.dataset.ce; hideCtx(); f(em); }
   if (ci && m._items) { const f = m._items[+ci.dataset.ci][1]; hideCtx(); f(); }
 });
-addEventListener('mousedown', e => { if (!$('#ctx').hidden && !e.target.closest('#ctx')) hideCtx(); });
+let lastBtn = null, swallowBtn = null;
+addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('button');
+  if (swallowBtn && b === swallowBtn) { swallowBtn = null; e.stopImmediatePropagation(); e.preventDefault(); return; }
+  swallowBtn = null; lastBtn = b;
+}, true);
+addEventListener('mousedown', e => {
+  const m = $('#ctx');
+  if (!m.hidden && !e.target.closest('#ctx')) {
+    const b = e.target.closest('button');
+    if (b && b === m._opener) { swallowBtn = b; setTimeout(() => { swallowBtn = null; }, 700); }
+    hideCtx();
+  }
+}, true);
 addEventListener('scroll', hideCtx, true);
 function bindLongPress(root, sel, fn) {
   let t = null, sx = 0, sy = 0;
