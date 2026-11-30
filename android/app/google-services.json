@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "433391797101",
+    "project_id": "kaftar-kakol-be-sar",
+    "storage_bucket": "kaftar-kakol-be-sar.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:433391797101:android:f12b9e38964829a879d064",
+        "android_client_info": {
+          "package_name": "com.kaftar.kakol"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDznkDDC0ZlN5495jN0i5lYAgNZmr3IGvQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

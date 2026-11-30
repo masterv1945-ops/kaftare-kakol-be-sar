@@ -51,6 +51,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        try { com.google.firebase.messaging.FirebaseMessaging.getInstance().getToken().addOnSuccessListener(t -> getSharedPreferences("kk", MODE_PRIVATE).edit().putString("fcm", t).apply()); } catch (Throwable ignored) {}
         web = new WebView(this);
         setContentView(web);
         WebSettings s = web.getSettings();
@@ -281,6 +282,8 @@ public class MainActivity extends Activity {
             }
         }
         @JavascriptInterface public boolean isApp() { return true; }
+        @JavascriptInterface public String pushToken() { return getSharedPreferences("kk", MODE_PRIVATE).getString("fcm", ""); }
+        @JavascriptInterface public void clearNotifs() { try { ((android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE)).cancelAll(); } catch (Exception ignored) {} }
         private String permName(String k) {
             if ("mic".equals(k)) return Manifest.permission.RECORD_AUDIO;
             if ("cam".equals(k)) return Manifest.permission.CAMERA;
