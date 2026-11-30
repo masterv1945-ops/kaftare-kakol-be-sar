@@ -87,7 +87,8 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        if (b == null) web.loadUrl(urlFrom(getIntent())); else web.restoreState(b);
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        if (b == null) { web.clearCache(true); String u0 = urlFrom(getIntent()); web.loadUrl(u0.contains("?") ? u0 : u0 + "?r=" + System.currentTimeMillis()); } else web.restoreState(b);
     }
 
     private String urlFrom(Intent i) {
