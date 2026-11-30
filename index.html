@@ -145,7 +145,7 @@ label.f input[dir=ltr]{text-align:left}
 .tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tile.novid video{visibility:hidden}
 .tile .av{width:84px;height:84px;font-size:34px;position:relative;z-index:1}
-.tile.me video{transform:scaleX(-1)}
+.tile.me video{transform:none}
 .tile .tn{position:absolute;bottom:8px;inset-inline-start:10px;font-size:12.5px;background:rgba(0,0,0,.5);padding:2px 10px;border-radius:999px;z-index:2}
 .tile .ts{position:absolute;top:8px;inset-inline-end:10px;font-size:11.5px;background:rgba(0,0,0,.5);padding:0 8px;border-radius:999px;z-index:2}
 .tile .ts:empty{display:none}
@@ -1264,7 +1264,7 @@ body,#side,.chat-h,.composer,.m,.row{transition-property:background-color,border
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۷۳" title="نسخه ۱٫۷۳">۱.۷۳</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۷۴" title="نسخه ۱٫۷۴">۱.۷۴</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1796,7 +1796,8 @@ function openSettings() {
     </div>
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
-      ${sw('sVer', 'نمایش نشان نسخه (۱.۷۳)', !hideVer())}
+      ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
+      ${sw('sVer', 'نمایش نشان نسخه (۱.۷۴)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -1835,6 +1836,7 @@ function openSettings() {
   $('#sSeen').onchange = e => saveSettings({ last_seen_visibility: e.target.checked ? 'everyone' : 'nobody' });
   $('#sLock').onclick = setupLock;
   { const sbk = $('#sBack'); if (sbk) sbk.onclick = closeModal; }
+  $('#sMirror').onchange = e => SAFE(() => localStorage.setItem('kaftar_mirror', e.target.checked ? '1' : '0'));
   $('#sVer').onchange = e => { SAFE(() => localStorage.setItem('kaftar_hidever', e.target.checked ? '' : '1')); applyVer(); };
   $('#sApx').onchange = async e => {
     const v = e.target.checked, { error } = await sb.from('profiles').update({ seen_approx: v }).eq('id', me.id);
@@ -3465,7 +3467,7 @@ function ensureTile(uid) {
   t.innerHTML = avatar(nm, false, '', pr && pr.avatar_url) + '<video autoplay playsinline></video><span class="tn"></span><span class="ts"></span>' + (uid === 'me' ? '' : '<audio autoplay hidden></audio>');
   t.querySelector('.tn').textContent = nm;
   const v = t.querySelector('video');
-  if (uid === 'me') { v.muted = true; v.srcObject = call.stream; if (call.kind === 'video') t.classList.remove('novid'); }
+  if (uid === 'me') { v.muted = true; v.srcObject = call.stream; if (call.kind === 'video') t.classList.remove('novid'); t.classList.toggle('flip', mirrorPref()); }
   $('#tiles').appendChild(t);
   return t;
 }
@@ -4093,6 +4095,7 @@ function camToVideoUI() {
   const pb = $('#btnPip'); pb.hidden = !(document.pictureInPictureEnabled || document.createElement('video').webkitSetPresentationMode);
   tileOf('me') && (tileOf('me').querySelector('video').srcObject = call.stream);
 }
+const mirrorPref = () => SAFE(() => localStorage.getItem('kaftar_mirror') === '1', false);
 async function camOn() {
   if (call.camBusy) return; call.camBusy = true;
   try {
@@ -4102,7 +4105,7 @@ async function camOn() {
     const vt = st.getVideoTracks()[0]; if (!vt || !call) { st.getTracks().forEach(x => x.stop()); return; }
     call.stream.addTrack(vt);
     camToVideoUI();
-    const me_ = tileOf('me'); if (me_) me_.classList.remove('novid');
+    const me_ = tileOf('me'); if (me_) { me_.classList.remove('novid'); me_.classList.toggle('flip', (call.facing || 'user') === 'user' && mirrorPref()); }
     for (const peer of call.peers.values()) {
       const pc = peer.pc; if (!pc) continue;
       if (call.share) continue;
@@ -4143,7 +4146,7 @@ $('#btnFlip').onclick = async () => {
     nt.enabled = was;
     call.stream.removeTrack(old); call.stream.addTrack(nt);
     if (!call.share) for (const peer of call.peers.values()) if (peer.pc) for (const sn of peer.pc.getSenders()) if (sn.track && sn.track.kind === 'video') sn.replaceTrack(nt).catch(() => {});
-    const me_ = tileOf('me'); if (me_ && !call.share) { me_.querySelector('video').srcObject = call.stream; me_.classList.toggle('flip', call.facing === 'user'); }
+    const me_ = tileOf('me'); if (me_ && !call.share) { me_.querySelector('video').srcObject = call.stream; me_.classList.toggle('flip', call.facing === 'user' && mirrorPref()); }
   } catch (e) { toast('برگرداندن دوربین ممکن نشد'); }
   if (call) call.camBusy = false;
 };
