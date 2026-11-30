@@ -27,11 +27,11 @@ async function accessToken(sa: any) {
 
 Deno.serve(async (req) => {
   const sec = req.headers.get('x-push-secret') || '';
-  const { data: cfg } = await sb.from('push_config').select('secret').eq('id', 1).single();
+  const { data: cfg } = await sb.from('push_config').select('secret,sa').eq('id', 1).single();
   if (!cfg || cfg.secret !== sec) return new Response('forbidden', { status: 403 });
   const raw = Deno.env.get('FCM_SERVICE_ACCOUNT');
-  if (!raw) return ok({ skipped: 'no service account' });
-  const sa = JSON.parse(raw);
+  const sa = raw ? JSON.parse(raw) : cfg.sa;
+  if (!sa) return ok({ skipped: 'no service account' });
   const p = await req.json();
 
   const { data: members } = await sb.from('conversation_members').select('user_id,muted_until').eq('conversation_id', p.conversation_id);
