@@ -1280,7 +1280,7 @@ button,.row,.ni,.cb,.ib,.chip2,.srow{min-height:44px}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۷۶" title="نسخه ۱٫۷۶">۱.۷۵</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۷۷" title="نسخه ۱٫۷۷">۱.۷۵</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1814,7 +1814,7 @@ function openSettings() {
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۱.۷۶)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۱.۷۷)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2186,7 +2186,7 @@ function renderMain() {
   $('#composer').addEventListener('submit', e => { e.preventDefault(); sendText(); });
   $('#attachBtn').onclick = e => {
     const r = e.currentTarget.getBoundingClientRect(), c1 = active();
-    const items = [['فایل یا عکس', () => $('#fileIn').click()], ['نظرسنجی', openPollDlg], ['موقعیت مکانی', sendLocation], ['مخاطب', openContactPicker], ['ارسال زمان‌دار', openScheduleDlg], ['پیام‌های ناپدیدشونده', openDisappear]];
+    const items = [['فایل یا عکس', () => $('#fileIn').click()], ['نظرسنجی', openPollDlg], ['Google Meet', openMeetDlg], ['موقعیت مکانی', sendLocation], ['مخاطب', openContactPicker], ['ارسال زمان‌دار', openScheduleDlg], ['پیام‌های ناپدیدشونده', openDisappear]];
     showCtx(Math.max(8, r.left), innerHeight, null, items);
   };
   $('#fileIn').onchange = e => { [...e.target.files].forEach(f => sendFile(f, null)); e.target.value = ''; };
@@ -2414,6 +2414,10 @@ function msgInner(m, c) {
     else if (m.kind === 'location') body = locHtml(m, meta);
     else if (m.kind === 'contact') body = contactHtml(m, meta);
     else if (m.kind === 'file') body = `<a class="file" data-file="${att}" data-name="${esc(meta.name || 'file')}">${icon('file')}<span>${esc(meta.name || m.body || 'فایل')}${meta.size ? '<small>' + fmtSize(meta.size) + '</small>' : ''}</span></a>`;
+    else if (m.kind === 'text' && /^📹 Google Meet\nhttps:\/\/meet\.google\.com\/[a-z0-9-]{9,20}\s*$/i.test(m.body || '')) {
+      const mu = m.body.split('\n')[1].trim();
+      body = `<div class="body callcard">📹 جلسه Google Meet<a class="btn sm" href="${esc(mu)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;text-align:center">پیوستن به جلسه</a></div>`;
+    }
     else if (m.kind === 'text' && /#call=[0-9a-f-]{36}/i.test(m.body || '')) {
       const cid = /#call=([0-9a-f-]{36})/i.exec(m.body)[1], txt = m.body.replace(/\n?پیوستن به تماس:\n?\S+/, '').trim();
       body = `<div class="body callcard">${fmt(txt)}<button type="button" class="btn sm" data-joincall="${cid}">پیوستن به تماس</button></div>`;
@@ -2875,6 +2879,21 @@ function locHtml(m, meta) {
   const tx = Math.floor(xf), ty = Math.floor(yf), fx = ((xf - tx) * 100).toFixed(1), fy = ((yf - ty) * 100).toFixed(1);
   const href = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=16/${lat}/${lng}`;
   return `<a class="loc" href="${href}" target="_blank" rel="noopener noreferrer"><div class="lmap"><img loading="lazy" alt="" src="https://tile.openstreetmap.org/${z}/${tx}/${ty}.png" onerror="this.remove()"><i style="left:${fx}%;top:${fy}%">📍</i></div><div class="lt">📍 موقعیت مکانی<small dir="ltr">${lat.toFixed(5)}, ${lng.toFixed(5)}</small></div></a>`;
+}
+function openMeetDlg() {
+  openModal(`<form class="card" id="mtF"><h3 style="margin:0 0 10px">Google Meet</h3>
+    <p style="margin:0 0 10px;font-size:13px;opacity:.75;line-height:1.7">Meet داخل برنامه باز نمی‌شود، اما می‌توانید جلسه بسازید و لینکش را برای گفتگو بفرستید تا بقیه با یک لمس بپیوندند.</p>
+    <a class="btn ghost" href="https://meet.new" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px">۱. ساخت جلسهٔ جدید</a>
+    <label class="f">۲. لینک جلسه را اینجا بچسبانید<input id="mtU" inputmode="url" dir="ltr" placeholder="https://meet.google.com/abc-defg-hij" autocomplete="off"></label>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" type="submit">ارسال</button><button class="btn ghost" type="button" id="mtX">بستن</button></div></form>`);
+  $('#mtX').onclick = closeModal;
+  $('#mtF').onsubmit = async e => {
+    e.preventDefault();
+    const m = /meet\.google\.com\/([a-z0-9-]{9,20})/i.exec($('#mtU').value.trim());
+    if (!m) return toast('لینک Meet معتبر نیست');
+    closeModal();
+    await insertMsg({ kind: 'text', body: '📹 Google Meet\nhttps://meet.google.com/' + m[1].toLowerCase() });
+  };
 }
 function sendLocation() {
   if (!navigator.geolocation) return toast('مرورگر شما موقعیت را پشتیبانی نمی‌کند');
