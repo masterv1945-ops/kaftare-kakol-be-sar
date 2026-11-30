@@ -3,7 +3,7 @@
 <head>
 <script>try{if(localStorage.getItem('kaftar_lang')==='en'){var h=document.documentElement;h.lang='en';h.dir='ltr';h.style.visibility='hidden';setTimeout(function(){h.style.visibility=''},2500)}}catch(e){}</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#1f8a86">
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1183,6 +1183,22 @@ body,#side,.chat-h,.composer,.m,.row{transition-property:background-color,border
 .archrow .si{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
 
 .tk.part{opacity:.85}
+
+/* ===== v1.75: phone-friendly, fewer accidental touches ===== */
+html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-text-size-adjust:100%}
+#msgs,#list,#side,.card{overscroll-behavior:contain}
+button,.row,.cb,.ib,#tgNav,.chips,.tgbar,#callui,.tile,.sethead{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.m,.m *,input,textarea{-webkit-user-select:text;user-select:text}
+button,.row,.ni,.cb,.ib,.chip2,.srow{min-height:44px}
+.cb{min-width:52px;min-height:52px}
+#callbar{gap:14px}
+#callbar #btnHang{margin-inline-start:10px}
+.tile video{pointer-events:none}
+.tile:not(.novid) .av{display:none}
+#tiles .tile{-webkit-tap-highlight-color:transparent}
+@media (hover:none){.row:hover,.m:hover,.cb:hover,.ib:hover{background:revert-layer;transform:none}}
+.chips{touch-action:pan-x}
+#msgs{scroll-padding-bottom:12px}
 </style>
 </head>
 <body>
@@ -1264,7 +1280,7 @@ body,#side,.chat-h,.composer,.m,.row{transition-property:background-color,border
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۷۴" title="نسخه ۱٫۷۴">۱.۷۴</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۷۵" title="نسخه ۱٫۷۵">۱.۷۵</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1797,7 +1813,7 @@ function openSettings() {
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۱.۷۴)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۱.۷۵)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3463,8 +3479,8 @@ function ensureTile(uid) {
   t = document.createElement('div');
   t.className = 'tile novid' + (uid === 'me' ? ' me' : '');
   t.dataset.uid = uid;
-  const pr = uid === 'me' ? me : prof(uid);
-  t.innerHTML = avatar(nm, false, '', pr && pr.avatar_url) + '<video autoplay playsinline></video><span class="tn"></span><span class="ts"></span>' + (uid === 'me' ? '' : '<audio autoplay hidden></audio>');
+  const pr = prof(uid === 'me' ? me.id : uid);
+  t.innerHTML = avatar(nm, false, '', pr && pr.avatar_url) + '<video autoplay playsinline controlslist="nofullscreen nodownload noremoteplayback"></video><span class="tn"></span><span class="ts"></span>' + (uid === 'me' ? '' : '<audio autoplay hidden></audio>');
   t.querySelector('.tn').textContent = nm;
   const v = t.querySelector('video');
   if (uid === 'me') { v.muted = true; v.srcObject = call.stream; if (call.kind === 'video') t.classList.remove('novid'); t.classList.toggle('flip', mirrorPref()); }
