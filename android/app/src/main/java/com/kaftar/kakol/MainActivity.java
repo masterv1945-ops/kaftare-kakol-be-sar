@@ -283,6 +283,17 @@ public class MainActivity extends Activity {
             }
         }
         @JavascriptInterface public boolean isApp() { return true; }
+        @JavascriptInterface public void setBars(String hex, boolean darkBg) {
+            runOnUiThread(() -> { try {
+                int c = android.graphics.Color.parseColor(hex);
+                getWindow().setStatusBarColor(c); getWindow().setNavigationBarColor(c);
+                web.setBackgroundColor(c);
+                View dv = getWindow().getDecorView(); int f = dv.getSystemUiVisibility();
+                if (Build.VERSION.SDK_INT >= 26) f = darkBg ? (f & ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR) : (f | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+                f = darkBg ? (f & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) : (f | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+                dv.setSystemUiVisibility(f);
+            } catch (Exception ignored) {} });
+        }
         @JavascriptInterface public String pushToken() { return getSharedPreferences("kk", MODE_PRIVATE).getString("fcm", ""); }
         @JavascriptInterface public void clearNotifs() { try { ((android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE)).cancelAll(); } catch (Exception ignored) {} }
         private String permName(String k) {
