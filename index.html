@@ -1199,6 +1199,20 @@ button,.row,.cb,.ib,#tgNav,.chips,.tgbar,#callui,.tile,.sethead{-webkit-user-sel
 @media (hover:none){.row:hover,.m:hover,.cb:hover,.ib:hover{background:revert-layer;transform:none}}
 .chips{touch-action:pan-x}
 #msgs{scroll-padding-bottom:12px}
+/* ===== v1.83: player ===== */
+.vp{align-items:center;gap:10px;row-gap:6px;min-width:240px}
+.vp .vpb{width:46px;height:46px;min-height:46px;min-width:46px;padding:0;display:grid;place-items:center;border-radius:50%;flex:none;transition:transform .15s,background .2s}
+.vp .vpb svg{display:block}
+.vp .vpb:active{transform:scale(.92)}
+.vp.playing .vpb{box-shadow:0 0 0 5px color-mix(in oklab,currentColor 14%,transparent)}
+.vp .wave{height:34px;gap:2px;min-width:80px}
+.vp .wave i{opacity:.3;min-width:2px}
+.vp .wave i.on{opacity:1}
+.vp .vt{font-variant-numeric:tabular-nums;font-size:12px;min-width:34px;text-align:center;opacity:.85}
+.vp .vs{min-height:0;min-width:0;padding:3px 9px;font-size:12px;font-weight:700;background:color-mix(in oklab,currentColor 14%,transparent)}
+.vp .vsk{justify-content:space-between;gap:8px;margin-top:0;padding-inline-start:56px}
+.vp .vsk button{min-height:0;min-width:0;padding:4px 12px;font-size:12px}
+.song .sgt{font-size:13.5px;margin-bottom:8px}
 /* ===== v1.78 ===== */
 .song{min-width:230px}.song .sgt{font-size:13px;font-weight:600;margin:0 0 6px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:auto}
 .swatches{gap:12px;flex-wrap:wrap}.swatches button{width:34px;height:34px;min-width:34px;min-height:34px;flex:none;border-radius:50%;padding:0;aspect-ratio:1/1}
@@ -1287,7 +1301,7 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۸۲" title="نسخه ۱٫۸۲">۱.۸۲</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۸۳" title="نسخه ۱٫۸۳">۱.۸۳</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1832,7 +1846,7 @@ function openSettings() {
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۱.۸۲)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۱.۸۳)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2420,13 +2434,15 @@ function tickHtml(m, c) {
   }
   return '<span class="tk">✓</span>';
 }
+const VP_PLAY = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>';
+const VP_PAUSE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4"/></svg>';
 function voiceHtml(m, meta) {
   const wave = (meta.wave && meta.wave.length ? meta.wave : Array.from({ length: 36 }, (_, i) => 30 + ((i * 37) % 60)));
   const heard = SAFE(() => (JSON.parse(localStorage.getItem('kaftarHeard') || '[]')).includes(m.id), false);
-  return `<div class="vp" data-vid="${m.id}" data-dur="${meta.dur || 0}"><button type="button" class="vpb" data-vp="play" aria-label="پخش">▶</button>
+  return `<div class="vp" data-vid="${m.id}" data-dur="${meta.dur || 0}"><button type="button" class="vpb" data-vp="play" aria-label="پخش">${VP_PLAY}</button>
     <div class="wave" data-vp="seek">${wave.map(h => `<i style="height:${Math.max(12, Math.min(100, h))}%"></i>`).join('')}</div>
     <span class="vt">${fmtDur(meta.dur)}</span><button type="button" class="vs" data-vp="speed">×1</button>
-    <div class="vsk"><button type="button" data-vp="back" aria-label="۱۰ ثانیه عقب">۱۰ ثانیه عقب</button><button type="button" data-vp="fwd" aria-label="۱۰ ثانیه جلو">۱۰ ثانیه جلو</button></div>${m.sender_id !== me.id && !heard ? '<b class="vnew"></b>' : ''}
+    <div class="vsk"><button type="button" data-vp="back" aria-label="۱۰ ثانیه عقب">⟲ ۱۰</button><button type="button" data-vp="fwd" aria-label="۱۰ ثانیه جلو">۱۰ ⟳</button></div>${m.sender_id !== me.id && !heard ? '<b class="vnew"></b>' : ''}
     <audio preload="none" data-path="${esc(m.attachment_path)}"></audio></div>`;
 }
 function msgInner(m, c) {
@@ -2650,9 +2666,9 @@ async function voiceClick(el, e) {
     const bars = box.querySelectorAll('.wave i'), btn = box.querySelector('.vpb'), vt = box.querySelector('.vt');
     const dur = () => (isFinite(au.duration) && au.duration > 0 ? au.duration : +box.dataset.dur || 0);
     au.addEventListener('timeupdate', () => { const p = dur() ? au.currentTime / dur() : 0; bars.forEach((b, i) => b.classList.toggle('on', i / bars.length < p)); vt.textContent = fmtDur(au.currentTime); });
-    au.addEventListener('play', () => { document.querySelectorAll('.vp audio').forEach(o => { if (o !== au) o.pause(); }); btn.textContent = '⏸'; });
-    au.addEventListener('pause', () => { btn.textContent = '▶'; });
-    au.addEventListener('ended', () => { btn.textContent = '▶'; bars.forEach(b => b.classList.remove('on')); vt.textContent = fmtDur(dur()); });
+    au.addEventListener('play', () => { document.querySelectorAll('.vp audio').forEach(o => { if (o !== au) o.pause(); }); btn.innerHTML = VP_PAUSE; box.classList.add('playing'); });
+    au.addEventListener('pause', () => { btn.innerHTML = VP_PLAY; box.classList.remove('playing'); });
+    au.addEventListener('ended', () => { btn.innerHTML = VP_PLAY; box.classList.remove('playing'); bars.forEach(b => b.classList.remove('on')); vt.textContent = fmtDur(dur()); });
     au.addEventListener('play', () => { const nw = box.querySelector('.vnew'); if (nw) { nw.remove(); SAFE(() => { const a = JSON.parse(localStorage.getItem('kaftarHeard') || '[]'); a.push(box.dataset.vid); localStorage.setItem('kaftarHeard', JSON.stringify(a.slice(-300))); }); } }, { once: true });
   }
   if (act === 'play') { if (au.paused) au.play().catch(() => toast('پخش نشد')); else au.pause(); }
@@ -4912,7 +4928,7 @@ setInterval(() => { if (activeId && !document.hidden) renderRoomBar(); }, 20000)
 const LSF = (f, d) => { try { return f(); } catch (_) { return d; } };
 /* ---------- voice playback speed ---------- */
 document.addEventListener('play', e => {
-  const a = e.target; if (!a || a.tagName !== 'AUDIO' || a.hidden) return;
+  const a = e.target; if (!a || a.tagName !== 'AUDIO' || a.hidden || a.closest('.vp')) return;
   a.playbackRate = parseFloat(LSF(() => localStorage.getItem('kaftar_rate'), '1')) || 1;
   if (!a.nextElementSibling || !a.nextElementSibling.classList.contains('spd')) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'spd'; b.textContent = a.playbackRate + '×';
