@@ -33,6 +33,15 @@ Deno.serve(async (req) => {
   const sa = raw ? JSON.parse(raw) : cfg.sa;
   if (!sa) return ok({ skipped: 'no service account' });
   const p = await req.json();
+  if (p.type === 'test') {
+    const { data: tk } = await sb.from('push_tokens').select('token').eq('user_id', p.user_id);
+    const at0 = await accessToken(sa);
+    await Promise.all((tk || []).map((t: any) => fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, {
+      method: 'POST', headers: { Authorization: 'Bearer ' + at0, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: { token: t.token, data: { type: 'msg', title: 'کفتر کاکل به سر', body: 'اعلان آزمایشی: همه‌چیز درست کار می‌کند ✅', conv: 'test' }, android: { priority: 'HIGH', ttl: '60s' } } }),
+    })));
+    return ok({ test: (tk || []).length });
+  }
 
   const { data: members } = await sb.from('conversation_members').select('user_id,muted_until').eq('conversation_id', p.conversation_id);
   let ids = (members || []).filter((m: any) => m.user_id !== p.sender_id).map((m: any) => m);

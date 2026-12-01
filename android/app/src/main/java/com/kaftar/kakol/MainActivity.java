@@ -221,8 +221,14 @@ public class MainActivity extends Activity {
         } else super.onActivityResult(rc, result, data);
     }
 
+    static volatile boolean fg = false;
+    @Override protected void onStart() { super.onStart(); fg = true; try { ((android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE)).cancelAll(); } catch (Exception ignored) {} }
+    @Override protected void onStop() { super.onStop(); fg = false; }
+
     @Override public void onBackPressed() {
-        if (web.canGoBack()) web.goBack(); else moveTaskToBack(true);
+        web.evaluateJavascript("(function(){try{return !!(window.__kkBack&&window.__kkBack())}catch(e){return false}})()", v -> {
+            if (!"true".equals(v)) moveTaskToBack(true);
+        });
     }
 
     // Deliberately NOT calling web.onPause()/onResume(): the page (and the call's WebRTC) must keep running in the background.

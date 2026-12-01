@@ -20,6 +20,7 @@ public class KKFcm extends FirebaseMessagingService {
 
     @Override public void onMessageReceived(RemoteMessage m) {
         Map<String, String> d = m.getData();
+        if (MainActivity.fg && !"test".equals(d.get("conv"))) return;
         String type = d.get("type");
         String title = d.get("title"), body = d.get("body");
         if (title == null) title = "کفتر کاکل به سر";
