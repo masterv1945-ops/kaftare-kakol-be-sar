@@ -7,10 +7,16 @@ android {
         applicationId 'com.kaftar.kakol'
         minSdk 24
         targetSdk 34
-        versionCode 5
-        versionName '1.4'
+        versionCode (System.getenv('GITHUB_RUN_NUMBER') ? (System.getenv('GITHUB_RUN_NUMBER').toInteger() + 100) : 105)
+        versionName '1.5'
     }
-    buildTypes { release { minifyEnabled false } }
+    signingConfigs {
+        fixed { storeFile file('kaftar.keystore'); storePassword 'kaftar123'; keyAlias 'kaftar'; keyPassword 'kaftar123' }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.fixed }
+        release { minifyEnabled false; signingConfig signingConfigs.fixed }
+    }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 dependencies {
