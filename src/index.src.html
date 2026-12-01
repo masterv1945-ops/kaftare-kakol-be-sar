@@ -1213,6 +1213,10 @@ button,.row,.cb,.ib,#tgNav,.chips,.tgbar,#callui,.tile,.sethead{-webkit-user-sel
 .vp .vsk{justify-content:space-between;gap:8px;margin-top:0;padding-inline-start:56px}
 .vp .vsk button{min-height:0;min-width:0;padding:4px 12px;font-size:12px}
 .song .sgt{font-size:13.5px;margin-bottom:8px}
+/* ===== v1.86: call pill ===== */
+#callui.mini.aud{background:#16202e!important;background-image:none!important;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.6);backdrop-filter:none;-webkit-backdrop-filter:none;max-width:calc(100vw - 16px)}
+#callui.mini.aud #callinfo h2{color:#fff}
+#callui.mini.aud #callinfo p{color:rgba(255,255,255,.72)}
 /* ===== v1.78 ===== */
 .song{min-width:230px}.song .sgt{font-size:13px;font-weight:600;margin:0 0 6px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:auto}
 .swatches{gap:12px;flex-wrap:wrap}.swatches button{width:34px;height:34px;min-width:34px;min-height:34px;flex:none;border-radius:50%;padding:0;aspect-ratio:1/1}
@@ -1301,7 +1305,7 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۸۵" title="نسخه ۱٫۸۵">۱.۸۵</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۸۶" title="نسخه ۱٫۸۶">۱.۸۶</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1846,7 +1850,7 @@ function openSettings() {
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۱.۸۵)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۱.۸۶)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3655,13 +3659,17 @@ function opusLow(sdp) {
   } catch (_) { return sdp; }
 }
 async function setVideoQuality(pc, level) {   // level: 0 normal, 1 low, 2 very low
-  const cfg = (call && call.share ? [{ b: 1200000, f: 15, s: 1 }, { b: 500000, f: 10, s: 1.5 }, { b: 200000, f: 5, s: 2 }] : [{ b: 400000, f: 20, s: 1 }, { b: 130000, f: 12, s: 2 }, { b: 60000, f: 8, s: 3 }])[level];
+  const cfg0 = (call && call.share ? [{ b: 1200000, f: 15, s: 1 }, { b: 500000, f: 10, s: 1.5 }, { b: 200000, f: 5, s: 2 }] : [{ b: 400000, f: 20, s: 1 }, { b: 130000, f: 12, s: 2 }, { b: 60000, f: 8, s: 3 }])[level];
+  /* group calls are a mesh: every extra person multiplies upload, so each stream gets a smaller share */
+  const nPeers = call ? Math.max(1, call.peers.size) : 1, share = nPeers > 1 ? Math.pow(nPeers, -0.75) : 1;
+  const cfg = { b: Math.max(40000, Math.round(cfg0.b * share)), f: cfg0.f, s: share < .6 ? cfg0.s * 1.4 : cfg0.s };
+  const abr = [32000, 24000, 16000, 10000][Math.min(3, (call && call.net) || 0)];
   for (const sn of pc.getSenders()) {
     if (!sn.track) continue;
     try {
       const pr = sn.getParameters(); if (!pr.encodings || !pr.encodings.length) pr.encodings = [{}];
       if (sn.track.kind === 'video') { pr.encodings[0].maxBitrate = cfg.b; pr.encodings[0].maxFramerate = cfg.f; pr.encodings[0].scaleResolutionDownBy = cfg.s; pr.degradationPreference = 'maintain-framerate'; }
-      else { pr.encodings[0].maxBitrate = 32000; pr.encodings[0].priority = 'high'; pr.encodings[0].networkPriority = 'high'; }
+      else { pr.encodings[0].maxBitrate = abr; pr.encodings[0].priority = 'high'; pr.encodings[0].networkPriority = 'high'; }
       await sn.setParameters(pr);
     } catch (_) {}
   }
@@ -3802,7 +3810,7 @@ function startQuality() {
   c.qIv = setInterval(async () => {
     if (call !== c) return;
     micCheck(c);
-    let worst = 0, rtt = 0;
+    let worst = 0, rtt = 0, rl = 0, aob = 0;
     for (const p of c.peers.values()) {
       if (!p.pc) continue;
       try {
@@ -3810,6 +3818,8 @@ function startQuality() {
         st.forEach(r => {
           if (r.type === 'inbound-rtp' && r.kind === 'audio') { rec += r.packetsReceived || 0; lost += r.packetsLost || 0; }
           if (r.type === 'candidate-pair' && r.nominated && r.currentRoundTripTime) rtt = Math.max(rtt, r.currentRoundTripTime);
+          if (r.type === 'candidate-pair' && r.nominated && r.availableOutgoingBitrate) aob = aob ? Math.min(aob, r.availableOutgoingBitrate) : r.availableOutgoingBitrate;
+          if (r.type === 'remote-inbound-rtp' && r.kind === 'audio') { rl = Math.max(rl, r.fractionLost || 0); if (r.roundTripTime) rtt = Math.max(rtt, r.roundTripTime); }
         });
         const cs = p.pc.connectionState;
         if (cs === 'connected') {
@@ -3839,8 +3849,17 @@ function startQuality() {
         if (dr + dl > 20) worst = Math.max(worst, Math.max(0, dl) / (dr + dl));
       } catch (_) {}
     }
-    const lvl = (worst >= .2 || rtt > 1.2) ? 3 : (worst >= .07 || rtt > .6) ? 2 : (worst >= .02 || rtt > .3) ? 1 : 0;
+    worst = Math.max(worst, rl);
+    let lvl = (worst >= .2 || rtt > 1.2) ? 3 : (worst >= .07 || rtt > .6) ? 2 : (worst >= .02 || rtt > .3) ? 1 : 0;
+    if (c.kind === 'video' && aob && c.t0 && Date.now() - c.t0 > 15000) lvl = Math.max(lvl, aob < 60000 ? 3 : aob < 120000 ? 2 : 0);
     c.net = lvl; setCallStatusSuffix();
+    const floorQ = c.kind === 'video' ? (c.peers.size >= 5 ? 2 : c.peers.size >= 3 ? 1 : 0) : 0;
+    if (c.vq < floorQ) c.vq = floorQ;
+    for (const p of c.peers.values()) {
+      if (!p.pc || p.pc.connectionState !== 'connected') continue;
+      const k = c.vq + ':' + lvl + ':' + c.peers.size;
+      if (p.qk !== k) { p.qk = k; setVideoQuality(p.pc, c.vq); }
+    }
     if (lvl >= 2) { c.qBad++; c.qGood = 0; } else if (lvl === 0) { c.qGood++; c.qBad = 0; } else { c.qBad = 0; c.qGood = 0; }
     if (c.kind !== 'video') return;
     const vt = c.stream.getVideoTracks()[0];
@@ -3848,10 +3867,10 @@ function startQuality() {
     if (c.qBad >= 3 && lvl === 3 && vt && vt.enabled && !c.autoVidOff) { c.autoVidOff = true; vt.enabled = false; toast('اینترنت ضعیف است؛ برای حفظ صدا، تصویر موقتاً قطع شد'); const b = $('#btnCam'); if (b) { b.className = 'cb off'; b.innerHTML = icon('videoOff'); } }
     if (c.qGood >= 3) {
       if (c.autoVidOff && vt) { c.autoVidOff = false; vt.enabled = true; const b = $('#btnCam'); if (b) { b.className = 'cb'; b.innerHTML = icon('video'); } }
-      else if (c.vq > 0) { c.vq--; c.peers.forEach(p => p.pc && setVideoQuality(p.pc, c.vq)); }
+      else if (c.vq > floorQ) { c.vq--; c.peers.forEach(p => p.pc && setVideoQuality(p.pc, c.vq)); }
       c.qGood = 0;
     }
-  }, 4000);
+  }, 3000);
 }
 const NET_GLYPH = ['▂▄▆█', '▂▄▆░', '▂▄░░', '▂░░░'];
 function setCallStatusSuffix() { if (call && call.tickUpd) call.tickUpd(); }
@@ -4147,7 +4166,7 @@ $('#btnMin').onclick = () => setMini(true);
     drag.moved = true;
     const w = cu.offsetWidth, h = cu.offsetHeight;
     cu.style.left = Math.min(innerWidth - w - 6, Math.max(6, drag.l + dx)) + 'px';
-    cu.style.top = Math.min(innerHeight - h - 6, Math.max(6, drag.t + dy)) + 'px';
+    cu.style.top = Math.min(innerHeight - h - 90, Math.max(78, drag.t + dy)) + 'px';
     cu.style.right = 'auto'; cu.style.bottom = 'auto';
   });
   const end = e => {
