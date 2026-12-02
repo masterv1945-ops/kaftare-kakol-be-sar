@@ -1274,6 +1274,10 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 .tile.big video{object-fit:contain!important}
 .tile.big .tfs{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 #callui.mini .tile .tfs{display:none}
+#tiles.solo .tile.me .tfs{width:26px;height:26px;bottom:4px;inset-inline-end:4px}
+#tiles.solo .tile.me .tfs svg{width:14px;height:14px}
+#tiles .tile.big .tfs{width:34px;height:34px;bottom:calc(16px + env(safe-area-inset-bottom,0px));inset-inline-end:10px}
+#tiles .tile.big .tfs svg{width:18px;height:18px}
 .m:not(.gn)::after{bottom:0!important}
 :root{--in:#fff}
 :root[data-theme=dark]{--in:#1b2a3c}
@@ -1421,7 +1425,7 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۹۲" title="نسخه ۱٫۹۲">۱.۹۲</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۹۳" title="نسخه ۱٫۹۳">۱.۹۳</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1967,7 +1971,7 @@ function openSettings() {
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۱.۹۲)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۱.۹۳)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3730,7 +3734,7 @@ function ensureTile(uid) {
   t.className = 'tile novid' + (uid === 'me' ? ' me' : '');
   t.dataset.uid = uid;
   const pr = prof(uid === 'me' ? me.id : uid);
-  t.innerHTML = avatar(nm, false, '', pr && pr.avatar_url) + '<video autoplay playsinline controlslist="nofullscreen nodownload noremoteplayback"></video><span class="tn"></span><span class="ts"></span>' + (uid === 'me' ? '' : '<button type="button" class="tfs" aria-label="تمام‌صفحه">' + icon('expand') + '</button><audio autoplay hidden></audio>');
+  t.innerHTML = avatar(nm, false, '', pr && pr.avatar_url) + '<video autoplay playsinline controlslist="nofullscreen nodownload noremoteplayback"></video><span class="tn"></span><span class="ts"></span>' + '<button type="button" class="tfs" aria-label="تمام‌صفحه">' + icon('expand') + '</button>' + (uid === 'me' ? '' : '<audio autoplay hidden></audio>');
   t.querySelector('.tn').textContent = nm;
   const v = t.querySelector('video');
   if (uid === 'me') { v.muted = true; v.srcObject = call.stream; if (call.kind === 'video') t.classList.remove('novid'); t.classList.toggle('flip', mirrorPref()); }
