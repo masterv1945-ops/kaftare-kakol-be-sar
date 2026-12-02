@@ -1268,8 +1268,7 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 .mepage .mpav{position:relative;z-index:1}
 @media (max-width:760px){#fabNew{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
-#fabNew{inset-inline-start:50%!important;inset-inline-end:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%);bottom:auto!important;top:10px;width:40px!important;height:40px!important}
-#fabNew svg{width:20px;height:20px}
+#fabNew{inset-inline-start:auto!important;right:auto!important;left:20px;transform:none;top:auto!important}
 #callui.mini.aud{width:252px!important;height:68px!important}
 #callui.mini.aud #callbar{inset:0 auto 0 10px!important;width:auto!important;gap:8px!important;padding:0!important;align-items:center;flex-direction:row-reverse;overflow:visible}
 #callui.mini.aud #callbar .cb{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;flex:none!important;margin:0!important;padding:0}
@@ -1434,7 +1433,7 @@ html.noavcall .tile.novid .tn,html.noavcall #tiles.solo .tile.novid:not(.me) .tn
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۹۸" title="نسخه ۱٫۹۸">۱.۹۸</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۹۹" title="نسخه ۱٫۹۹">۱.۹۹</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1981,7 +1980,7 @@ function openSettings() {
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۱.۹۸)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۱.۹۹)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2262,13 +2261,13 @@ function quickSwitch() {
 document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && me) { e.preventDefault(); quickSwitch(); } });
 function syncTabs() { $('#tChats').classList.toggle('on', tab === 'chats'); $('#tUsers').classList.toggle('on', tab === 'users'); $('#nvChats').classList.toggle('on', tab === 'chats'); $('#nvUsers').classList.toggle('on', tab === 'users'); renderSide(); }
 $('#fabNew').innerHTML = icon('plus'); $('#fabNew').onclick = () => $('#newGroup').click();
-/* + button: horizontally centred in the top bar of the chat list */
+/* + button: sits right above the "Chats" tab icon */
 function placeFab() {
-  const f = $('#fabNew'), sd = $('#side'), bar = sd && sd.querySelector('.tgbar'); if (!f || !bar) return;
-  const r = bar.getBoundingClientRect(), sr = sd.getBoundingClientRect(); if (!r.height) return;
-  f.style.top = Math.round(r.top - sr.top + (r.height - 40) / 2) + 'px';
+  const f = $('#fabNew'), sd = $('#side'), ni = document.getElementById('nvChats'); if (!f || !sd || !ni) return;
+  const r = ni.getBoundingClientRect(), sr = (f.offsetParent || sd).getBoundingClientRect(); if (!r.width) return;
+  f.style.left = Math.round(r.left + r.width / 2 - sr.left - 28) + 'px';
 }
-SAFE(() => { const ro = new ResizeObserver(placeFab); ['side'].forEach(i => { const e = document.getElementById(i); if (e) ro.observe(e); }); const bar = document.querySelector('#side .tgbar'); if (bar) ro.observe(bar); });
+SAFE(() => { const ro = new ResizeObserver(placeFab); ['side'].forEach(i => { const e = document.getElementById(i); if (e) ro.observe(e); }); const nv = document.getElementById('tgNav'); if (nv) ro.observe(nv); });
 addEventListener('resize', placeFab); document.addEventListener('click', () => setTimeout(placeFab, 60), true); setTimeout(placeFab, 300);
 $('#nvChats').onclick = () => { if (tab === 'chats') { const l = $('#list'); l.scrollTo({ top: 0, behavior: 'smooth' }); } tab = 'chats'; syncTabs(); };
 $('#nvUsers').onclick = () => { tab = 'users'; syncTabs(); };
