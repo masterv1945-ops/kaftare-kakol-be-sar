@@ -1268,6 +1268,8 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 .mepage .mpav{position:relative;z-index:1}
 @media (max-width:760px){#fabNew{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
+html.noavcall .tile .av{display:none!important}
+html.noavcall .tile.novid .tn,html.noavcall #tiles.solo .tile.novid:not(.me) .tn{display:block;bottom:auto;top:50%;left:50%;right:auto;inset-inline-start:auto;transform:translate(-50%,-50%);font-size:18px;padding:6px 16px;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .tfs{position:absolute;bottom:8px;inset-inline-end:10px;z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center;padding:0;min-height:0;min-width:0}
 .tile .tfs svg{width:18px;height:18px}
 .tile.big{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;border-radius:0!important;z-index:200;background:#000;border:0!important}
@@ -1425,7 +1427,7 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۹۳" title="نسخه ۱٫۹۳">۱.۹۳</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۱٫۹۴" title="نسخه ۱٫۹۴">۱.۹۴</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1970,8 +1972,9 @@ function openSettings() {
     </div>
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
+      ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۱.۹۳)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۱.۹۴)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2022,6 +2025,7 @@ function openSettings() {
       t.textContent = error ? 'خطا: ' + error.message : (data > 0 ? 'اعلان آزمایشی فرستاده شد؛ اگر نیامد اجازهٔ اعلان و «اجرا در پس‌زمینه» را در تنظیمات گوشی بدهید' : 'ثبت نشد');
     } catch (e) { t.textContent = 'خطا در بررسی'; }
   };
+  $('#sNoAv').onchange = e => { SAFE(() => localStorage.setItem('kaftar_noavcall', e.target.checked ? '1' : '')); applyNoAv(); };
   $('#sVer').onchange = e => { SAFE(() => localStorage.setItem('kaftar_hidever', e.target.checked ? '' : '1')); applyVer(); };
   $('#sApx').onchange = async e => {
     const v = e.target.checked, { error } = await sb.from('profiles').update({ seen_approx: v }).eq('id', me.id);
@@ -2121,6 +2125,9 @@ const draftKey = id => 'kaftar_draft_' + id;
 const getDraft = id => SAFE(() => localStorage.getItem(draftKey(id)) || '', '');
 const setDraft = (id, v) => SAFE(() => { v ? localStorage.setItem(draftKey(id), v) : localStorage.removeItem(draftKey(id)); });
 document.addEventListener('input', e => { if (e.target && e.target.id === 'txt' && activeId && !editing) setDraft(activeId, e.target.value.trim() ? e.target.value : ''); });
+const noAvPref = () => SAFE(() => localStorage.getItem('kaftar_noavcall') === '1', false);
+const applyNoAv = () => document.documentElement.classList.toggle('noavcall', noAvPref());
+applyNoAv();
 const hideVer = () => SAFE(() => localStorage.getItem('kaftar_hidever') === '1', false);
 const applyVer = () => { const v = document.querySelector('.nver'); if (v) v.hidden = hideVer(); };
 applyVer();
