@@ -63,6 +63,14 @@ public class MainActivity extends Activity {
         s.setUserAgentString(s.getUserAgentString() + " KaftarApp/1");
         web.addJavascriptInterface(new Bridge(), "KKNative");
         web.setWebViewClient(new WebViewClient() {
+            @Override public void onReceivedError(WebView v, WebResourceRequest r, android.webkit.WebResourceError e) {
+                if (r.isForMainFrame()) {
+                    // bad/blocked network: show the last cached copy instead of a blank screen, then retry shortly
+                    v.getSettings().setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
+                    final String u = r.getUrl().toString();
+                    v.postDelayed(() -> { v.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT); v.loadUrl(u); }, 6000);
+                }
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
                 if (HOST.equals(u.getHost()) || "blob".equals(u.getScheme()) || "about".equals(u.getScheme())) return false;
@@ -88,7 +96,7 @@ public class MainActivity extends Activity {
             }
         });
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
-        if (b == null) { web.clearCache(true); String u0 = urlFrom(getIntent()); web.loadUrl(u0.contains("?") ? u0 : u0 + "?r=" + System.currentTimeMillis()); } else web.restoreState(b);
+        if (b == null) web.loadUrl(urlFrom(getIntent())); else web.restoreState(b);
     }
 
     private String urlFrom(Intent i) {
