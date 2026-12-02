@@ -1270,7 +1270,9 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
 .mpcard>div{display:flex!important;flex-direction:row!important;align-items:flex-start;justify-content:space-between;gap:12px}
 .mpcard>div b{flex:1;min-width:0;overflow-wrap:anywhere;text-align:right}
-.mpcard>div small{flex:none;order:2;margin:0}
+.mpcard>div small{flex:none;order:-1;margin:0;font-size:15px;line-height:1.5;padding-top:1px}
+.mpcard>div small::after{content:':'}
+.mpcard>div{justify-content:flex-start!important;gap:8px!important}
 #fabNew{inset-inline-start:auto!important;right:auto!important;left:20px;transform:none;top:auto!important;width:46px!important;height:46px!important;bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
 #fabNew svg{width:22px;height:22px}
 #callui.mini.aud{width:252px!important;height:68px!important}
@@ -1437,7 +1439,7 @@ html.noavcall .tile.novid .tn,html.noavcall #tiles.solo .tile.novid:not(.me) .tn
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۰۱" title="نسخه ۲٫۰۱">۲.۰۱</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۰۲" title="نسخه ۲٫۰۲">۲.۰۲</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1984,7 +1986,7 @@ function openSettings() {
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۰۱)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۰۲)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
