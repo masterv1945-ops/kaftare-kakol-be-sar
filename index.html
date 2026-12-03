@@ -1268,6 +1268,7 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 .mepage .mpav{position:relative;z-index:1}
 @media (max-width:760px){#fabNew{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
+#callui:not(.mini):not(.tilebig) #tiles:has(.tile:nth-child(3)){bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 html[data-k-in] .m:not(.mine){background:var(--in)!important;color:var(--tinink)!important}
 html[data-k-br] .m{border-radius:var(--br)!important}
 html[data-k-br] .m::after,html[data-k-notail] .m::after{display:none!important}
@@ -1489,7 +1490,7 @@ html.noavcall .tile.novid .tn,html.noavcall #tiles.solo .tile.novid:not(.me) .tn
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۰۴" title="نسخه ۲٫۰۴">۲.۰۴</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۰۵" title="نسخه ۲٫۰۵">۲.۰۵</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2172,7 +2173,7 @@ function openSettings() {
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۰۴)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۰۵)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -4075,6 +4076,7 @@ function makePC(peer) {
     if (peer.descSent) sendSignal('ice', peer.uid, e.candidate.toJSON()); else peer.outIce.push(e.candidate.toJSON());
     renderDiag();
   };
+  pc.onicecandidateerror = e => { if (peer.pc !== pc || !call) return; peer.icErr = (peer.icErr || 0) + 1; if (/turn/i.test(e.url || '') && peer.icErr <= 3) diag('turn ' + (e.errorCode || '') + ' ' + String(e.errorText || '').slice(0, 40)); };
   pc.oniceconnectionstatechange = () => { if (peer.pc === pc) { renderDiag(); onPeerState(peer); } };
   pc.onconnectionstatechange = () => { if (peer.pc === pc) onPeerState(peer); };
   /* browser produced no network candidates at all (VPN / privacy mode / data saver blocking WebRTC): retry through the TURN relay only */
