@@ -1507,7 +1507,7 @@ html.noavcall .tile.novid .tn,html.noavcall #tiles.solo .tile.novid:not(.me) .tn
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۱۱" title="نسخه ۲٫۱۱">۲.۱۱</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۱۲" title="نسخه ۲٫۱۲">۲.۱۲</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2222,7 +2222,7 @@ function openSettings() {
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۱۱)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۱۲)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3973,13 +3973,22 @@ function ringStart() {
 }
 function ringStop() { clearInterval(ringIv); ringIv = null; }
 
+/* switch Android into call audio mode BEFORE the mic opens, otherwise the echo canceller can attach too early and miss */
+const nativeCall = (on, video) => { try { if (window.KKNative) KKNative.callState(!!on, !!video); } catch (_) {} };
+async function fixAec(st) {
+  try {
+    const t = st && st.getAudioTracks()[0]; if (!t || !t.applyConstraints) return;
+    const g = t.getSettings ? t.getSettings() : {};
+    if (g.echoCancellation === false || g.noiseSuppression === false) await t.applyConstraints({ echoCancellation: true, noiseSuppression: true, autoGainControl: true });
+  } catch (_) {}
+}
 async function getMedia(kind) {
   const aud = { echoCancellation: { ideal: true }, noiseSuppression: { ideal: true }, autoGainControl: { ideal: true }, channelCount: 1, voiceIsolation: true };
   const tries = kind === 'video'
     ? [{ audio: aud, video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 360 }, frameRate: { ideal: 20, max: 24 } } }, { audio: aud, video: true }]
     : [{ audio: aud }, { audio: true }];
   let err = null;
-  for (const c of tries) { try { return await navigator.mediaDevices.getUserMedia(c); } catch (e) { err = e; } }
+  for (const c of tries) { try { const st = await navigator.mediaDevices.getUserMedia(c); await fixAec(st); return st; } catch (e) { err = e; } }
   const nm = err && err.name;
   toast(nm === 'NotReadableError' || nm === 'AbortError' ? 'میکروفون یا دوربین در اختیار برنامهٔ دیگری است؛ آن برنامه را ببندید و دوباره امتحان کنید'
     : nm === 'NotFoundError' ? 'میکروفون پیدا نشد؛ اتصال هدفون یا میکروفون را بررسی کنید'
@@ -4422,6 +4431,7 @@ async function startCall(kind) {
   }
   starting = true;
   try {
+    nativeCall(true, kind === 'video');
     const stream = await getMedia(kind); if (!stream) return;
     await ensureIce();
     const { data: id, error } = await sb.rpc('start_call', { conv: c.id, kind });
@@ -4437,12 +4447,13 @@ async function startCall(kind) {
     call.timer = setTimeout(() => { if (call && !call.peers.size) endCall('timeout'); }, c.type === 'group' ? 15 * 60000 : 45000);
     if (c.type === 'group') setCallStatus('منتظر پیوستن اعضا…');
     startLoops();
-  } finally { starting = false; }
+  } finally { starting = false; if (!call) nativeCall(false); }
 }
 async function joinCall(row) {
   if (call || starting) return toast('یک تماس دیگر در جریان است');
   starting = true;
   try {
+    nativeCall(true, row.call_type === 'video');
     const stream = await getMedia(row.call_type);
     if (!stream) { if (!row.is_group) await sb.rpc('decline_call', { call: row.id }).then(() => {}); return; }
     await ensureIce();
@@ -4456,7 +4467,7 @@ async function joinCall(row) {
     const { error } = await sb.rpc('answer_call', { call: row.id, with_video: row.call_type === 'video' });
     if (error) { toast('پیوستن به تماس ممکن نشد'); cleanupCall(); return; }
     startLoops();
-  } finally { starting = false; }
+  } finally { starting = false; if (!call) nativeCall(false); }
 }
 async function endCall(reason) {
   if (!call) return;
