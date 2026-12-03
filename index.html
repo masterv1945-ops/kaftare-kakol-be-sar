@@ -1268,6 +1268,14 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 .mepage .mpav{position:relative;z-index:1}
 @media (max-width:760px){#fabNew{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
+html[data-k-hmore] #tgMore{display:none!important}
+html[data-tal=c] .tgt h1{text-align:center}
+html[data-k-tsz] .tgbar h1,html[data-k-tsz] #tgTitle{font-size:var(--tsz)!important}
+html[data-k-ssz] .sit{zoom:var(--ssz)}
+html[data-k-fsz] #fabNew{width:var(--fsz)!important;height:var(--fsz)!important}
+html[data-k-fby] #fabNew{bottom:calc(var(--fby) + env(safe-area-inset-bottom,0px))!important}
+html[data-k-nis] #tgNav button .ni svg.i{width:var(--nis)!important;height:var(--nis)!important}html[data-k-nis] #tgNav button .ni{height:calc(var(--nis) + 4px)!important}
+html[data-k-nvf] #tgNav{inset-inline:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;border-radius:30px!important;border:1px solid var(--line)!important;box-shadow:0 6px 22px rgba(0,0,0,.28)!important}
 html[data-k-hstory] #storyRow,html[data-k-hchips] #chips,html[data-k-htabs] #side .tabs,html[data-k-hsrch] #tgSearch,html[data-k-hnvu] #nvUsers,html[data-k-hnvs] #nvSet,html[data-k-hnvm] #nvMe{display:none!important}
 #studio .ordl{display:grid;gap:6px;margin:6px 0 10px}#studio .ordr{display:flex;align-items:center;gap:6px;background:var(--panel-2);border-radius:12px;padding:6px 10px}#studio .ordr span{flex:1}#studio .ordr button{width:34px;height:30px;border:0;border-radius:9px;background:var(--panel);color:var(--ink);font-size:13px;padding:0;min-height:0}#studio .ordr button:disabled{opacity:.3}
 #callui:not(.mini):not(.tilebig) #tiles:not(.solo),#callui:not(.mini):not(.tilebig) #tiles:has(.tile:nth-child(3)){bottom:calc(96px + env(safe-area-inset-bottom,0px))}
@@ -1492,7 +1500,7 @@ html.noavcall .tile.novid .tn,html.noavcall #tiles.solo .tile.novid:not(.me) .tn
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۰۹" title="نسخه ۲٫۰۹">۲.۰۹</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۱۰" title="نسخه ۲٫۱۰">۲.۱۰</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1830,7 +1838,7 @@ const TH_PRESETS = [
   ['نعنا', { bg: '#e8f3f0', panel: '#f6fbfa', ink: '#16302b', own: '#c9ebe3', in: '#ffffff' }, '#1f8a86']
 ];
 const TC = ['thd', 'tnv', 'tcb', 'tbg', 'twho', 'tbdc'];
-const TR = { br: 'px', mw: '%', tgp: 'px', tbdw: 'px', tcr: 'px', asz: 'px' };
+const TR = { fsz: 'px', fby: 'px', nis: 'px', ssz: '%', tsz: 'px', br: 'px', mw: '%', tgp: 'px', tbdw: 'px', tcr: 'px', asz: 'px' };
 const ORD_DEF = { ord: [['story', 'استوری‌ها'], ['chips', 'فیلترها (پوشه‌ها)'], ['tabs', 'تب گفتگوها / افراد']], nvo: [['nvChats', 'گفتگوها'], ['nvUsers', 'افراد'], ['nvSet', 'تنظیمات'], ['nvMe', 'پروفایل']] };
 const ORD_EL = { story: '#storyRow', chips: '#chips', tabs: '#side .tabs' };
 function ordOf(k) { const d = ORD_DEF[k].map(x => x[0]), a = ((ui.t || {})[k] || []).filter(x => d.includes(x)); d.forEach(x => { if (!a.includes(x)) a.push(x); }); return a; }
@@ -1841,7 +1849,7 @@ function applyOrder() {
   else { side.concat(lst).forEach(e => e && (e.style.order = '')); Object.values(ORD_EL).forEach(x => { const e = q(x); if (e) e.style.order = ''; }); }
   ORD_DEF.nvo.forEach(([id], i) => { const e = q('#' + id); if (e) e.style.order = t.nvo ? ordOf('nvo').indexOf(id) : ''; });
 }
-const TT = ['hstory', 'hchips', 'htabs', 'hnvu', 'hnvs', 'hnvm', 'hsrch', 'cmp', 'hmeta', 'hwho', 'hmm', 'hnl', 'hdv', 'hprev', 'noanim', 'notail', 'sh'];
+const TT = ['hmore', 'nvf', 'hstory', 'hchips', 'htabs', 'hnvu', 'hnvs', 'hnvm', 'hsrch', 'cmp', 'hmeta', 'hwho', 'hmm', 'hnl', 'hdv', 'hprev', 'noanim', 'notail', 'sh'];
 function applyCustom() {
   const r = document.documentElement, t = ui.t || {};
   const set = (k, v) => { if (v !== undefined && v !== '') r.style.setProperty(k, v); else r.style.removeProperty(k); };
@@ -1867,7 +1875,10 @@ function applyCustom() {
   set('--tf', t.font); flag('tf', !!t.font);
   if (t.fab) r.setAttribute('data-fab', t.fab); else r.removeAttribute('data-fab');
   flag('fw', !!t.fw);
-  applyOrder();
+  if (t.tal) r.setAttribute('data-tal', t.tal); else r.removeAttribute('data-tal');
+  if (t.fx) r.setAttribute('data-fx', t.fx); else r.removeAttribute('data-fx');
+  SAFE(() => { const h = $('#tgTitle'); if (h && !netTxt()) h.textContent = t.ttl || 'کفتر کاکل به سر'; });
+  applyOrder(); SAFE(placeFab);
 }
 function applyUi() {
   const r = document.documentElement;
@@ -2014,7 +2025,7 @@ async function loadBlocks() { const { data } = await sb.from('blocks').select('b
 async function loadStars() { const { data } = await sb.from('starred_messages').select('message_id').eq('user_id', me.id); stars = new Set((data || []).map(r => r.message_id)); }
 function renderMe() {
   const p = prof(me.id);
-  { const t = $('#tgTitle'); if (t) t.innerHTML = netTxt() || 'کفتر کاکل به سر'; const nm = $('#nvMe .ni'); if (nm) nm.innerHTML = uAv(me.id, false, 'xs'); }
+  { const t = $('#tgTitle'); if (t) t.innerHTML = netTxt() || esc((ui.t && ui.t.ttl) || 'کفتر کاکل به سر'); const nm = $('#nvMe .ni'); if (nm) nm.innerHTML = uAv(me.id, false, 'xs'); }
   $('#meBtn').innerHTML = `${uAv(me.id, false, 'sm')}<span style="min-width:0"><b>${netTxt() || esc(p.display_name || p.username)}</b><small dir="ltr">@${esc(p.username)}</small></span>`;
 }
 
@@ -2094,6 +2105,13 @@ const ST_SPEC = [
     ['o', 'ord', 'ترتیب بخش‌های بالای لیست'], ['o', 'nvo', 'ترتیب دکمه‌های نوار پایین'],
     ['t', 'hstory', 'پنهان‌کردن نوار استوری‌ها'], ['t', 'hchips', 'پنهان‌کردن فیلترها'], ['t', 'htabs', 'پنهان‌کردن تب گفتگوها/افراد'], ['t', 'hsrch', 'پنهان‌کردن دکمه‌ی جستجوی بالا'],
     ['t', 'hnvu', 'حذف دکمه‌ی «افراد» از نوار پایین'], ['t', 'hnvs', 'حذف دکمه‌ی «تنظیمات» از نوار پایین'], ['t', 'hnvm', 'حذف دکمه‌ی «پروفایل» از نوار پایین']]],
+  ['شخصی‌سازی بیشتر صفحه‌ی اصلی', [
+    ['x', 'ttl', 'عنوان بالای صفحه (به‌جای «کفتر کاکل به سر»)'], ['r', 'tsz', 'اندازه‌ی عنوان', 14, 34, 1, 'px', 20],
+    ['g', 'tal', 'جای عنوان', [['', 'کنار'], ['c', 'وسط']]], ['t', 'hmore', 'پنهان‌کردن دکمه‌ی سه‌نقطه‌ی بالا'],
+    ['r', 'ssz', 'اندازه‌ی استوری‌ها', 60, 160, 5, '٪', 100],
+    ['g', 'fx', 'جای دکمه‌ی +', [['', 'بالای گفتگوها'], ['l', 'چپ'], ['c', 'وسط'], ['r', 'راست']]],
+    ['r', 'fsz', 'اندازه‌ی دکمه‌ی +', 36, 72, 1, 'px', 46], ['r', 'fby', 'ارتفاع دکمه‌ی + از پایین', 70, 220, 2, 'px', 112],
+    ['r', 'nis', 'اندازه‌ی آیکن‌های نوار پایین', 18, 38, 1, 'px', 24], ['t', 'nvf', 'نوار پایین شناور و گرد']]],
   ['قلم و حرکت', [
     ['g', 'font', 'قلم برنامه', TH_FONTS], ['t', 'noanim', 'خاموش‌کردن همه‌ی انیمیشن‌ها (سبک‌تر)']]]
 ];
@@ -2107,6 +2125,7 @@ function openStudio() {
     if (ty === 'c') { const cur = k === 'accent' ? (ui.accent || cvar('--accent')) : (T[k] || cvar(it[3])); return `<label class="strow"><span>${label}</span><span class="sti">${(k === 'accent' ? ui.accent : T[k]) ? `<button type="button" class="stun" data-un="${k}" aria-label="پیش‌فرض">↺</button>` : ''}<input type="color" data-t="c" data-k="${k}" value="${cur}"></span></label>`; }
     if (ty === 'r') { const [, , , mn, mx, stp, u, df] = it; const has = T[k] !== undefined && T[k] !== ''; return `<label class="f">${label}: <b>${has ? T[k] + u : 'پیش‌فرض'}</b>${has ? `<button type="button" class="stun" data-un="${k}" aria-label="پیش‌فرض">↺</button>` : ''}<input type="range" data-t="r" data-k="${k}" data-u="${u}" min="${mn}" max="${mx}" step="${stp}" value="${has ? T[k] : df}"></label>`; }
     if (ty === 'g') return `<b class="stl">${label}</b><div class="seg3" data-sg="${k}">${it[3].map(([v, l]) => `<button type="button" data-v="${esc(v)}" class="${(T[k] || '') === v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+    if (ty === 'x') return `<label class="f">${label}<input type="text" data-t="x" data-k="${k}" maxlength="30" value="${esc(T[k] || '')}" placeholder="کفتر کاکل به سر"></label>`;
     if (ty === 'o') { const a = ordOf(k), L = Object.fromEntries(ORD_DEF[k]); return `<b class="stl">${label}${T[k] ? `<button type="button" class="stun" data-un="${k}" aria-label="پیش‌فرض">↺</button>` : ''}</b><div class="ordl">${a.map((id, i) => `<div class="ordr"><span>${L[id]}</span><button type="button" data-mv="${k}:${i}:-1" ${i === 0 ? 'disabled' : ''}>▲</button><button type="button" data-mv="${k}:${i}:1" ${i === a.length - 1 ? 'disabled' : ''}>▼</button></div>`).join('')}</div>`; }
     if (ty === 't') return `<label class="sw"><span>${label}</span><input type="checkbox" data-t="t" data-k="${k}" ${T[k] ? 'checked' : ''}></label>`;
     if (ty === 'w') return `${['c'].map(() => '').join('')}
@@ -2141,6 +2160,7 @@ function openStudio() {
     const el = e.target, k = el.dataset.k; if (!k) return;
     if (el.dataset.t === 'c') { if (k === 'accent') ui.accent = el.value; else t()[k] = el.value; if (k === 'wc1' || k === 'wc2') wallApply(); }
     else if (el.dataset.t === 'r') { t()[k] = +el.value; const b = el.parentNode.querySelector('b'); if (b) b.textContent = el.value + el.dataset.u; if (k === 'wang') wallApply(); if (k === 'wang' || k === 'dim') { } }
+    else if (el.dataset.t === 'x') t()[k] = el.value.trim();
     else if (el.dataset.t === 't') t()[k] = el.checked ? 1 : 0;
     refresh();
   };
@@ -2193,7 +2213,7 @@ function openSettings() {
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۰۹)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۱۰)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2479,7 +2499,8 @@ $('#fabNew').innerHTML = icon('plus'); $('#fabNew').onclick = () => $('#newGroup
 function placeFab() {
   const f = $('#fabNew'), sd = $('#side'), ni = document.getElementById('nvChats'); if (!f || !sd || !ni) return;
   const r = ni.getBoundingClientRect(), sr = (f.offsetParent || sd).getBoundingClientRect(); if (!r.width) return;
-  f.style.left = Math.round(r.left + r.width / 2 - sr.left - 23) + 'px';
+  const fz = f.offsetWidth || 46, fx = (ui.t || {}).fx;
+  f.style.left = Math.round(fx === 'l' ? 20 : fx === 'r' ? sr.width - 20 - fz : fx === 'c' ? (sr.width - fz) / 2 : r.left + r.width / 2 - sr.left - fz / 2) + 'px';
 }
 SAFE(() => { const ro = new ResizeObserver(placeFab); ['side'].forEach(i => { const e = document.getElementById(i); if (e) ro.observe(e); }); const nv = document.getElementById('tgNav'); if (nv) ro.observe(nv); });
 addEventListener('resize', placeFab); document.addEventListener('click', () => setTimeout(placeFab, 60), true); setTimeout(placeFab, 300);
