@@ -1268,6 +1268,23 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 .mepage .mpav{position:relative;z-index:1}
 @media (max-width:760px){#fabNew{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
+html[data-k-tmo] .m.mine,html[data-k-tmo] .m.mine .body{color:var(--tmo)!important}
+html[data-k-tin2] .m:not(.mine),html[data-k-tin2] .m:not(.mine) .body{color:var(--tin2)!important}
+html[data-k-tlk] .m a{color:var(--tlk)!important}
+html[data-k-tms] .m .meta{font-size:var(--tms)!important}
+html[data-k-imr] .m img,html[data-k-imr] .m video{border-radius:var(--imr)!important}
+html[data-k-chh] .chat-h{padding-block:var(--chh)!important}
+html[data-k-hday] .day{display:none!important}
+html[data-k-tsnd] .composer .send{background:var(--tsnd)!important;color:var(--tsndi)!important}
+html[data-k-hemo] #emojiBtn,html[data-k-hatt] #attachBtn,html[data-k-hrec] #recBtn{display:none!important}
+html[data-k-trow] #list .row{background:var(--trow)!important}
+html[data-bsh=sq] .badge{border-radius:6px!important}
+html[data-k-hdot] .av .dot{display:none!important}
+html[data-k-hpin] .pinned{display:none!important}
+html[data-k-htime] #list .row time{display:none!important}
+html[data-k-crd] #modal .card{border-radius:var(--crd)!important}
+html[data-k-bsr] .btn{border-radius:var(--bsr)!important}
+html[data-k-tcl] #callui{background:var(--tcl)!important}
 html[data-k-rpd] #list .row{padding-block:var(--rpd)!important}
 @media (max-width:760px){
 html[data-nvp=top] #side>.tgbar{margin-bottom:88px}
@@ -1507,7 +1524,7 @@ html.noavcall .tile.novid .tn,html.noavcall #tiles.solo .tile.novid:not(.me) .tn
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۱۲" title="نسخه ۲٫۱۲">۲.۱۲</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۱۳" title="نسخه ۲٫۱۳">۲.۱۳</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1836,6 +1853,9 @@ const lumOf = h => { const n = parseInt(toHex(h).slice(1), 16); return 0.299 * (
 const inkFor = h => lumOf(h) > 150 ? '#14202b' : '#ffffff';
 const TH_FONTS = [['', 'پیش‌فرض'], ["Tahoma,'Segoe UI',Arial,sans-serif", 'ساده'], ["'Noto Naskh Arabic','Times New Roman',serif", 'کتابی'], ["ui-monospace,Consolas,monospace", 'تایپی']];
 const TH_PRESETS = [
+  ['سرخابی', { bg: '#1a0f16', panel: '#27151f', ink: '#ffeaf3', own: '#8a2a55', in: '#33202b' }, '#ff5c9d'],
+  ['اقیانوس', { bg: '#07161f', panel: '#0d2433', ink: '#e6f6ff', own: '#146a8f', in: '#12303f' }, '#27c3e6'],
+  ['خاکستری', { bg: '#1c1c1e', panel: '#2a2a2d', ink: '#f2f2f2', own: '#4a4a52', in: '#333337' }, '#9aa0ff'],
   ['تلگرام تیره', { bg: '#0e1621', panel: '#17212b', ink: '#f5f5f5', own: '#2b5278', in: '#182533' }, '#2f8fe6'],
   ['آمولد', { bg: '#000000', panel: '#0b0b0d', ink: '#ffffff', own: '#17406b', in: '#141416' }, '#3da5ff'],
   ['شب بنفش', { bg: '#130f1f', panel: '#1c1730', ink: '#efeaff', own: '#4b3a86', in: '#261f3f' }, '#a77bf0'],
@@ -1844,8 +1864,8 @@ const TH_PRESETS = [
   ['کاغذ', { bg: '#f4efe6', panel: '#fbf8f2', ink: '#2b2620', own: '#cfe3f7', in: '#ffffff' }, '#3b82c4'],
   ['نعنا', { bg: '#e8f3f0', panel: '#f6fbfa', ink: '#16302b', own: '#c9ebe3', in: '#ffffff' }, '#1f8a86']
 ];
-const TC = ['thd', 'tnv', 'tcb', 'tbg', 'twho', 'tbdc'];
-const TR = { rpd: 'px', fsz: 'px', fby: 'px', nis: 'px', ssz: '%', tsz: 'px', br: 'px', mw: '%', tgp: 'px', tbdw: 'px', tcr: 'px', asz: 'px' };
+const TC = ['tmo', 'tin2', 'tlk', 'tsnd', 'trow', 'tcl', 'thd', 'tnv', 'tcb', 'tbg', 'twho', 'tbdc'];
+const TR = { tms: 'px', imr: 'px', chh: 'px', crd: 'px', bsr: 'px', rpd: 'px', fsz: 'px', fby: 'px', nis: 'px', ssz: '%', tsz: 'px', br: 'px', mw: '%', tgp: 'px', tbdw: 'px', tcr: 'px', asz: 'px' };
 const ORD_DEF = { ord: [['story', 'استوری‌ها'], ['chips', 'فیلترها (پوشه‌ها)'], ['tabs', 'تب گفتگوها / افراد']], nvo: [['nvChats', 'گفتگوها'], ['nvUsers', 'افراد'], ['nvSet', 'تنظیمات'], ['nvMe', 'پروفایل']] };
 const ORD_EL = { story: '#storyRow', chips: '#chips', tabs: '#side .tabs' };
 function ordOf(k) { const d = ORD_DEF[k].map(x => x[0]), a = ((ui.t || {})[k] || []).filter(x => d.includes(x)); d.forEach(x => { if (!a.includes(x)) a.push(x); }); return a; }
@@ -1856,7 +1876,7 @@ function applyOrder() {
   else { side.concat(lst).forEach(e => e && (e.style.order = '')); Object.values(ORD_EL).forEach(x => { const e = q(x); if (e) e.style.order = ''; }); }
   ORD_DEF.nvo.forEach(([id], i) => { const e = q('#' + id); if (e) e.style.order = t.nvo ? ordOf('nvo').indexOf(id) : ''; });
 }
-const TT = ['hmore', 'nvf', 'hstory', 'hchips', 'htabs', 'hnvu', 'hnvs', 'hnvm', 'hsrch', 'cmp', 'hmeta', 'hwho', 'hmm', 'hnl', 'hdv', 'hprev', 'noanim', 'notail', 'sh'];
+const TT = ['hday', 'hemo', 'hatt', 'hrec', 'hdot', 'hpin', 'htime', 'hmore', 'nvf', 'hstory', 'hchips', 'htabs', 'hnvu', 'hnvs', 'hnvm', 'hsrch', 'cmp', 'hmeta', 'hwho', 'hmm', 'hnl', 'hdv', 'hprev', 'noanim', 'notail', 'sh'];
 function applyCustom() {
   const r = document.documentElement, t = ui.t || {};
   const set = (k, v) => { if (v !== undefined && v !== '') r.style.setProperty(k, v); else r.style.removeProperty(k); };
@@ -1883,6 +1903,8 @@ function applyCustom() {
   if (t.fab) r.setAttribute('data-fab', t.fab); else r.removeAttribute('data-fab');
   flag('fw', !!t.fw);
   if (t.tal) r.setAttribute('data-tal', t.tal); else r.removeAttribute('data-tal');
+  set('--tsndi', t.tsnd ? inkFor(t.tsnd) : '');
+  if (t.bsh) r.setAttribute('data-bsh', t.bsh); else r.removeAttribute('data-bsh');
   if (t.nvp) r.setAttribute('data-nvp', t.nvp); else r.removeAttribute('data-nvp');
   if (t.fx) r.setAttribute('data-fx', t.fx); else r.removeAttribute('data-fx');
   SAFE(() => { const h = $('#tgTitle'); if (h && !netTxt()) h.textContent = t.ttl || 'کفتر کاکل به سر'; });
@@ -2121,6 +2143,15 @@ const ST_SPEC = [
     ['r', 'fsz', 'اندازه‌ی دکمه‌ی +', 36, 72, 1, 'px', 46], ['r', 'fby', 'ارتفاع دکمه‌ی + از پایین', 70, 220, 2, 'px', 112],
     ['g', 'nvp', 'جای نوار ناوبری', [['', 'پایین'], ['top', 'بالا']]], ['r', 'rpd', 'فاصله‌ی عمودی ردیف‌های لیست', 4, 22, 1, 'px', 11],
     ['r', 'nis', 'اندازه‌ی آیکن‌های نوار پایین', 18, 38, 1, 'px', 24], ['t', 'nvf', 'نوار پایین شناور و گرد']]],
+  ['جزئیات پیام‌ها و چت', [
+    ['c', 'tmo', 'رنگ نوشته‌ی پیام‌های من', '--own-ink'], ['c', 'tin2', 'رنگ نوشته‌ی پیام‌های دیگران', '--ink'], ['c', 'tlk', 'رنگ لینک‌ها', '--accent'],
+    ['r', 'tms', 'اندازه‌ی ساعت و تیک پیام', 8, 16, 1, 'px', 11], ['r', 'imr', 'گردی گوشه‌ی عکس و ویدیو', 0, 28, 1, 'px', 12],
+    ['r', 'chh', 'ارتفاع نوار بالای چت', 4, 24, 1, 'px', 10], ['t', 'hday', 'پنهان‌کردن برچسب تاریخ بین پیام‌ها'],
+    ['c', 'tsnd', 'رنگ دکمه‌ی ارسال', '--accent'], ['t', 'hemo', 'پنهان‌کردن دکمه‌ی ایموجی'], ['t', 'hatt', 'پنهان‌کردن دکمه‌ی پیوست'], ['t', 'hrec', 'پنهان‌کردن دکمه‌ی پیام صوتی']]],
+  ['جزئیات لیست و برنامه', [
+    ['c', 'trow', 'رنگ پس‌زمینه‌ی ردیف‌ها', '--panel'], ['g', 'bsh', 'شکل شمارنده‌ی خوانده‌نشده', [['', 'گرد'], ['sq', 'چهارگوش']]],
+    ['t', 'hdot', 'پنهان‌کردن نقطه‌ی آنلاین'], ['t', 'hpin', 'پنهان‌کردن آیکن سنجاق'], ['t', 'htime', 'پنهان‌کردن ساعت در لیست'],
+    ['r', 'crd', 'گردی پنجره‌ها و کارت‌ها', 0, 36, 1, 'px', 20], ['r', 'bsr', 'گردی دکمه‌ها', 0, 30, 1, 'px', 14], ['c', 'tcl', 'رنگ پس‌زمینه‌ی صفحه‌ی تماس', '--bg']]],
   ['قلم و حرکت', [
     ['g', 'font', 'قلم برنامه', TH_FONTS], ['t', 'noanim', 'خاموش‌کردن همه‌ی انیمیشن‌ها (سبک‌تر)']]]
 ];
@@ -2222,7 +2253,7 @@ function openSettings() {
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۱۲)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۱۳)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
