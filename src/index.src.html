@@ -1270,7 +1270,7 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
 html[data-k-hstory] #storyRow,html[data-k-hchips] #chips,html[data-k-htabs] #side .tabs,html[data-k-hsrch] #tgSearch,html[data-k-hnvu] #nvUsers,html[data-k-hnvs] #nvSet,html[data-k-hnvm] #nvMe{display:none!important}
 #studio .ordl{display:grid;gap:6px;margin:6px 0 10px}#studio .ordr{display:flex;align-items:center;gap:6px;background:var(--panel-2);border-radius:12px;padding:6px 10px}#studio .ordr span{flex:1}#studio .ordr button{width:34px;height:30px;border:0;border-radius:9px;background:var(--panel);color:var(--ink);font-size:13px;padding:0;min-height:0}#studio .ordr button:disabled{opacity:.3}
-#callui:not(.mini):not(.tilebig) #tiles:not(:has(.tile:nth-child(2))),#callui:not(.mini):not(.tilebig) #tiles:has(.tile:nth-child(3)){bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+#callui:not(.mini):not(.tilebig) #tiles:not(.solo),#callui:not(.mini):not(.tilebig) #tiles:has(.tile:nth-child(3)){bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 html[data-k-in] .m:not(.mine){background:var(--in)!important;color:var(--tinink)!important}
 html[data-k-br] .m{border-radius:var(--br)!important}
 html[data-k-br] .m::after,html[data-k-notail] .m::after{display:none!important}
@@ -1492,7 +1492,7 @@ html.noavcall .tile.novid .tn,html.noavcall #tiles.solo .tile.novid:not(.me) .tn
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۰۷" title="نسخه ۲٫۰۷">۲.۰۷</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۰۸" title="نسخه ۲٫۰۸">۲.۰۸</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2193,7 +2193,7 @@ function openSettings() {
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۰۷)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۰۸)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2543,6 +2543,7 @@ const CTX_IC = Object.assign(Object.create(null), {
   'دیده‌شده توسط': { p: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>' },
   'سنجاق در گفتگو': { p: CX_PIN }, 'برداشتن سنجاق': { p: CX_PIN },
   'ذخیره': { p: CX_STAR }, 'حذف از ذخیره‌شده‌ها': { p: CX_STAR },
+  'دانلود': { p: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>' },
   'باز کردن تصویر': { p: CX_IMG }, 'فایل یا عکس': { p: CX_IMG }, 'رسانه‌ها و فایل‌ها': { p: CX_IMG },
   'حذف برای خودم': { p: CX_TRASH, d: 1 }, 'حذف برای همه': { p: CX_TRASH, d: 1 },
   'نظرسنجی': { p: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>' },
@@ -3021,6 +3022,13 @@ function msgMenu(id, x, y) {
     items.push([isPinned ? '📌 برداشتن سنجاق' : '📌 سنجاق در گفتگو', () => togglePin(m)]);
     items.push([stars.has(id) ? '⭐ حذف از ذخیره‌شده‌ها' : '⭐ ذخیره', () => toggleStar(m)]);
     if (m.kind === 'image' && m.attachment_path) items.push(['باز کردن تصویر', () => openLightbox(m.attachment_path)]);
+    if (m.attachment_path) items.push(['دانلود', async () => {
+      const name = (m.metadata && m.metadata.name) || (m.kind === 'image' ? 'image.jpg' : 'file');
+      toast('در حال آماده‌سازی دانلود…');
+      const u = await signed(m.attachment_path, { download: name });
+      if (!u) return toast('دانلود ممکن نشد');
+      const a = document.createElement('a'); a.href = u; a.download = name; a.rel = 'noopener'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500);
+    }]);
   }
   items.push(['حذف برای خودم', async () => { const { error } = await sb.from('message_deletions').insert({ user_id: me.id, message_id: id }); if (error) return toast('حذف نشد'); msgs = msgs.filter(x => x.id !== id); $('#msgs')?.querySelector('[data-id="' + id + '"]')?.remove(); }]);
   if (mine && !m.deleted_at) items.push(['حذف برای همه', async () => {
