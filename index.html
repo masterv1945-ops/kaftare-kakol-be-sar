@@ -1268,6 +1268,10 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 .mepage .mpav{position:relative;z-index:1}
 @media (max-width:760px){#fabNew{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
+#giMem .mrow .btn.mini{padding:5px 10px;font-size:12px;min-height:0;margin-inline-start:auto;white-space:nowrap}
+#giMem .mrow .ib{flex:none}
+.btn.danger{color:#e5484d;border-color:#e5484d}
+#svReply button[type=submit]{transform:scaleX(-1)}
 #selBar{position:absolute;inset:0;z-index:6;display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--panel);border-bottom:1px solid var(--line)}
 #selBar .sp{flex:1}#selBar b{font-size:15px}
 #selBar button{border:0;background:var(--panel-2);color:var(--ink);border-radius:12px;padding:8px 11px;font:inherit;font-size:13.5px;font-weight:600;min-height:0}
@@ -1538,7 +1542,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۱۷" title="نسخه ۲٫۱۷">۲.۱۷</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۱۸" title="نسخه ۲٫۱۸">۲.۱۸</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2267,7 +2271,7 @@ function openSettings() {
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۱۷)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۱۸)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2586,11 +2590,16 @@ document.addEventListener('visibilitychange', () => {
   try { const t = KKNative.pushToken(); if (t) sb.rpc('register_push_token', { p_token: t, p_platform: 'android' }); } catch (_) {}
 });
 window.__kkBack = () => {
+  const dg = document.querySelector('.hgd'); if (dg) { dg.click(); return true; }
+  if (selOn) { exitSel(); return true; }
+  const lb = $('#lb'); if (lb && !lb.hidden) { closeLb(); return true; }
+  const sv0 = $('#stv'); if (sv0 && !sv0.hidden) { if (!$('#svList').hidden) { $('#svList').hidden = true; return true; } closeStory(); return true; }
+  const bt = document.querySelector('#callui .tile.big'); if (bt) { $('#callui').classList.remove('tilebig'); bt.classList.remove('big'); return true; }
   const md = $('#modal'); if (md && !md.hidden) { closeModal(); return true; }
   const cx = $('#ctx'); if (cx && !cx.hidden) { hideCtx(); return true; }
   const em = $('#emojis'); if (em && !em.hidden) { em.hidden = true; return true; }
   const sb2 = $('#sBar'); if (sb2 && !sb2.hidden) { closeSearch(); return true; }
-  const cu = $('#callui'); if (cu && !cu.hidden && call) return false;
+  const cu = $('#callui'); if (cu && !cu.hidden && call) { if (!cu.classList.contains('mini')) { setMini(true); return true; } return false; }
   if (activeId) { activeId = null; renderSide(); renderMain(); return true; }
   if (tab !== 'chats') { tab = 'chats'; syncTabs(); return true; }
   return false;
@@ -2802,7 +2811,7 @@ function chatMenu(x, y) {
     if (error) return toast('حذف نشد: ' + error.message);
     activeId = null; await loadConvs(); renderMain(); toast('گفتگو حذف شد');
   }]);
-  if (c.created_by === me.id) items.push(['حذف گفتگو برای همه', async () => {
+  if (c.created_by === me.id || (c.type === 'group' && c.roles[me.id] === 'admin')) items.push(['حذف گفتگو برای همه', async () => {
     if (!confirm(c.type === 'group' ? 'این گروه برای همه‌ی اعضا برای همیشه حذف شود؟' : 'این گفتگو برای هر دو نفر برای همیشه حذف شود؟')) return;
     toast('در حال حذف…'); const gid = c.id; activeId = null; renderMain();
     const { error } = await sb.rpc('delete_conversation', { conv: gid });
@@ -2825,7 +2834,8 @@ async function openInfo(tabName) {
       ${isAdmin ? '<button class="btn ghost" type="button" id="giSave">ذخیره‌ی اطلاعات</button>' : ''}
       <div class="sec"><b>اعضا (${c.members.length})</b><div id="giMem"></div>${isAdmin ? '<button class="btn ghost" type="button" id="giAdd">+ افزودن عضو</button>' : ''}</div>
       ${isAdmin ? '<div class="sec"><b>لینک دعوت</b><div class="invite" id="giInv" dir="ltr">…</div><button class="btn ghost" type="button" id="giInvC">کپی لینک</button></div>' : ''}
-      ${isAdmin ? `<div class="sec"><label class="sw"><span>فقط ادمین‌ها پیام بدهند</span><input type="checkbox" id="giOnly" ${c.only_admins_can_post ? 'checked' : ''}></label></div>` : ''}`;
+      ${isAdmin ? `<div class="sec"><label class="sw"><span>فقط ادمین‌ها پیام بدهند</span><input type="checkbox" id="giOnly" ${c.only_admins_can_post ? 'checked' : ''}></label></div>` : ''}
+      ${isAdmin ? '<div class="sec"><button class="btn ghost danger" type="button" id="giDel">حذف گروه برای همه</button></div>' : ''}`;
   } else {
     const p = prof(otherId(c)) || {};
     body = `<div class="avedit"><span>${cAv(c, false)}</span><div><b>${esc(t)}</b><div class="hint" style="padding:0;text-align:start" dir="ltr">@${esc(p.username)}</div></div></div>
@@ -2839,8 +2849,8 @@ async function openInfo(tabName) {
   $('#giDis').onchange = async e => { const { error } = await sb.rpc('set_disappear', { conv: c.id, secs: +e.target.value }); if (error) toast('تغییر نکرد'); else { c.disappear_after_seconds = +e.target.value || null; toast('ذخیره شد'); } };
   const drawMembers = () => {
     const box = $('#giMem'); if (!box) return;
-    box.innerHTML = c.members.map(id => `<div class="mrow">${uAv(id, false, 'sm')}<span>${esc(nameOf(id))}${c.roles[id] === 'admin' ? ' <small class="role">ادمین</small>' : ''}</span>
-      ${isAdmin && id !== me.id ? `<button type="button" class="ib" data-adm="${id}" title="ادمین">${c.roles[id] === 'admin' ? '⬇' : '⬆'}</button><button type="button" class="ib" data-rm="${id}" title="حذف">${icon('x')}</button>` : ''}</div>`).join('');
+    box.innerHTML = c.members.map(id => `<div class="mrow">${uAv(id, false, 'sm')}<span>${esc(nameOf(id))}${id === c.created_by ? ' <small class="role">سازنده</small>' : c.roles[id] === 'admin' ? ' <small class="role">ادمین</small>' : ''}</span>
+      ${isAdmin && id !== me.id && id !== c.created_by ? `<button type="button" class="btn ghost mini" data-adm="${id}">${c.roles[id] === 'admin' ? 'برداشتن ادمین' : 'ادمین‌کردن'}</button><button type="button" class="ib" data-rm="${id}" title="حذف از گروه">${icon('x')}</button>` : ''}</div>`).join('');
   };
   if (c.type === 'group') {
     drawMembers();
@@ -2852,6 +2862,13 @@ async function openInfo(tabName) {
     if (isAdmin) {
       $('#giSave').onclick = async () => { const { error } = await sb.from('conversations').update({ title: $('#giT').value.trim() || c.title, description: $('#giD').value.trim() }).eq('id', c.id); if (error) return toast('ذخیره نشد'); await loadConvs(); renderHeader(); toast('ذخیره شد'); };
       $('#giFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; toast('در حال آپلود…'); const url = await uploadAvatar(f, 'g-' + c.id.slice(0, 8)); if (!url) return; const { error } = await sb.from('conversations').update({ avatar_url: url }).eq('id', c.id); if (error) return toast('ذخیره نشد'); await loadConvs(); renderHeader(); $('#giAv').innerHTML = cAv(active(), false); };
+      $('#giDel').onclick = async () => {
+        if (!confirm('این گروه برای همه‌ی اعضا برای همیشه حذف شود؟')) return;
+        const gid = c.id; closeModal(); toast('در حال حذف…'); activeId = null; renderMain();
+        const { error } = await sb.rpc('delete_conversation', { conv: gid });
+        await loadConvs(); renderSide(); renderMain();
+        toast(error ? 'حذف نشد: ' + error.message : 'گروه حذف شد');
+      };
       $('#giOnly').onchange = async e => { await sb.from('conversations').update({ only_admins_can_post: e.target.checked }).eq('id', c.id); };
       $('#giAdd').onclick = () => {
         const cand = Object.values(profiles).filter(p => !c.members.includes(p.id));
