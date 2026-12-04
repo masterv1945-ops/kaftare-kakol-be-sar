@@ -233,10 +233,24 @@ public class MainActivity extends Activity {
     @Override protected void onStart() { super.onStart(); fg = true; try { ((android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE)).cancelAll(); } catch (Exception ignored) {} }
     @Override protected void onStop() { super.onStop(); fg = false; }
 
-    @Override public void onBackPressed() {
-        web.evaluateJavascript("(function(){try{return !!(window.__kkBack&&window.__kkBack())}catch(e){return false}})()", v -> {
-            if (!"true".equals(v)) moveTaskToBack(true);
+    private void kkBack() {
+        web.evaluateJavascript("(function(){try{return !!(window.__kkBack&&window.__kkBack())}catch(e){return 'err:'+e.message}})()", v -> {
+            if (!"true".equals(v)) {
+                try { android.widget.Toast.makeText(this, "back: js=" + v, android.widget.Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
+                moveTaskToBack(true);
+            }
         });
+    }
+    private android.window.OnBackInvokedCallback backCb;
+    @Override public void onBackPressed() { kkBack(); }
+    @Override protected void onResume() {
+        super.onResume();
+        if (android.os.Build.VERSION.SDK_INT >= 33 && backCb == null) {
+            try {
+                backCb = () -> kkBack();
+                getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCb);
+            } catch (Throwable ignored) { backCb = null; }
+        }
     }
 
     // Deliberately NOT calling web.onPause()/onResume(): the page (and the call's WebRTC) must keep running in the background.
