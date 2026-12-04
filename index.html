@@ -1268,6 +1268,14 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 .mepage .mpav{position:relative;z-index:1}
 @media (max-width:760px){#fabNew{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
+#selBar{position:absolute;inset:0;z-index:6;display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+#selBar .sp{flex:1}#selBar b{font-size:15px}
+#selBar button{border:0;background:var(--panel-2);color:var(--ink);border-radius:12px;padding:8px 11px;font:inherit;font-size:13.5px;font-weight:600;min-height:0}
+#selBar button.dg{background:#e5484d;color:#fff}
+.chat-h{position:relative}
+#msgs.selmode .m{cursor:pointer;-webkit-user-select:none;user-select:none}
+#msgs .m.sel{outline:2px solid var(--accent);outline-offset:2px;position:relative}
+#msgs .m.sel::after{content:'✓';position:absolute;top:-8px;inset-inline-end:-6px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700;z-index:3}
 .hgd{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
 .hgc{background:var(--panel);color:var(--ink);border-radius:20px;padding:20px;width:min(340px,100%);display:grid;gap:10px;text-align:center}
 .hgc p{margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.7}
@@ -1529,7 +1537,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۱۵" title="نسخه ۲٫۱۵">۲.۱۵</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۱۶" title="نسخه ۲٫۱۶">۲.۱۶</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2258,7 +2266,7 @@ function openSettings() {
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۱۵)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۱۶)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3075,11 +3083,17 @@ function jumpTo(id) {
 /* ---------- gestures & clicks ---------- */
 function bindMsgGestures() {
   const box = $('#msgs');
-  box.addEventListener('contextmenu', e => { const el = e.target.closest('.m'); if (!el) return; e.preventDefault(); msgMenu(el.dataset.id, e.clientX, e.clientY); });
-  bindLongPress(box, '.m', (el, x, y) => msgMenu(el.dataset.id, x, y));
+  exitSel();
+  box.addEventListener('contextmenu', e => { const el = e.target.closest('.m'); if (!el) return; e.preventDefault(); if (selOn) return; msgMenu(el.dataset.id, e.clientX, e.clientY); });
+  bindLongPress(box, '.m', (el, x, y) => { if (el.classList.contains('sys')) return; try { navigator.vibrate && navigator.vibrate(15); } catch (_) {} if (selOn) toggleSel(el.dataset.id); else startSel(el.dataset.id); });
+  box.addEventListener('click', e => {
+    if (!selOn) return; const el = e.target.closest('.m'); if (!el) return;
+    e.stopPropagation(); e.preventDefault(); if (Date.now() - selT > 600) toggleSel(el.dataset.id);
+  }, true);
+  new MutationObserver(() => selPaint()).observe(box, { childList: true });
   box.addEventListener('dblclick', e => { const el = e.target.closest('.m'); if (!el || e.target.closest('button,a,audio,video,img')) return; toggleReaction(el.dataset.id, '👍'); });
   let sx = 0, sy = 0, el0 = null, dx = 0;
-  box.addEventListener('touchstart', e => { el0 = e.target.closest('.vp .wave, video, audio, input[type=range]') ? null : e.target.closest('.m'); if (!el0 || e.touches.length !== 1) { el0 = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; }, { passive: true });
+  box.addEventListener('touchstart', e => { el0 = selOn || e.target.closest('.vp .wave, video, audio, input[type=range]') ? null : e.target.closest('.m'); if (!el0 || e.touches.length !== 1) { el0 = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; }, { passive: true });
   box.addEventListener('touchmove', e => {
     if (!el0) return;
     dx = e.touches[0].clientX - sx; const dy = e.touches[0].clientY - sy;
@@ -3093,6 +3107,57 @@ function bindMsgGestures() {
     el0 = null;
   });
 }
+/* ---------- multi-select (long-press a message) ---------- */
+let selOn = false, selT = 0; const selSet = new Set();
+const selMsgs = () => msgs.filter(m => selSet.has(m.id));
+function startSel(id) { selOn = true; selT = Date.now(); selSet.clear(); selSet.add(id); selBar(); selPaint(); }
+function toggleSel(id) { if (selSet.has(id)) selSet.delete(id); else selSet.add(id); if (!selSet.size) return exitSel(); selBar(); selPaint(); }
+function exitSel() { selOn = false; selSet.clear(); const b = $('#selBar'); if (b) b.remove(); selPaint(); }
+function selPaint() { const box = $('#msgs'); if (!box) return; box.classList.toggle('selmode', selOn); box.querySelectorAll('.m').forEach(el => el.classList.toggle('sel', selSet.has(el.dataset.id))); }
+function selBar() {
+  const h = document.querySelector('#main .chat-h'); if (!h) return;
+  let b = $('#selBar'); if (!b) { b = document.createElement('div'); b.id = 'selBar'; h.appendChild(b); b.onclick = selAct; }
+  const L = selMsgs(), live = L.filter(m => !m.deleted_at), canAll = L.length && L.every(m => m.sender_id === me.id && !m.deleted_at);
+  b.innerHTML = `<button type="button" data-a="x" aria-label="لغو">✕</button><b>${selSet.size.toLocaleString('fa')} انتخاب</b><span class="sp"></span>`
+    + (live.length ? `<button type="button" data-a="copy">کپی</button><button type="button" data-a="fw">فوروارد</button><button type="button" data-a="star">⭐</button>` : '')
+    + `<button type="button" data-a="del" class="dg">حذف</button>`;
+  b.dataset.all = canAll ? '1' : '';
+}
+async function selAct(e) {
+  const a = e.target.closest('[data-a]'); if (!a) return; const act = a.dataset.a, L = selMsgs().sort((x, y) => (x.created_at < y.created_at ? -1 : 1)), live = L.filter(m => !m.deleted_at);
+  if (act === 'x') return exitSel();
+  if (act === 'copy') {
+    const t = live.filter(m => m.body).map(m => (live.length > 1 ? nameOf(m.sender_id) + ': ' : '') + m.body).join('\n');
+    if (!t) return toast('متنی برای کپی نیست'); SAFE(() => navigator.clipboard.writeText(t)); toast('کپی شد'); return exitSel();
+  }
+  if (act === 'fw') { if (!live.length) return; forwardMsg(live); return exitSel(); }
+  if (act === 'star') { const allS = live.every(m => stars.has(m.id)); for (const m of live) if (allS === stars.has(m.id)) await toggleStar(m); toast(allS ? 'از ذخیره‌شده‌ها برداشته شد' : 'ذخیره شد'); return exitSel(); }
+  if (act === 'del') {
+    const canAll = $('#selBar').dataset.all === '1', ids = L.map(m => m.id);
+    let mode = 'me';
+    if (canAll) { const r = await delChoice(ids.length); if (r === 'stay') return; mode = r; }
+    else if (!confirm('این ' + ids.length.toLocaleString('fa') + ' پیام فقط از لیست شما پاک شود؟')) return;
+    if (mode === 'all') {
+      const { data, error } = await sb.from('messages').update({ deleted_at: new Date().toISOString() }).in('id', ids).select('*');
+      if (error) return toast('حذف نشد: ' + error.message);
+      (data || []).forEach(d => { const i = msgs.findIndex(v => v.id === d.id); if (i >= 0) { msgs[i] = d; upsertMsg(d); } }); refreshConvs(); toast('برای همه حذف شد');
+    } else {
+      const { error } = await sb.from('message_deletions').insert(ids.map(id => ({ user_id: me.id, message_id: id })));
+      if (error) return toast('حذف نشد');
+      msgs = msgs.filter(x => !ids.includes(x.id)); ids.forEach(id => $('#msgs')?.querySelector('[data-id="' + id + '"]')?.remove()); toast('حذف شد');
+    }
+    exitSel();
+  }
+}
+function delChoice(n) {
+  return new Promise(res => {
+    const o = document.createElement('div'); o.className = 'hgd';
+    o.innerHTML = `<div class="hgc"><b>حذف ${n.toLocaleString('fa')} پیام</b><button type="button" data-r="all" class="hgr">حذف برای همه</button><button type="button" data-r="me">حذف فقط برای خودم</button><button type="button" data-r="stay" class="hgs">انصراف</button></div>`;
+    o.onclick = e => { const b = e.target.closest('[data-r]'); if (!b && e.target !== o) return; o.remove(); res(b ? b.dataset.r : 'stay'); };
+    document.body.appendChild(o);
+  });
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && selOn) exitSel(); });
 function msgMenu(id, x, y) {
   const m = msgs.find(v => v.id === id); if (!m || m.kind === 'system') return;
   const c = active(), mine = m.sender_id === me.id;
@@ -3255,22 +3320,25 @@ $('#starBtn').onclick = async () => {
   $('#starL').innerHTML = (data || []).map(m => { const c = convs.find(x => x.id === m.conversation_id); return `<button class="row" data-sc="${m.conversation_id}" data-sj="${m.id}" type="button"><div class="rm"><div class="rt"><b>${esc(nameOf(m.sender_id))} ${c ? '· ' + esc(convTitle(c)) : ''}</b><time>${fmtDay(m.created_at)}</time></div><div class="rp">${esc(m.body || previewKind(m))}</div></div></button>`; }).join('') || '<p class="hint">چیزی پیدا نشد.</p>';
   $('#starL').onclick = async e => { const b = e.target.closest('[data-sc]'); if (!b) return; closeModal(); await openConv(b.dataset.sc); jumpTo(b.dataset.sj); };
 };
-function forwardMsg(m) {
+function forwardMsg(m0) {
+  const list = [].concat(m0), m = list[0];
   openModal(`<div class="card info"><h3 style="margin:0 0 12px">فوروارد به…</h3><div id="fwL" class="mbody">${convs.map(c => `<button class="row" data-fc="${c.id}" type="button">${cAv(c)}<div class="rm"><div class="rt"><b>${esc(convTitle(c))}</b></div></div></button>`).join('')}</div><button class="btn ghost" id="fwX" type="button">بستن</button></div>`);
   $('#fwX').onclick = closeModal;
   $('#fwL').onclick = async e => {
     const b = e.target.closest('[data-fc]'); if (!b) return;
     const target = b.dataset.fc; closeModal();
-    let path = m.attachment_path;
-    if (path) {
-      const np = target + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '-' + path.split('/').pop();
-      const { error } = await sb.storage.from('attachments').copy(path, np);
-      if (error) return toast('فوروارد فایل ممکن نشد');
-      path = np;
+    for (const m of list) {
+      let path = m.attachment_path;
+      if (path) {
+        const np = target + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '-' + path.split('/').pop();
+        const { error } = await sb.storage.from('attachments').copy(path, np);
+        if (error) return toast('فوروارد فایل ممکن نشد');
+        path = np;
+      }
+      const { error } = await sb.from('messages').insert({ conversation_id: target, sender_id: me.id, kind: m.kind, body: m.body, attachment_path: path, metadata: m.metadata || {}, is_forwarded: true, forwarded_from_message: m.id });
+      if (error) return toast('فوروارد نشد: ' + error.message);
     }
-    const { error } = await sb.from('messages').insert({ conversation_id: target, sender_id: me.id, kind: m.kind, body: m.body, attachment_path: path, metadata: m.metadata || {}, is_forwarded: true, forwarded_from_message: m.id });
-    if (error) return toast('فوروارد نشد: ' + error.message);
-    toast('فوروارد شد'); refreshConvs();
+    toast(list.length > 1 ? list.length.toLocaleString('fa') + ' پیام فوروارد شد' : 'فوروارد شد'); refreshConvs();
   };
 }
 
