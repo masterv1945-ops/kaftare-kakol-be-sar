@@ -1542,7 +1542,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۲۰" title="نسخه ۲٫۲۰">۲.۲۰</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۲۱" title="نسخه ۲٫۲۱">۲.۲۱</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2271,7 +2271,7 @@ function openSettings() {
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۲۰)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۲۱)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2601,7 +2601,7 @@ function kkBack1() {
   const cx = $('#ctx'); if (cx && !cx.hidden) { hideCtx(); return true; }
   const em = $('#emojis'); if (em && !em.hidden) { em.hidden = true; return true; }
   const sb2 = $('#sBar'); if (sb2 && !sb2.hidden) { closeSearch(); return true; }
-  const cu = $('#callui'); if (cu && !cu.hidden && call) { if (!cu.classList.contains('mini')) { setMini(true); return true; } return false; }
+  const cu = $('#callui'); if (cu && !cu.hidden && call && !cu.classList.contains('mini')) { setMini(true); return true; }
   const rb = $('#replyBar'); if (rb && !rb.hidden && (replyTo || editing)) { replyTo = null; editing = null; renderReply(); return true; }
   const sd = $('#side'); if (sd && sd.classList.contains('searching')) { $('#tgSearch').click(); return true; }
   if (activeId || $('#app').classList.contains('chat-open')) { activeId = null; renderSide(); renderMain(); return true; }
