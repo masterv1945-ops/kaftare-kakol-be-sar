@@ -1268,6 +1268,11 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 .mepage .mpav{position:relative;z-index:1}
 @media (max-width:760px){#fabNew{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
+.hgd{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.hgc{background:var(--panel);color:var(--ink);border-radius:20px;padding:20px;width:min(340px,100%);display:grid;gap:10px;text-align:center}
+.hgc p{margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.7}
+.hgc button{border:0;border-radius:14px;padding:12px;font:inherit;font-weight:600;background:var(--panel-2);color:var(--ink)}
+.hgc .hgr{background:#e5484d;color:#fff}.hgc .hgs{background:transparent;color:var(--ink-2);font-weight:500}
 html[data-k-tmo] .m.mine,html[data-k-tmo] .m.mine .body{color:var(--tmo)!important}
 html[data-k-tin2] .m:not(.mine),html[data-k-tin2] .m:not(.mine) .body{color:var(--tin2)!important}
 html[data-k-tlk] .m a{color:var(--tlk)!important}
@@ -1524,7 +1529,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۱۴" title="نسخه ۲٫۱۴">۲.۱۴</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۱۵" title="نسخه ۲٫۱۵">۲.۱۵</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2253,7 +2258,7 @@ function openSettings() {
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۱۴)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۱۵)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -4418,6 +4423,7 @@ async function syncParticipants() {
     const { data, error } = await sb.from('call_participants').select('user_id,joined_at,left_at,is_screen_sharing,is_video_on').eq('call_id', c.id);
     if (error || !data || call !== c) return;
     const mine = data.find(r => r.user_id === me.id); if (!mine) return;
+    if (mine.left_at && c.group) { cleanupCall('تماس بسته شد'); return; }
     c.myJoined = mine.joined_at;
     for (const r of data) {
       if (r.user_id === me.id) continue;
@@ -4583,7 +4589,29 @@ async function updateBanner() {
 }
 
 /* ---------- controls ---------- */
-$('#btnHang').onclick = () => endCall('hangup');
+function hangChoice() {
+  return new Promise(res => {
+    const o = document.createElement('div'); o.className = 'hgd';
+    o.innerHTML = '<div class="hgc"><b>پایان تماس</b><p>شما سازنده‌ی این تماس هستید و دیگران هنوز در آن هستند.</p><button type="button" data-r="all" class="hgr">بستن تماس برای همه</button><button type="button" data-r="leave">فقط خروج من</button><button type="button" data-r="stay" class="hgs">ماندن در تماس</button></div>';
+    o.onclick = e => { const b = e.target.closest('[data-r]'); if (!b && e.target !== o) return; o.remove(); res(b ? b.dataset.r : 'stay'); };
+    document.body.appendChild(o);
+  });
+}
+async function endCallAll() {
+  if (!call) return;
+  const id = call.id;
+  try { await sendSignal('hangup', null, {}); } catch (_) {}
+  cleanupCall('');
+  await sb.rpc('end_call_all', { call: id });
+}
+$('#btnHang').onclick = async () => {
+  if (call && call.group && call.isCaller && call.peers.size > 0) {
+    const r = await hangChoice(); if (!call) return;
+    if (r === 'all') return endCallAll();
+    if (r === 'stay') return;
+  }
+  endCall('hangup');
+};
 /* ---------- keep the call alive while using the rest of the app / phone ---------- */
 let wakeLock = null;
 async function wakeOn() { try { if (navigator.wakeLock && !wakeLock && !document.hidden && call) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (_) {} }
