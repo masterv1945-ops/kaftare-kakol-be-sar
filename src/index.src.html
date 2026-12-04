@@ -1542,7 +1542,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۱۹" title="نسخه ۲٫۱۹">۲.۱۹</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۲۰" title="نسخه ۲٫۲۰">۲.۲۰</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2271,7 +2271,7 @@ function openSettings() {
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۱۹)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۲۰)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2589,7 +2589,9 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden || !me || !(window.KKNative && KKNative.pushToken)) return;
   try { const t = KKNative.pushToken(); if (t) sb.rpc('register_push_token', { p_token: t, p_platform: 'android' }); } catch (_) {}
 });
-window.__kkBack = () => {
+let kkBackT = 0;
+window.__kkBack = () => { try { return kkBack1(); } catch (e) { return true; } };
+function kkBack1() {
   const dg = document.querySelector('.hgd'); if (dg) { dg.click(); return true; }
   if (selOn) { exitSel(); return true; }
   const lb = $('#lb'); if (lb && !lb.hidden) { closeLb(); return true; }
@@ -2600,10 +2602,13 @@ window.__kkBack = () => {
   const em = $('#emojis'); if (em && !em.hidden) { em.hidden = true; return true; }
   const sb2 = $('#sBar'); if (sb2 && !sb2.hidden) { closeSearch(); return true; }
   const cu = $('#callui'); if (cu && !cu.hidden && call) { if (!cu.classList.contains('mini')) { setMini(true); return true; } return false; }
-  if (activeId) { activeId = null; renderSide(); renderMain(); return true; }
+  const rb = $('#replyBar'); if (rb && !rb.hidden && (replyTo || editing)) { replyTo = null; editing = null; renderReply(); return true; }
+  const sd = $('#side'); if (sd && sd.classList.contains('searching')) { $('#tgSearch').click(); return true; }
+  if (activeId || $('#app').classList.contains('chat-open')) { activeId = null; renderSide(); renderMain(); return true; }
   if (tab !== 'chats') { tab = 'chats'; syncTabs(); return true; }
-  return false;
-};
+  if (Date.now() - kkBackT < 2200) return false;
+  kkBackT = Date.now(); toast('برای خروج، دوباره بازگشت را بزنید'); return true;
+}
 $('#tgSearch').onclick = () => { const sd = $('#side'); sd.classList.toggle('searching'); if (sd.classList.contains('searching')) $('#gsearch').focus(); else { const g = $('#gsearch'); g.value = ''; g.dispatchEvent(new Event('input')); } };
 $('#tgMore').onclick = e => {
   const r = e.currentTarget.getBoundingClientRect();
