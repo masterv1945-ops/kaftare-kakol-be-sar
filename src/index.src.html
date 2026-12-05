@@ -1647,7 +1647,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۳۱" title="نسخه ۲٫۳۱">۲.۳۱</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۳۲" title="نسخه ۲٫۳۲">۲.۳۲</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2392,9 +2392,9 @@ function openSettings() {
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
-      <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (مستقیم، اگر نشد از طریق سرور)'], ['relay', 'فقط از طریق سرور (صدا و تصویر کم‌کیفیت، برای نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
+      <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (سرور LiveKit، بعد مستقیم، بعد رلهٔ Supabase)'], ['relay', 'فقط رلهٔ Supabase (صدا و تصویر کم‌کیفیت، برای نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۳۱)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۳۲)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -4615,6 +4615,7 @@ function onSignal(row) {
   if (row.from_user === me.id) return;
   if (row.to_user && row.to_user !== me.id) return;
   if (relayOnly() && row.kind !== 'hangup') return;
+  if (row.kind !== 'hangup' && call.group && (call.lkTrying || viaLk(row.from_user))) return;
   const peer = getPeer(row.from_user);
   peer.q = peer.q.then(() => handleSignal(peer, row)).catch(e => diag(row.kind + ': ' + (e && e.message || e)));
 }
@@ -4940,6 +4941,8 @@ async function syncParticipants() {
       const peer = getPeer(r.user_id);
       { const vt = tileOf(r.user_id); if (vt && peer.stream) { const live = peer.stream.getVideoTracks().some(x => x.readyState === 'live'); vt.classList.toggle('novid', !live || !(r.is_video_on || r.is_screen_sharing)); } }
       { const t = tileOf(r.user_id); if (t) { t.classList.toggle('shr', !!r.is_screen_sharing); let b = t.querySelector('.shb'); if (r.is_screen_sharing && !b) { b = document.createElement('span'); b.className = 'shb'; b.textContent = 'اشتراک صفحه'; t.appendChild(b); } else if (!r.is_screen_sharing && b) b.remove(); } }
+      if (c.lkTrying) continue;
+      if (c.lkOk) { if (viaLk(r.user_id)) continue; if (Date.now() - (peer.born || (peer.born = Date.now())) < 8000) continue; }
       if (relayOnly()) { if (!peer.rlMsg) { peer.rlMsg = 1; setTileStatus(peer, 'متصل از طریق سرور'); } continue; }
       if (peer.pc) {
         if (!peer.pc.remoteDescription && Date.now() - (peer.t0 || 0) > 14000 && !peer.making && Date.now() - (peer.wdT || 0) > 15000) { peer.wdT = Date.now(); diag('offer-wd ' + r.user_id.slice(0, 4)); sendOffer(peer, false).catch(() => {}); }
@@ -4952,7 +4955,7 @@ async function syncParticipants() {
 }
 function startLoops() {
   callPing();
-  if (call.group) relayStart();
+  if (call.group) { relayStart(); lkStart(call); }
   call.poll = setInterval(async () => {
     const c = call; if (!c) return;
     c.pollN++;
@@ -5011,7 +5014,7 @@ function relayNeed() {
   const c = call; if (!c || !c.rl || !c.peers.size) return false;
   if (relayOnly()) return true;
   if (Date.now() - c.rl.t0 < 5000) return false;
-  for (const p of c.peers.values()) if (!p2pOk(p)) return true;
+  for (const p of c.peers.values()) if (!peerOk(p)) return true;
   return false;
 }
 function relayStart() {
@@ -5063,7 +5066,7 @@ function relayVidSend() {
 }
 function relayVid(pl) {
   const c = call, rl = c && c.rl; if (!rl || !pl || !pl.u || pl.u === me.id || typeof pl.d !== 'string' || pl.d.length > 80000) return;
-  const peer = c.peers.get(pl.u); if (!relayOnly() && peer && p2pOk(peer)) return;
+  const peer = c.peers.get(pl.u); if (!relayOnly() && peer && peerOk(peer)) return;
   const t = tileOf(pl.u); if (!t) return;
   let im = t.querySelector('.rlv'); if (!im) { im = document.createElement('img'); im.className = 'rlv'; im.alt = ''; t.insertBefore(im, t.querySelector('.tn')); }
   im.src = 'data:image/jpeg;base64,' + pl.d; im.hidden = false; t.classList.remove('novid'); t.dataset.rlv = Date.now();
@@ -5072,13 +5075,13 @@ function relayVid(pl) {
 function relayVidSweep() {
   document.querySelectorAll('#tiles .tile[data-rlv]').forEach(t => {
     const peer = call && call.peers.get(t.dataset.uid), old = Date.now() - Number(t.dataset.rlv) > 3500;
-    if (old || (peer && p2pOk(peer) && !relayOnly())) { const im = t.querySelector('.rlv'); if (im) im.hidden = true; delete t.dataset.rlv; if (!(peer && peer.stream && peer.stream.getVideoTracks().some(x => x.readyState === 'live'))) t.classList.add('novid'); }
+    if (old || (peer && peerOk(peer) && !relayOnly())) { const im = t.querySelector('.rlv'); if (im) im.hidden = true; delete t.dataset.rlv; if (!(peer && peer.stream && peer.stream.getVideoTracks().some(x => x.readyState === 'live'))) t.classList.add('novid'); }
   });
 }
 function relayRecv(pl) {
   const c = call, rl = c && c.rl; if (!rl || !pl || !pl.u || pl.u === me.id || typeof pl.d !== 'string') return;
   const peer = c.peers.get(pl.u);
-  if (!relayOnly() && peer && p2pOk(peer)) return;            // direct audio already flowing: ignore the server copy
+  if (!relayOnly() && peer && peerOk(peer)) return;           // direct / LiveKit audio already flowing: ignore the relay copy
   const ctx = rl.ctx; if (!ctx || ctx.state === 'closed') return;
   const pcm = adpcmDec(b64d(pl.d)); if (!pcm.length) return;
   let r = rl.rx.get(pl.u); if (!r) { r = { next: 0, gain: ctx.createGain() }; r.gain.connect(ctx.destination); rl.rx.set(pl.u, r); }
@@ -5096,6 +5099,103 @@ function relayStop(c) {
   try { rl.sp && (rl.sp.onaudioprocess = null); rl.src && rl.src.disconnect(); rl.sp && rl.sp.disconnect(); } catch (_) {}
   try { rl.ch && sb.removeChannel(rl.ch); } catch (_) {}
   try { rl.ctx && rl.ctx.close(); } catch (_) {}
+}
+
+/* ---------- LiveKit (central media server) ---------- */
+const LK_VER = '2.15.14';
+const LK_CDNS = [
+  'https://cdn.jsdelivr.net/npm/livekit-client@' + LK_VER + '/dist/livekit-client.umd.min.js',
+  'https://unpkg.com/livekit-client@' + LK_VER + '/dist/livekit-client.umd.min.js',
+  'https://fastly.jsdelivr.net/npm/livekit-client@' + LK_VER + '/dist/livekit-client.umd.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/livekit-client/2.7.3/livekit-client.umd.min.js'
+];
+let lkP = null;
+const lkTimeout = (p, ms, why) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(why || 'timeout')), ms))]);
+function lkLoad() {
+  if (window.LivekitClient) return Promise.resolve();
+  return lkP || (lkP = (async () => {
+    for (const u of LK_CDNS) {
+      try {
+        await lkTimeout(new Promise((ok, no) => { const s = document.createElement('script'); s.src = u; s.async = true; s.onload = ok; s.onerror = () => no(new Error('load')); document.head.appendChild(s); }), 12000, 'cdn timeout');
+        if (window.LivekitClient) return;
+      } catch (_) {}
+    }
+    lkP = null; throw new Error('livekit sdk unreachable');
+  })());
+}
+const sfuOn = () => !!(call && call.lkOk && call.lk);
+const viaLk = uid => !!(call && call.lkOk && call.lk && call.lk.remoteParticipants && call.lk.remoteParticipants.has(uid));
+const peerOk = p => p2pOk(p) || viaLk(p.uid);
+async function lkStart(c) {
+  if (!c || !c.group || c.lk || c.lkBusy || grpMode() === 'relay') return;
+  c.lkBusy = true; c.lkTrying = true; c.lkPub = {};
+  try {
+    lkLoad().catch(() => {});                               // start loading the SDK while the token is fetched
+    const r = await lkTimeout(sb.functions.invoke('livekit-token', { body: { call_id: c.id } }), 10000, 'token timeout');
+    if (!r || r.error || !r.data || !r.data.token) throw new Error('token: ' + (r && r.error && r.error.message || 'none'));
+    await lkLoad();
+    if (call !== c) return;
+    const L = window.LivekitClient;
+    const room = new L.Room({ adaptiveStream: false, dynacast: true, stopLocalTrackOnUnpublish: false, publishDefaults: { simulcast: true, dtx: true, red: true, videoEncoding: { maxBitrate: 350000, maxFramerate: 20 }, audioPreset: { maxBitrate: 24000 } } });
+    const peerFor = uid => call === c && c.peers.has(uid) ? c.peers.get(uid) : (call === c ? getPeer(uid) : null);
+    room.on(L.RoomEvent.TrackSubscribed, (track, pub, part) => {
+      const peer = peerFor(part.identity); if (!peer || !track.mediaStreamTrack) return;
+      if (peer.pc) closePC(peer);
+      peer.lkStream = peer.lkStream || new MediaStream();
+      if (!peer.lkStream.getTracks().includes(track.mediaStreamTrack)) peer.lkStream.addTrack(track.mediaStreamTrack);
+      peer.stream = peer.lkStream; setTileStatus(peer, '');
+      if (track.kind === 'video' && c.kind !== 'video') { c.kind = 'video'; $('#tiles').classList.remove('audio'); }
+      attachStream(peer);
+      if (!c.connected) { c.connected = true; startTimer(); }
+    });
+    room.on(L.RoomEvent.TrackUnsubscribed, (track, pub, part) => {
+      const peer = c.peers.get(part.identity); if (!peer || !peer.lkStream) return;
+      try { peer.lkStream.removeTrack(track.mediaStreamTrack); } catch (_) {}
+      attachStream(peer);
+    });
+    const vmute = (pub, part) => { if (pub.kind !== 'video') return; const t = tileOf(part.identity); if (t) t.classList.toggle('novid', !!pub.isMuted); };
+    room.on(L.RoomEvent.TrackMuted, vmute); room.on(L.RoomEvent.TrackUnmuted, vmute);
+    room.on(L.RoomEvent.Disconnected, () => {
+      if (call !== c || c.lk !== room) return;
+      c.lkOk = false; c.lk = null; clearInterval(c.lkIv); diag('livekit disconnected');
+      c.peers.forEach(p => { p.lkStream = null; }); syncParticipants();
+    });
+    await lkTimeout(room.connect(r.data.url, r.data.token, { autoSubscribe: true }), 15000, 'connect timeout');
+    if (call !== c) { try { room.disconnect(); } catch (_) {} return; }
+    c.lk = room; c.lkOk = true;
+    c.peers.forEach(p => { if (p.pc) closePC(p); });
+    if (!c.connected) { c.connected = true; startTimer(); }
+    lkSync(c); c.lkIv = setInterval(() => { try { lkSync(c); } catch (_) {} }, 1500);
+    diag('livekit connected');
+  } catch (e) { diag('livekit: ' + (e && e.message || e)); }
+  finally { c.lkBusy = false; c.lkTrying = false; if (call === c && !c.lkOk) syncParticipants(); }
+}
+function lkSync(c) {
+  const room = c.lk, L = window.LivekitClient; if (!room || !c.lkOk || !L) return;
+  const lp = room.localParticipant, S = L.Track.Source;
+  const want = [
+    ['audio', c.stream.getAudioTracks()[0], { name: 'mic', source: S.Microphone }],
+    ['video', c.stream.getVideoTracks()[0], { name: 'cam', source: S.Camera, simulcast: true }],
+    ['screen', c.share && c.share.ds && c.share.ds.getVideoTracks()[0], { name: 'screen', source: S.ScreenShare, simulcast: false }]
+  ];
+  for (const [k, t, opt] of want) {
+    const cur = c.lkPub[k];
+    if (cur && cur.t !== t) { try { lp.unpublishTrack(cur.t, false); } catch (_) {} c.lkPub[k] = null; }
+    if (t && !c.lkPub[k] && t.readyState === 'live') {
+      const rec = c.lkPub[k] = { t, pub: null };
+      lp.publishTrack(t, opt).then(pub => { rec.pub = pub; }).catch(e => { diag('publish ' + k + ': ' + (e && e.message || e)); if (c.lkPub[k] === rec) c.lkPub[k] = null; });
+    }
+    const pb = c.lkPub[k] && c.lkPub[k].pub;
+    if (pb && t && k !== 'screen') { if (!t.enabled && !pb.isMuted) pb.mute(); else if (t.enabled && pb.isMuted) pb.unmute(); }
+  }
+  c.peers.forEach(p => {
+    if (viaLk(p.uid)) { if (p.pc) closePC(p); if (p.lkStream && p.stream !== p.lkStream) { p.stream = p.lkStream; attachStream(p); } }
+  });
+}
+function lkStop(c) {
+  if (!c) return; clearInterval(c.lkIv);
+  const room = c.lk; c.lk = null; c.lkOk = false;
+  if (room) { try { room.disconnect(); } catch (_) {} }
 }
 
 /* ---------- start / join / end ---------- */
@@ -5161,7 +5261,7 @@ async function endCall(reason) {
 function cleanupCall(msg) {
   if (!call) return;
   try { if (call.share) { call.share.ds.getTracks().forEach(t => t.stop()); call.share.ctx && call.share.ctx.close(); } } catch (_) {}
-  const c = call; call = null; relayStop(c);
+  const c = call; call = null; relayStop(c); lkStop(c);
   clearTimeout(c.timer); clearInterval(c.tick); clearInterval(c.poll); clearInterval(c.qIv);
   c.peers.forEach(p => { try { closePC(p); } catch (_) {} });
   c.stream.getTracks().forEach(t => t.stop());

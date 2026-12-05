@@ -833,10 +833,10 @@
 "↓ داخلی": "↓ Inner",
 "↑ بزرگ‌تر": "↑ Outer",
 "چیزی داخلش نیست": "Nothing inside",
-"خودکار (مستقیم، اگر نشد از طریق سرور)": "Auto (direct, via server if it fails)",
 "از طریق سرور": "via server",
 "متصل از طریق سرور": "connected via server",
-"نسخه ۲٫۳۱": "Version 2.31",
-"نمایش نشان نسخه (۲.۳۱)": "Show version badge (2.31)",
-"فقط از طریق سرور (صدا و تصویر کم‌کیفیت، برای نت فیلترشده)": "Server only (audio + low-quality video, for filtered networks)"
+"نسخه ۲٫۳۲": "Version 2.32",
+"نمایش نشان نسخه (۲.۳۲)": "Show version badge (2.32)",
+"خودکار (سرور LiveKit، بعد مستقیم، بعد رلهٔ Supabase)": "Auto (LiveKit server, then direct, then Supabase relay)",
+"فقط رلهٔ Supabase (صدا و تصویر کم‌کیفیت، برای نت فیلترشده)": "Supabase relay only (audio + low-quality video, for filtered networks)"
 }
