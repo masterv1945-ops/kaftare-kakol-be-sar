@@ -1268,6 +1268,46 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 .mepage .mpav{position:relative;z-index:1}
 @media (max-width:760px){#fabNew{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
+/* ===== v2.25: watch room polish ===== */
+#room .rtop{gap:2px;padding:6px 6px;padding-top:max(6px,env(safe-area-inset-top))}
+#room .rtop .ib{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;color:var(--ink-2)}
+#room .rtop .ib .i{width:20px;height:20px}
+#room .rtop .ib:active{background:var(--panel-2)}
+#room .rtop .rt{display:block;padding:0 6px}
+#room .rq{display:block;min-width:0}
+#room .rstage{overflow-x:hidden}
+#room .rtop .rt b{font-size:16px}
+#room .rctl{padding:10px 14px 6px}
+#room .rrow{display:grid;grid-template-columns:auto 1fr;grid-template-areas:'t c' 'p p';align-items:center;gap:6px 8px;margin-top:4px}
+#room .rrow>span:first-child{grid-area:t;justify-self:start;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+#room .rrow .rbtns:nth-child(2){grid-area:p;justify-self:center;gap:10px;direction:ltr}
+#room .rrow .rbtns:nth-child(3){grid-area:c;justify-self:end;gap:6px}
+#room .rbtns .ib{width:42px;height:42px;display:grid;place-items:center;border-radius:50%}
+#room .rbtns .ib .i{width:20px;height:20px}
+#room .rbtns .ib.big{width:54px;height:54px;background:var(--accent);color:var(--accent-ink)}
+#room .rbtns .ib.big .i{width:24px;height:24px}
+#room .chip2{min-width:36px;height:34px;padding:0 10px;display:inline-grid;place-items:center;font-size:13px}
+#room .chip2 .i{width:17px;height:17px}
+#room .rrx{margin-top:6px;gap:2px;flex-wrap:wrap}
+#room .rrx button{font-size:24px;padding:4px 8px}
+#room .rqh .btn{display:inline-flex;align-items:center;gap:4px;padding:5px 12px}
+#room .rqh .btn .i{width:15px;height:15px}
+#room .rqi{min-height:42px}
+#room .rqn{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+#room .rqn em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#room .rqk{display:grid;place-items:center;color:var(--accent);flex:none}
+#room .rqk .i{width:18px;height:18px}
+#room .rqi .ib{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:50%}
+#room .rqi .ib .i{width:16px;height:16px}
+@media (max-width:760px) and (orientation:portrait){#room .rchat{flex:0 0 30%;min-height:170px}#room .rrx button{font-size:21px;padding:2px 6px}#room .rrow{gap:2px 8px}#room .rbtns .ib.big{width:48px;height:48px}#room .rctl{padding:6px 14px 4px}}
+#room .rchat{border-top:1px solid var(--line)}
+#room .rmg{max-width:88%;line-height:1.7}
+#room .rmg.mine{align-self:flex-start}
+#room .rmg:not(.mine){align-self:flex-end}
+#room .rsend{align-items:center;padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#room .rsend input{height:42px;border-radius:21px;padding:0 16px}
+#room .rsend .btn{height:42px;border-radius:21px;padding:0 18px;flex:none}
+
 .skel{display:grid;gap:12px;padding:18px 14px}
 .skel i{display:block;height:46px;width:58%;border-radius:18px;background:linear-gradient(100deg,var(--panel-2) 30%,var(--line) 50%,var(--panel-2) 70%);background-size:220% 100%;animation:kkSh 1.1s linear infinite}
 .skel i:nth-child(2n){justify-self:end;width:44%}.skel i:nth-child(3){height:72px}
@@ -1554,7 +1594,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۲۴" title="نسخه ۲٫۲۴">۲.۲۴</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۲۵" title="نسخه ۲٫۲۵">۲.۲۵</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1665,7 +1705,23 @@ const ICONS = {
   more: '<circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>',
   file: '<path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/>'
 };
+Object.assign(ICONS, {
+  rdown: '<polyline points="6 9 12 15 18 9"/>',
+  rusers: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  rlink: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  rset: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
+  rprev: '<polygon points="19 20 9 12 19 4 19 20" fill="currentColor"/><line x1="5" y1="19" x2="5" y2="5"/>',
+  rnext: '<polygon points="5 4 15 12 5 20 5 4" fill="currentColor"/><line x1="19" y1="5" x2="19" y2="19"/>',
+  rplay: '<polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/>',
+  rpause: '<rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/>',
+  rrepeat: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+  rfull: '<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>',
+  rplus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+  rfilm: '<rect x="2" y="3" width="20" height="18" rx="2"/><line x1="7" y1="3" x2="7" y2="21"/><line x1="17" y1="3" x2="17" y2="21"/><line x1="2" y1="12" x2="22" y2="12"/>',
+  rmusic: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'
+});
 const icon = n => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+const icon_ = n => `<svg class="i"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 let toastT;
 function toast(t, ms) {
   const box = $('#toast'); box.innerHTML = `<span>${esc(t)}</span>`;
@@ -2283,7 +2339,7 @@ function openSettings() {
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۲۴)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۲۵)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -5334,11 +5390,11 @@ const canCtl = () => room && (room.r.owner_id === me.id || !room.r.host_only);
 function drawTop() {
   const t = $('#rTop'); if (!t || !room) return;
   const online = Object.keys(room.online || {}).length || 1, own = room.r.owner_id === me.id;
-  t.innerHTML = `<button class="ib" type="button" data-ra="min" title="کوچک کردن">⌄</button>
-    <div class="rt"><b>🎬 ${esc(room.r.title)}</b><small>${online} نفر آنلاین · میزبان: ${esc(nameOf(room.r.owner_id))}${room.r.host_only ? ' · کنترل فقط با میزبان' : ''}</small></div>
-    <button class="ib" type="button" data-ra="members" title="اعضا">👥</button>
-    <button class="ib" type="button" data-ra="link" title="کپی لینک">🔗</button>
-    ${own ? '<button class="ib" type="button" data-ra="set" title="تنظیمات اتاق">⚙</button>' : ''}
+  t.innerHTML = `<button class="ib" type="button" data-ra="min" title="کوچک کردن">${icon('rdown')}</button>
+    <div class="rt"><b>${esc(room.r.title)}</b><small>${online} نفر آنلاین · میزبان: ${esc(nameOf(room.r.owner_id))}${room.r.host_only ? ' · کنترل فقط با میزبان' : ''}</small></div>
+    <button class="ib" type="button" data-ra="members" title="اعضا">${icon('rusers')}</button>
+    <button class="ib" type="button" data-ra="link" title="کپی لینک">${icon('rlink')}</button>
+    ${own ? `<button class="ib" type="button" data-ra="set" title="تنظیمات اتاق">${icon('rset')}</button>` : ''}
     <button class="ib" type="button" data-ra="leave" title="خروج">${icon('x')}</button>`;
 }
 function drawControls() {
@@ -5350,13 +5406,13 @@ function drawControls() {
   if (keep) return;
   c.innerHTML = `<input type="range" id="rSeek" min="0" max="${dur || 100}" step="0.5" value="${room.v ? room.v.currentTime || 0 : 0}" ${ctl ? '' : 'disabled'} aria-label="جلو/عقب">
     <div class="rrow"><span id="rTime" dir="ltr">0:00 / ${fmtClock(dur)}</span>
-      <span class="rbtns"><button type="button" class="ib" data-ra="prev" ${ctl ? '' : 'disabled'}>⏮</button>
-      <button type="button" class="ib big" data-ra="play" ${ctl ? '' : 'disabled'}>${s.playing ? '⏸' : '▶'}</button>
-      <button type="button" class="ib" data-ra="next" ${ctl ? '' : 'disabled'}>⏭</button></span>
-      <span class="rbtns"><button type="button" class="chip2 ${s.repeat ? 'on' : ''}" data-ra="repeat" ${ctl ? '' : 'disabled'} title="تکرار">🔁</button>
+      <span class="rbtns"><button type="button" class="ib" data-ra="prev" aria-label="قبلی" ${ctl ? '' : 'disabled'}>${icon('rprev')}</button>
+      <button type="button" class="ib big" data-ra="play" ${ctl ? '' : 'disabled'}>${icon(s.playing ? 'rpause' : 'rplay')}</button>
+      <button type="button" class="ib" data-ra="next" aria-label="بعدی" ${ctl ? '' : 'disabled'}>${icon('rnext')}</button></span>
+      <span class="rbtns"><button type="button" class="chip2 ${s.repeat ? 'on' : ''}" data-ra="repeat" ${ctl ? '' : 'disabled'} title="تکرار">${icon('rrepeat')}</button>
       <button type="button" class="chip2" data-ra="rate" ${ctl ? '' : 'disabled'} title="سرعت">×${s.rate || 1}</button>
       <button type="button" class="chip2" data-ra="subs" title="زیرنویس">CC</button>
-      <button type="button" class="chip2" data-ra="full" title="تمام‌صفحه">⛶</button></span></div>
+      <button type="button" class="chip2" data-ra="full" title="تمام‌صفحه">${icon('rfull')}</button></span></div>
     <div class="rrx">${RX.map(e => `<button type="button" data-rx="${e}">${e}</button>`).join('')}</div>
     <input type="file" id="rSubF" accept=".srt,.vtt,text/vtt" hidden><input type="file" id="rLocalF" accept="video/*,audio/*" hidden>`;
   updateSeek();
@@ -5371,8 +5427,8 @@ function updateSeek() {
 function drawQueue() {
   const q = $('#rQ'); if (!q || !room) return;
   const s = room.r.state || {}, list = s.queue || [], ctl = canCtl();
-  q.innerHTML = `<div class="rqh"><b>صف پخش (${list.length})</b>${ctl ? '<button type="button" class="btn" data-ra="add">➕ افزودن</button>' : ''}</div>` +
-    (list.length ? list.map((it, i) => `<div class="rqi ${i === s.idx ? 'on' : ''}" data-qi="${i}"><span>${it.kind === 'audio' ? '🎵' : '🎬'} ${esc(it.name)}${it.type === 'local' ? ' <small>(محلی)</small>' : ''}</span>${ctl ? `<button type="button" class="ib" data-qd="${i}" aria-label="حذف">${icon('x')}</button>` : ''}</div>`).join('') : '<p class="hint">صف خالی است.' + (ctl ? ' با «افزودن» فایل یا لینک بگذارید.' : '') + '</p>');
+  q.innerHTML = `<div class="rqh"><b>صف پخش (${list.length})</b>${ctl ? `<button type="button" class="btn" data-ra="add">${icon('rplus')}<span>افزودن</span></button>` : ''}</div>` +
+    (list.length ? list.map((it, i) => `<div class="rqi ${i === s.idx ? 'on' : ''}" data-qi="${i}"><span class="rqn"><i class="rqk">${icon(it.kind === 'audio' ? 'rmusic' : 'rfilm')}</i><em>${esc(it.name)}</em>${it.type === 'local' ? ' <small>(محلی)</small>' : ''}</span>${ctl ? `<button type="button" class="ib" data-qd="${i}" aria-label="حذف">${icon('x')}</button>` : ''}</div>`).join('') : '<p class="hint">صف خالی است.' + (ctl ? ' با «افزودن» فایل یا لینک بگذارید.' : '') + '</p>');
 }
 function drawChat(stick) {
   const b = $('#rMsgs'); if (!b || !room) return;
