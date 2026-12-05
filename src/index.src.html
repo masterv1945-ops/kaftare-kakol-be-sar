@@ -1297,6 +1297,12 @@ body.inroom #toast,body.kkedit #toast{bottom:calc(24px + env(safe-area-inset-bot
 #kkEd .edg span{font-size:12px;color:var(--ink-2);display:flex;justify-content:space-between}
 #kkEd .edg em{font-style:normal;color:var(--ink)}
 #kkEd .edg input{width:100%;accent-color:var(--accent)}
+#kkEd .edlb{font-size:12px;color:var(--ink-2);min-width:110px}
+#kkEd #edPg{position:absolute;top:56px;inset-inline:10px;background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#kkEd.barb .edtop{top:auto;bottom:0;border-bottom:0;border-top:1px solid var(--accent);padding:6px 8px max(6px,env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(0,0,0,.3)}
+#kkEd.barb .edsheet{bottom:52px;border-top:1px solid var(--accent)}
+#kkEd.barb .edsheet.top{bottom:auto;top:0;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid var(--accent)}
+#kkEd.barb #edPg{top:auto;bottom:58px}
 #kkEd .edtabs{display:flex;gap:6px}
 #kkEd .edtabs button{flex:1;justify-content:center}
 #kkEd .edsheet.col .edtabs,#kkEd .edsheet.col .edbody{display:none}
@@ -1639,7 +1645,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۲۸" title="نسخه ۲٫۲۸">۲.۲۸</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۲۹" title="نسخه ۲٫۲۹">۲.۲۹</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2385,7 +2391,7 @@ function openSettings() {
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۲۸)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۲۹)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2706,7 +2712,7 @@ document.addEventListener('visibilitychange', () => {
 });
 let kkBackT = 0;
 /* ================= visual editor (v2.26) ================= */
-let edOn = false, edPass = false, edSel = null, edAll = false, edHist = [], edDirty = false, edTick = 0;
+let edDeep = false, edBypass = false, edOn = false, edPass = false, edSel = null, edAll = false, edHist = [], edDirty = false, edTick = 0;
 const ED_DYN = /^(on|active|sel|selected|mine|big|hidden|open|unread|pinned|danger|kk.*|.*\d.*)$/;
 function edPart(el, nth) {
   if (el.id) return '#' + CSS.escape(el.id);
@@ -2737,6 +2743,7 @@ function applyEls() {
     if (d.fs) r.push('font-size:' + d.fs + 'px');
     if (d.r !== undefined) r.push('border-radius:' + d.r + 'px');
     if (d.o !== undefined) r.push('opacity:' + d.o);
+    if (d.ord !== undefined) r.push('order:' + d.ord);
     if (d.fw) r.push('font-weight:800');
     if (d.ta) r.push('text-align:' + d.ta);
     if (d.bw) r.push('border:' + d.bw + 'px solid ' + (d.bc || '#2f8fe6'));
@@ -2762,7 +2769,7 @@ function edStart() {
   let w = $('#kkEd'); if (w) w.remove();
   w = document.createElement('div'); w.id = 'kkEd';
   w.innerHTML = `<div class="edtop"><b>ویرایشگر</b><span class="edhint" id="edHint">روی هر بخش ضربه بزنید</span>
-    <button type="button" id="edNav" title="رفتن به صفحه‌ی دیگر">${icon('chat')}<span>پیمایش</span></button>
+    <button type="button" id="edNav" title="رفتن به صفحه‌ی دیگر">${icon('chat')}<span>پیمایش</span></button><button type="button" id="edPages">صفحه‌ها</button><button type="button" id="edFlip" aria-label="جابه‌جایی نوار" title="نوار را بالا/پایین ببر">⇅</button>
     <button type="button" id="edUndo" aria-label="بازگشت">↶</button><button type="button" id="edShare">طرح‌ها</button><button type="button" id="edDone" class="pri">پایان</button></div>
     <div class="edbox" id="edBox" hidden><i class="edh l"></i><i class="edh r"></i></div>
     <div class="edsheet" id="edSheet" hidden></div>`;
@@ -2770,6 +2777,9 @@ function edStart() {
   $('#edDone').onclick = edStop;
   $('#edUndo').onclick = () => { if (!edHist.length) return toast('چیزی برای بازگشت نیست'); ui.el = JSON.parse(edHist.pop()); edDirty = false; saveUi(); edDraw(); };
   $('#edShare').onclick = edShareDlg;
+  $('#edPages').onclick = edPagesDlg;
+  $('#edFlip').onclick = () => { w.classList.toggle('barb'); try { sessionStorage.kkEdBar = w.classList.contains('barb') ? 1 : ''; } catch (_) {} edPlace(); };
+  try { if (sessionStorage.kkEdBar) w.classList.add('barb'); } catch (_) {}
   $('#edNav').onclick = () => { edPass = !edPass; document.body.classList.toggle('kkpass', edPass); $('#edNav').classList.toggle('on', edPass); if (edPass) { edSel = null; edDraw(); } $('#edHint').textContent = edPass ? 'حالت پیمایش: صفحه را عوض کنید، دوباره روی «پیمایش» بزنید' : 'روی هر بخش ضربه بزنید'; };
   const box = $('#edBox');
   const hs = box.querySelectorAll('.edh');
@@ -2835,6 +2845,45 @@ function edGuides(x, y) {
   gx.style.display = x === null ? 'none' : 'block'; gy.style.display = y === null ? 'none' : 'block';
   if (x !== null) gx.style.left = x + 'px'; if (y !== null) gy.style.top = y + 'px';
 }
+function edGo(fn) { edBypass = true; try { fn(); } catch (_) {} setTimeout(() => { edBypass = false; }, 600); edSel = null; setTimeout(edDraw, 120); }
+function edPagesDlg() {
+  const old = $('#edPg'); if (old) return old.remove();
+  const q = s => $(s);
+  const go = {
+    'گفتگوها': () => { while (document.querySelector('#app.chat-open') && window.__kkBack()) { if (!document.querySelector('#app.chat-open')) break; } const b = q('#nvChats'); if (b) b.click(); },
+    'افراد': () => q('#nvUsers').click(),
+    'تنظیمات': () => q('#nvSet').click(),
+    'پروفایل': () => q('#nvMe').click(),
+    'داخل یک گفتگو': () => { const b = q('#nvChats'); if (b) b.click(); setTimeout(() => { const r = document.querySelector('#list .row'); if (r) r.click(); }, 150); },
+    'منوی ⋮ صفحهٔ اصلی': () => q('#tgMore').click(),
+    'منوی ⋮ گفتگو': () => { const m = q('#moreBtn'); if (m) m.click(); else toast('اول یک گفتگو را باز کنید'); },
+    'منوی پیوست': () => { const m = q('#attachBtn'); if (m) m.click(); else toast('اول یک گفتگو را باز کنید'); },
+    'جستجو': () => q('#tgSearch').click(),
+    'گروه جدید': () => q('#newGroup').click()
+  };
+  const d = document.createElement('div'); d.id = 'edPg';
+  d.innerHTML = '<b>رفتن به…</b><div class="edr">' + Object.keys(go).map(k => `<button type="button" data-g="${esc(k)}">${esc(k)}</button>`).join('') + '</div>';
+  $('#kkEd').appendChild(d);
+  d.onclick = e => { const b = e.target.closest('button[data-g]'); if (!b) return; d.remove(); edGo(go[b.dataset.g]); };
+}
+function edMove(dir) {
+  const par = edSel && edSel.parentElement; if (!par) return;
+  const sibs = [...par.children].filter(c => c.id !== 'kkEd' && getComputedStyle(c).display !== 'none');
+  const vis = sibs.map((c, i) => ({ c, i, o: +getComputedStyle(c).order || 0, r: c.getBoundingClientRect() })).sort((a, b) => a.o - b.o || a.i - b.i);
+  vis.forEach((x, j) => { x.n = j; });
+  const me = vis.find(x => x.c === edSel); if (!me) return;
+  const cx = me.r.left + me.r.width / 2, cy = me.r.top + me.r.height / 2;
+  let best = null, bd = 1e9;
+  for (const x of vis) {
+    if (x === me) continue; const px = x.r.left + x.r.width / 2, py = x.r.top + x.r.height / 2;
+    const ok = dir === 'l' ? px < cx - 2 : dir === 'r' ? px > cx + 2 : dir === 'u' ? py < cy - 2 : py > cy + 2;
+    if (!ok) continue; const dd = Math.hypot(px - cx, py - cy); if (dd < bd) { bd = dd; best = x; }
+  }
+  if (!best) return toast('آن طرف دکمه‌ی دیگری نیست');
+  edSnap(); const t = me.n; me.n = best.n; best.n = t;
+  for (const x of vis) { const k = edSelFor(x.c, false); (ui.el = ui.el || {})[k] = ui.el[k] || {}; ui.el[k].ord = x.n; }
+  edCommit(); edDraw();
+}
 function edStop() {
   edOn = false; edPass = false; edSel = null; clearInterval(edTick);
   document.body.classList.remove('kkedit', 'kkpass');
@@ -2844,6 +2893,8 @@ function edStop() {
 }
 function edPick(t) {
   if (t.closest('svg') && !(t instanceof SVGSVGElement)) t = t.closest('svg');
+  if (!edDeep) { const bt = t.closest('button,a,[role=button],select,textarea,label'); if (bt && !bt.closest('#kkEd')) t = bt; }
+  edDeep = false;
   if (t === document.body || t === document.documentElement) return;
   edSel = t; edDraw();
 }
@@ -2876,12 +2927,13 @@ function edDraw() {
   else if (edTab === 't') body = `<div class="edr">${rng('fs', 'اندازهٔ متن', 8, 56, 1, g('fs', Math.round(parseFloat(cs.fontSize) || 14)))}</div>
     <div class="edr">${chip('fw', 1, '<b>ضخیم</b>', d.fw)}${chip('ta', 'right', 'راست', d.ta === 'right')}${chip('ta', 'center', 'وسط', d.ta === 'center')}${chip('ta', 'left', 'چپ', d.ta === 'left')}</div>`;
   else if (edTab === 's') body = `<div class="edr">${rng('r', 'گردی گوشه', 0, 60, 1, g('r', Math.round(parseFloat(cs.borderTopLeftRadius) || 0)))}${rng('bw', 'ضخامت خط دور', 0, 8, 1, g('bw', 0))}${rng('p', 'فاصلهٔ داخلی', 0, 40, 1, g('p', Math.round(parseFloat(cs.paddingTop) || 0)))}</div>
-    <div class="edr">${cin('bc', 'رنگ خط', d.bc || '#2f8fe6')}${chip('sh', 0, 'بدون سایه', !d.sh)}${chip('sh', 1, 'سایهٔ ملایم', d.sh === 1)}${chip('sh', 2, 'سایهٔ قوی', d.sh === 2)}</div>`;
+    <div class="edr">${cin('bc', 'رنگ خط', d.bc || '#2f8fe6')}${chip('shape', 'circle', 'دایره', 0)}${chip('shape', 'round', 'گرد‌گوشه', 0)}${chip('shape', 'square', 'چهارگوش', 0)}${chip('sh', 0, 'بدون سایه', !d.sh)}${chip('sh', 1, 'سایهٔ ملایم', d.sh === 1)}${chip('sh', 2, 'سایهٔ قوی', d.sh === 2)}</div>`;
   else body = `<div class="edr">${rng('o', 'شفافیت', 0.1, 1, 0.05, g('o', +(+cs.opacity || 1).toFixed(2)))}${rng('rot', 'چرخش', -180, 180, 1, g('rot', 0))}${rng('sc', 'بزرگ‌نمایی', 0.3, 3, 0.05, g('sc', 1))}</div>
-    <div class="edr"><div class="ednudge" dir="ltr">${chip('nx', -1, '◀', 0)}${chip('ny', -1, '▲', 0)}${chip('ny', 1, '▼', 0)}${chip('nx', 1, '▶', 0)}</div>
+    <div class="edr"><span class="edlb">ترتیب میان هم‌ردیف‌ها</span><div class="ednudge" dir="ltr">${chip('mv', 'l', '◀', 0)}${chip('mv', 'u', '▲', 0)}${chip('mv', 'd', '▼', 0)}${chip('mv', 'r', '▶', 0)}</div></div>
+    <div class="edr"><span class="edlb">جابه‌جایی دقیق</span><div class="ednudge" dir="ltr">${chip('nx', -1, '◀', 0)}${chip('ny', -1, '▲', 0)}${chip('ny', 1, '▼', 0)}${chip('nx', 1, '▶', 0)}</div>
       ${chip('step', 1, 'گام ' + edStep, 0)}${chip('hide', 1, d.hide ? 'نمایش دوباره' : 'پنهان کردن', d.hide)}${chip('sim', 1, 'همهٔ مشابه‌ها', edAll)}${chip('rs', 1, 'بازنشانی این بخش', 0)}</div>`;
   sh.hidden = false; sh.classList.toggle('col', edCol);
-  sh.innerHTML = `<div class="edr"><b class="edn" dir="auto">${esc(nm)}</b><button type="button" data-e="up">↑ بزرگ‌تر</button><button type="button" data-e="col" aria-label="جمع کردن">${edCol ? '▲' : '▼'}</button><button type="button" data-e="x" aria-label="بستن">${icon('x')}</button></div>
+  sh.innerHTML = `<div class="edr"><b class="edn" dir="auto">${esc(nm)}</b><button type="button" data-e="up">↑ بزرگ‌تر</button><button type="button" data-e="dn">↓ داخلی</button><button type="button" data-e="col" aria-label="جمع کردن">${edCol ? '▲' : '▼'}</button><button type="button" data-e="x" aria-label="بستن">${icon('x')}</button></div>
     <div class="edtabs">${[['c', 'رنگ'], ['t', 'متن'], ['s', 'شکل'], ['l', 'چیدمان']].map(t => `<button type="button" data-tab="${t[0]}" class="${edTab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div>
     <div class="edbody">${body}</div>`;
   sh.oninput = e => {
@@ -2897,8 +2949,10 @@ function edDraw() {
     if (f === 'x') { edSel = null; return edDraw(); }
     if (f === 'col') { edCol = !edCol; return edDraw(); }
     if (f === 'up') { if (edSel.parentElement && edSel.parentElement !== document.body) edPick(edSel.parentElement); return; }
+    if (f === 'dn') { const c = edSel.firstElementChild; if (c) { edDeep = true; edPick(c); } else toast('چیزی داخلش نیست'); return; }
     if (f === 'sim') { edAll = !edAll; return edDraw(); }
     if (f === 'step') { edStep = edStep === 1 ? 10 : 1; return edDraw(); }
+    if (f === 'mv') return edMove(v);
     edSnap();
     if (f === 'nobg') { dd.bg = dd.bg === 'transparent' ? undefined : 'transparent'; delete dd.g; }
     else if (f === 'nog') delete dd.g;
@@ -2907,6 +2961,7 @@ function edDraw() {
     else if (f === 'fw') dd.fw = dd.fw ? undefined : 1;
     else if (f === 'ta') dd.ta = dd.ta === v ? undefined : v;
     else if (f === 'sh') dd.sh = +v || undefined;
+    else if (f === 'shape') { const r0 = edSel.getBoundingClientRect(); if (v === 'circle') { const m = Math.round(Math.max(r0.width, r0.height)); dd.w = m; dd.h = m; dd.r = 999; } else { dd.r = v === 'round' ? 16 : 0; if (v === 'square') delete dd.w, delete dd.h; } }
     else if (f === 'nx') dd.x = (dd.x || 0) + (+v) * edStep;
     else if (f === 'ny') dd.y = (dd.y || 0) + (+v) * edStep;
     else if (f === 'rs') delete ui.el[k];
@@ -2921,7 +2976,7 @@ document.addEventListener('pointerup', e => {
   e.preventDefault(); e.stopPropagation(); edPick(e.target);
 }, true);
 ['pointerdown', 'mousedown', 'touchstart', 'touchend', 'click', 'dblclick', 'contextmenu'].forEach(n => document.addEventListener(n, e => {
-  if (!edOn || edPass || edUI(e.target)) return;
+  if (!edOn || edPass || edBypass || edUI(e.target)) return;
   e.stopPropagation(); if (n === 'click' || n === 'contextmenu' || n === 'dblclick') e.preventDefault();
 }, true));
 
