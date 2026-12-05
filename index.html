@@ -1268,6 +1268,18 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 .mepage .mpav{position:relative;z-index:1}
 @media (max-width:760px){#fabNew{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
+.skel{display:grid;gap:12px;padding:18px 14px}
+.skel i{display:block;height:46px;width:58%;border-radius:18px;background:linear-gradient(100deg,var(--panel-2) 30%,var(--line) 50%,var(--panel-2) 70%);background-size:220% 100%;animation:kkSh 1.1s linear infinite}
+.skel i:nth-child(2n){justify-self:end;width:44%}.skel i:nth-child(3){height:72px}
+@keyframes kkSh{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes kkIn{from{transform:translateX(-28px);opacity:0}to{transform:none;opacity:1}}
+@keyframes kkBk{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:760px){
+#app.chat-open #main{animation:kkIn .24s cubic-bezier(.2,.8,.2,1) both}
+#app:not(.chat-open) #side{animation:kkBk .22s cubic-bezier(.2,.8,.2,1) both}
+}
+@keyframes kkPop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+html[data-k-noanim] #app #main,html[data-k-noanim] #app #side,html[data-k-noanim] #msgs .m{animation:none!important}
 #giMem .mrow .btn.mini{padding:5px 10px;font-size:12px;min-height:0;margin-inline-start:auto;white-space:nowrap}
 #giMem .mrow .ib{flex:none}
 .btn.danger{color:#e5484d;border-color:#e5484d}
@@ -1542,7 +1554,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۲۱" title="نسخه ۲٫۲۱">۲.۲۱</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۲۲" title="نسخه ۲٫۲۲">۲.۲۲</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2271,7 +2283,7 @@ function openSettings() {
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۲۱)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۲۲)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2903,11 +2915,12 @@ async function openInfo(tabName) {
   if (tabName === 'media') $('#mediaSec').scrollIntoView();
 }
 
+const msgCache = {}; let msgsLoaded = false;
 async function openConv(id) {
   if (activeId !== id) { replyTo = null; editing = null; closeSearch(); }
-  activeId = id; msgs = []; reactions = {}; pins = []; pinMsgs = {};
+  activeId = id; const cached = msgCache[id]; msgs = cached ? cached.slice() : []; msgsLoaded = !!cached; reactions = {}; pins = []; pinMsgs = {};
   const c0 = active(); unreadFrom = c0 && c0.mine ? c0.mine.last_read_at : null;
-  renderSide(); renderMain();
+  renderSide(); renderMain(); if (cached && cached.length) renderMsgs(true);
   { const d = getDraft(id), t = $('#txt'); if (d && t) { t.value = d; t.dispatchEvent(new Event('input')); } }
   await loadMsgs();
   markRead();
@@ -2919,7 +2932,7 @@ async function loadMsgs() {
   const { data, error } = await q.order('created_at', { ascending: false }).limit(PAGE);
   if (id !== activeId) return;
   if (error) { toast('خطا در دریافت پیام‌ها'); return; }
-  msgs = data.reverse();
+  msgs = data.reverse(); msgsLoaded = true; msgCache[id] = msgs.slice();
   hasOlder = data.length >= PAGE;
   reactions = {};
   await loadReactions(msgs);
@@ -3035,6 +3048,7 @@ function renderMsgs(forceBottom) {
   const box = $('#msgs'), c = active(); if (!box || !c) return;
   const near = forceBottom || box.scrollHeight - box.scrollTop - box.clientHeight < 140;
   box.innerHTML = '';
+  if (!msgs.length && !msgsLoaded) { box.innerHTML = '<div class="skel"><i></i><i></i><i></i><i></i></div>'; return; }
   if (!msgs.length) { const bi = c.type === 'direct' ? botInfo[otherId(c)] : null; box.innerHTML = bi ? `<div class="empty">🤖 ${esc(bi.description || 'این یک ربات است.')}<br><button class="btn" type="button" data-cmd="/start">شروع</button></div>` : '<div class="empty"><div class="hi">👋</div><b>اینجا هنوز ساکته</b><span>اولین سلام را شما بگویید!</span></div>'; return; }
   if (hasOlder) { const b = document.createElement('button'); b.className = 'older'; b.type = 'button'; b.textContent = 'پیام‌های قدیمی‌تر'; b.onclick = loadOlder; box.appendChild(b); }
   let prev = null, divDone = false;
