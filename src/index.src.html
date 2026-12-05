@@ -1647,7 +1647,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۳۳" title="نسخه ۲٫۳۳">۲.۳۳</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۳۴" title="نسخه ۲٫۳۴">۲.۳۴</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2392,9 +2392,10 @@ function openSettings() {
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
+      <label class="f">تماس صوتی<select id="sVoice">${[['server', 'از طریق سرور Supabase (بدون محدودیت Metered و LiveKit)'], ['direct', 'مستقیم (کیفیت بهتر، با محدودیت Metered)']].map(o => `<option value="${o[0]}"${voiceMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (تا ۳ نفر مستقیم؛ از ۴ نفر یا اگر مستقیم نشد، LiveKit؛ بعد رلهٔ Supabase)'], ['relay', 'فقط رلهٔ Supabase (صدا و تصویر کم‌کیفیت، برای نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۳۳)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۳۴)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2436,6 +2437,7 @@ function openSettings() {
   $('#sSeen').onchange = e => saveSettings({ last_seen_visibility: e.target.checked ? 'everyone' : 'nobody' });
   $('#sLock').onclick = setupLock;
   { const sbk = $('#sBack'); if (sbk) sbk.onclick = closeModal; }
+  $('#sVoice').onchange = e => SAFE(() => localStorage.setItem('kaftar_voice', e.target.value));
   $('#sGrp').onchange = e => SAFE(() => localStorage.setItem('kaftar_grpmode', e.target.value));
   $('#sMirror').onchange = e => SAFE(() => localStorage.setItem('kaftar_mirror', e.target.checked ? '1' : '0'));
   if ($('#sPush')) $('#sPush').onclick = async () => {
@@ -4939,6 +4941,7 @@ async function syncParticipants() {
         continue;
       }
       const peer = getPeer(r.user_id);
+      if (r.is_video_on || r.is_screen_sharing) c.vidSeen = true;
       { const vt = tileOf(r.user_id); if (vt && peer.stream) { const live = peer.stream.getVideoTracks().some(x => x.readyState === 'live'); vt.classList.toggle('novid', !live || !(r.is_video_on || r.is_screen_sharing)); } }
       { const t = tileOf(r.user_id); if (t) { t.classList.toggle('shr', !!r.is_screen_sharing); let b = t.querySelector('.shb'); if (r.is_screen_sharing && !b) { b = document.createElement('span'); b.className = 'shb'; b.textContent = 'اشتراک صفحه'; t.appendChild(b); } else if (!r.is_screen_sharing && b) b.remove(); } }
       if (c.lkTrying) continue;
@@ -4955,7 +4958,7 @@ async function syncParticipants() {
 }
 function startLoops() {
   callPing();
-  if (call.group) relayStart();
+  relayStart();
   call.poll = setInterval(async () => {
     const c = call; if (!c) return;
     c.pollN++;
@@ -4971,7 +4974,10 @@ function startLoops() {
    Auto: direct WebRTC (Metered TURN) first; any member whose direct link is not up gets their audio
    through the server channel instead. "relay": everyone talks only through the server (audio only). */
 const grpMode = () => SAFE(() => localStorage.getItem('kaftar_grpmode') || 'auto', 'auto');
-const relayOnly = () => !!(call && call.group && grpMode() === 'relay');
+const voiceMode = () => SAFE(() => localStorage.getItem('kaftar_voice') || 'server', 'server');
+/* voice-only calls can run entirely through the Supabase server (no Metered/LiveKit quota); video always uses direct/LiveKit */
+const ownVideoOn = c => { const t = c && c.stream && c.stream.getVideoTracks()[0]; return !!(t && t.enabled && t.readyState === 'live'); };
+const relayOnly = () => !!(call && ((call.group && grpMode() === 'relay') || (voiceMode() === 'server' && call.kind !== 'video' && !call.vidSeen && !call.share && !ownVideoOn(call))));
 const p2pOk = p => !!(p && p.pc && (p.pc.connectionState === 'connected' || ['connected', 'completed'].includes(p.pc.iceConnectionState)));
 const RL_SR = 16000, RL_FR = 1600;
 const AD_IDX = [-1, -1, -1, -1, 2, 4, 6, 8];
@@ -5019,7 +5025,7 @@ function relayNeed() {
   return false;
 }
 function relayStart() {
-  const c = call; if (!c || !c.group || c.rl) return;
+  const c = call; if (!c || c.rl) return;
   const rl = c.rl = { ctx: null, ch: null, rx: new Map(), seq: 0, st: { pred: 0, idx: 0 }, buf: [], hang: 0, t0: Date.now(), subbed: false };
   try { rl.ctx = new (window.AudioContext || window.webkitAudioContext)(); rl.ctx.resume().catch(() => {}); } catch (_) { c.rl = null; return; }
   const ch = rl.ch = sb.channel('callrelay-' + c.id, { config: { broadcast: { self: false } } });
