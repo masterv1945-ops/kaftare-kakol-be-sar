@@ -79,6 +79,40 @@ public class MainActivity extends Activity {
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onJsConfirm(WebView w, String url, String msg, final android.webkit.JsResult r) {
+                runOnUiThread(() -> {
+                    try {
+                        new android.app.AlertDialog.Builder(MainActivity.this).setMessage(msg)
+                            .setPositiveButton("تأیید", (d, i) -> r.confirm())
+                            .setNegativeButton("لغو", (d, i) -> r.cancel())
+                            .setOnCancelListener(d -> r.cancel()).show();
+                    } catch (Throwable t) { r.cancel(); }
+                });
+                return true;
+            }
+            @Override public boolean onJsAlert(WebView w, String url, String msg, final android.webkit.JsResult r) {
+                runOnUiThread(() -> {
+                    try {
+                        new android.app.AlertDialog.Builder(MainActivity.this).setMessage(msg)
+                            .setPositiveButton("باشه", (d, i) -> r.confirm())
+                            .setOnCancelListener(d -> r.confirm()).show();
+                    } catch (Throwable t) { r.confirm(); }
+                });
+                return true;
+            }
+            @Override public boolean onJsPrompt(WebView w, String url, String msg, String def, final android.webkit.JsPromptResult r) {
+                runOnUiThread(() -> {
+                    try {
+                        final android.widget.EditText et = new android.widget.EditText(MainActivity.this);
+                        if (def != null) et.setText(def);
+                        new android.app.AlertDialog.Builder(MainActivity.this).setMessage(msg).setView(et)
+                            .setPositiveButton("تأیید", (d, i) -> r.confirm(et.getText().toString()))
+                            .setNegativeButton("لغو", (d, i) -> r.cancel())
+                            .setOnCancelListener(d -> r.cancel()).show();
+                    } catch (Throwable t) { r.cancel(); }
+                });
+                return true;
+            }
             @Override public void onPermissionRequest(final PermissionRequest req) {
                 runOnUiThread(() -> handleWebPerm(req));
             }
