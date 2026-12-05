@@ -835,8 +835,8 @@
 "چیزی داخلش نیست": "Nothing inside",
 "از طریق سرور": "via server",
 "متصل از طریق سرور": "connected via server",
-"نسخه ۲٫۳۲": "Version 2.32",
-"نمایش نشان نسخه (۲.۳۲)": "Show version badge (2.32)",
-"خودکار (سرور LiveKit، بعد مستقیم، بعد رلهٔ Supabase)": "Auto (LiveKit server, then direct, then Supabase relay)",
-"فقط رلهٔ Supabase (صدا و تصویر کم‌کیفیت، برای نت فیلترشده)": "Supabase relay only (audio + low-quality video, for filtered networks)"
+"فقط رلهٔ Supabase (صدا و تصویر کم‌کیفیت، برای نت فیلترشده)": "Supabase relay only (audio + low-quality video, for filtered networks)",
+"نسخه ۲٫۳۳": "Version 2.33",
+"نمایش نشان نسخه (۲.۳۳)": "Show version badge (2.33)",
+"خودکار (تا ۳ نفر مستقیم؛ از ۴ نفر یا اگر مستقیم نشد، LiveKit؛ بعد رلهٔ Supabase)": "Auto (direct up to 3 people; LiveKit from 4, or if direct fails; then Supabase relay)"
 }

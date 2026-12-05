@@ -1647,7 +1647,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۳۲" title="نسخه ۲٫۳۲">۲.۳۲</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۳۳" title="نسخه ۲٫۳۳">۲.۳۳</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2392,9 +2392,9 @@ function openSettings() {
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
-      <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (سرور LiveKit، بعد مستقیم، بعد رلهٔ Supabase)'], ['relay', 'فقط رلهٔ Supabase (صدا و تصویر کم‌کیفیت، برای نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
+      <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (تا ۳ نفر مستقیم؛ از ۴ نفر یا اگر مستقیم نشد، LiveKit؛ بعد رلهٔ Supabase)'], ['relay', 'فقط رلهٔ Supabase (صدا و تصویر کم‌کیفیت، برای نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۳۲)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۳۳)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -4955,13 +4955,14 @@ async function syncParticipants() {
 }
 function startLoops() {
   callPing();
-  if (call.group) { relayStart(); lkStart(call); }
+  if (call.group) relayStart();
   call.poll = setInterval(async () => {
     const c = call; if (!c) return;
     c.pollN++;
     const { data } = await sb.from('call_signals').select('*').eq('call_id', c.id).gt('id', Math.max(c.minSig, c.cursor || 0)).order('id').limit(300);
     if (call === c) (data || []).forEach(r => { c.cursor = Math.max(c.cursor || 0, Number(r.id)); onSignal(r); });
     if (call === c && c.pollN % 2 === 0) syncParticipants();
+    if (call === c && c.group) lkAuto(c);
   }, 1500);
   syncParticipants();
 }
@@ -5023,7 +5024,8 @@ function relayStart() {
   try { rl.ctx = new (window.AudioContext || window.webkitAudioContext)(); rl.ctx.resume().catch(() => {}); } catch (_) { c.rl = null; return; }
   const ch = rl.ch = sb.channel('callrelay-' + c.id, { config: { broadcast: { self: false } } });
   ch.on('broadcast', { event: 'a' }, m => { try { relayRecv(m.payload); } catch (_) {} })
-    .on('broadcast', { event: 'v' }, m => { try { relayVid(m.payload); } catch (_) {} }).subscribe(s => {
+    .on('broadcast', { event: 'v' }, m => { try { relayVid(m.payload); } catch (_) {} })
+    .on('broadcast', { event: 'lk' }, () => { if (call === c && !c.lk && !c.lkBusy && grpMode() !== 'relay') { c.lkWanted = true; } }).subscribe(s => {
     rl.subbed = s === 'SUBSCRIBED';
     if (rl.subbed && relayOnly() && call === c && !c.connected) { c.connected = true; startTimer(); }
   });
@@ -5165,10 +5167,22 @@ async function lkStart(c) {
     c.lk = room; c.lkOk = true;
     c.peers.forEach(p => { if (p.pc) closePC(p); });
     if (!c.connected) { c.connected = true; startTimer(); }
-    lkSync(c); c.lkIv = setInterval(() => { try { lkSync(c); } catch (_) {} }, 1500);
+    lkSync(c); c.lkN = 0;
+    const ping = () => { try { const pr = c.rl && c.rl.ch && c.rl.subbed && c.rl.ch.send({ type: 'broadcast', event: 'lk', payload: { u: me.id } }); if (pr && pr.catch) pr.catch(() => {}); } catch (_) {} };
+    ping(); c.lkIv = setInterval(() => { try { lkSync(c); if (++c.lkN % 4 === 0) ping(); } catch (_) {} }, 1500);
     diag('livekit connected');
   } catch (e) { diag('livekit: ' + (e && e.message || e)); }
   finally { c.lkBusy = false; c.lkTrying = false; if (call === c && !c.lkOk) syncParticipants(); }
+}
+/* LiveKit minutes are limited, so small calls (up to 3 people) go direct first; the server is used from 4 people up,
+   or when a direct link does not come up within 10 s, and then everyone in the call joins it. */
+function lkAuto(c) {
+  if (c.lk || c.lkBusy || grpMode() === 'relay') return;
+  if (c.lkTried && Date.now() - c.lkTried < 30000) return;
+  const n = c.peers.size; if (!n) return;
+  if (!c.firstPeerAt) c.firstPeerAt = Date.now();
+  const need = c.lkWanted || n >= 3 || (Date.now() - c.firstPeerAt > 10000 && [...c.peers.values()].some(p => !p2pOk(p)));
+  if (need) { c.lkTried = Date.now(); lkStart(c); }
 }
 function lkSync(c) {
   const room = c.lk, L = window.LivekitClient; if (!room || !c.lkOk || !L) return;
