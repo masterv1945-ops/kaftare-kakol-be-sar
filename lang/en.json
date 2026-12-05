@@ -820,8 +820,6 @@
 "📞 تماس": "📞 Call",
 "📷 تصویر": "📷 Photo",
 "🔊 برای شنیدن صدا ضربه بزنید": "🔊 Tap to hear audio",
-"نسخه ۲٫۲۹": "Version 2.29",
-"نمایش نشان نسخه (۲.۲۹)": "Show version badge (2.29)",
 "صفحه‌ها": "Pages",
 "رفتن به…": "Go to…",
 "داخل یک گفتگو": "Inside a chat",
@@ -834,5 +832,11 @@
 "اول یک گفتگو را باز کنید": "Open a chat first",
 "↓ داخلی": "↓ Inner",
 "↑ بزرگ‌تر": "↑ Outer",
-"چیزی داخلش نیست": "Nothing inside"
+"چیزی داخلش نیست": "Nothing inside",
+"نسخه ۲٫۳۰": "Version 2.30",
+"نمایش نشان نسخه (۲.۳۰)": "Show version badge (2.30)",
+"خودکار (مستقیم، اگر نشد از طریق سرور)": "Auto (direct, via server if it fails)",
+"فقط از طریق سرور (فقط صدا، برای نت فیلترشده)": "Server only (audio only, for filtered networks)",
+"از طریق سرور": "via server",
+"متصل از طریق سرور": "connected via server"
 }

@@ -1645,7 +1645,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۲۹" title="نسخه ۲٫۲۹">۲.۲۹</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۳۰" title="نسخه ۲٫۳۰">۲.۳۰</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2390,8 +2390,9 @@ function openSettings() {
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
+      <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (مستقیم، اگر نشد از طریق سرور)'], ['relay', 'فقط از طریق سرور (فقط صدا، برای نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۲۹)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۳۰)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2433,6 +2434,7 @@ function openSettings() {
   $('#sSeen').onchange = e => saveSettings({ last_seen_visibility: e.target.checked ? 'everyone' : 'nobody' });
   $('#sLock').onclick = setupLock;
   { const sbk = $('#sBack'); if (sbk) sbk.onclick = closeModal; }
+  $('#sGrp').onchange = e => SAFE(() => localStorage.setItem('kaftar_grpmode', e.target.value));
   $('#sMirror').onchange = e => SAFE(() => localStorage.setItem('kaftar_mirror', e.target.checked ? '1' : '0'));
   if ($('#sPush')) $('#sPush').onclick = async () => {
     const t = $('#sPushT'); t.textContent = 'در حال بررسی…';
@@ -4610,6 +4612,7 @@ function onSignal(row) {
   call.seen.add(id);
   if (row.from_user === me.id) return;
   if (row.to_user && row.to_user !== me.id) return;
+  if (relayOnly() && row.kind !== 'hangup') return;
   const peer = getPeer(row.from_user);
   peer.q = peer.q.then(() => handleSignal(peer, row)).catch(e => diag(row.kind + ': ' + (e && e.message || e)));
 }
@@ -4935,6 +4938,7 @@ async function syncParticipants() {
       const peer = getPeer(r.user_id);
       { const vt = tileOf(r.user_id); if (vt && peer.stream) { const live = peer.stream.getVideoTracks().some(x => x.readyState === 'live'); vt.classList.toggle('novid', !live || !(r.is_video_on || r.is_screen_sharing)); } }
       { const t = tileOf(r.user_id); if (t) { t.classList.toggle('shr', !!r.is_screen_sharing); let b = t.querySelector('.shb'); if (r.is_screen_sharing && !b) { b = document.createElement('span'); b.className = 'shb'; b.textContent = 'اشتراک صفحه'; t.appendChild(b); } else if (!r.is_screen_sharing && b) b.remove(); } }
+      if (relayOnly()) { if (!peer.rlMsg) { peer.rlMsg = 1; setTileStatus(peer, 'متصل از طریق سرور'); } continue; }
       if (peer.pc) {
         if (!peer.pc.remoteDescription && Date.now() - (peer.t0 || 0) > 14000 && !peer.making && Date.now() - (peer.wdT || 0) > 15000) { peer.wdT = Date.now(); diag('offer-wd ' + r.user_id.slice(0, 4)); sendOffer(peer, false).catch(() => {}); }
         continue;
@@ -4946,6 +4950,7 @@ async function syncParticipants() {
 }
 function startLoops() {
   callPing();
+  if (call.group) relayStart();
   call.poll = setInterval(async () => {
     const c = call; if (!c) return;
     c.pollN++;
@@ -4954,6 +4959,112 @@ function startLoops() {
     if (call === c && c.pollN % 2 === 0) syncParticipants();
   }, 1500);
   syncParticipants();
+}
+
+/* ---------- group audio through the server (Supabase Realtime relay) ----------
+   Auto: direct WebRTC (Metered TURN) first; any member whose direct link is not up gets their audio
+   through the server channel instead. "relay": everyone talks only through the server (audio only). */
+const grpMode = () => SAFE(() => localStorage.getItem('kaftar_grpmode') || 'auto', 'auto');
+const relayOnly = () => !!(call && call.group && grpMode() === 'relay');
+const p2pOk = p => !!(p && p.pc && (p.pc.connectionState === 'connected' || ['connected', 'completed'].includes(p.pc.iceConnectionState)));
+const RL_SR = 16000, RL_FR = 1600;
+const AD_IDX = [-1, -1, -1, -1, 2, 4, 6, 8];
+const AD_STEP = [7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767];
+const adClamp = (v, a, b) => v < a ? a : v > b ? b : v;
+function adpcmEnc(f, st) {             // Float32Array -> Uint8Array: [pred lo, pred hi, index, nibbles…]
+  const out = new Uint8Array(3 + (f.length >> 1));
+  out[0] = st.pred & 255; out[1] = (st.pred >> 8) & 255; out[2] = st.idx;
+  let o = 3, lo = true, cur = 0;
+  for (let i = 0; i < f.length; i++) {
+    const s = adClamp(Math.round(f[i] * 32767), -32768, 32767);
+    let step = AD_STEP[st.idx], diff = s - st.pred, code = 0, vp = step >> 3;
+    if (diff < 0) { code = 8; diff = -diff; }
+    if (diff >= step) { code |= 4; diff -= step; vp += step; }
+    step >>= 1; if (diff >= step) { code |= 2; diff -= step; vp += step; }
+    step >>= 1; if (diff >= step) { code |= 1; vp += step; }
+    st.pred = adClamp(st.pred + (code & 8 ? -vp : vp), -32768, 32767);
+    st.idx = adClamp(st.idx + AD_IDX[code & 7], 0, 88);
+    if (lo) cur = code; else out[o++] = cur | (code << 4);
+    lo = !lo;
+  }
+  if (!lo) out[o++] = cur;
+  return out;
+}
+function adpcmDec(b) {
+  let pred = (b[0] | (b[1] << 8)) << 16 >> 16, idx = adClamp(b[2], 0, 88);
+  const n = (b.length - 3) * 2, out = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const code = (i & 1) ? (b[3 + (i >> 1)] >> 4) & 15 : b[3 + (i >> 1)] & 15;
+    const step = AD_STEP[idx]; let vp = step >> 3;
+    if (code & 4) vp += step; if (code & 2) vp += step >> 1; if (code & 1) vp += step >> 2;
+    pred = adClamp(pred + (code & 8 ? -vp : vp), -32768, 32767);
+    idx = adClamp(idx + AD_IDX[code & 7], 0, 88);
+    out[i] = pred / 32768;
+  }
+  return out;
+}
+const b64e = u => { let s = ''; for (let i = 0; i < u.length; i += 4096) s += String.fromCharCode.apply(null, u.subarray(i, i + 4096)); return btoa(s); };
+const b64d = s => { const r = atob(s), u = new Uint8Array(r.length); for (let i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); return u; };
+function relayNeed() {
+  const c = call; if (!c || !c.rl || !c.peers.size) return false;
+  if (relayOnly()) return true;
+  if (Date.now() - c.rl.t0 < 5000) return false;
+  for (const p of c.peers.values()) if (!p2pOk(p)) return true;
+  return false;
+}
+function relayStart() {
+  const c = call; if (!c || !c.group || c.rl) return;
+  const rl = c.rl = { ctx: null, ch: null, rx: new Map(), seq: 0, st: { pred: 0, idx: 0 }, buf: [], hang: 0, t0: Date.now(), subbed: false };
+  try { rl.ctx = new (window.AudioContext || window.webkitAudioContext)(); rl.ctx.resume().catch(() => {}); } catch (_) { c.rl = null; return; }
+  const ch = rl.ch = sb.channel('callrelay-' + c.id, { config: { broadcast: { self: false } } });
+  ch.on('broadcast', { event: 'a' }, m => { try { relayRecv(m.payload); } catch (_) {} }).subscribe(s => {
+    rl.subbed = s === 'SUBSCRIBED';
+    if (rl.subbed && relayOnly() && call === c && !c.connected) { c.connected = true; startTimer(); }
+  });
+  const at = c.stream.getAudioTracks()[0];
+  if (at) {
+    try {
+      const src = rl.ctx.createMediaStreamSource(new MediaStream([at])), sp = rl.ctx.createScriptProcessor(2048, 1, 1), mute = rl.ctx.createGain();
+      mute.gain.value = 0; src.connect(sp); sp.connect(mute); mute.connect(rl.ctx.destination);
+      const inc = RL_SR / rl.ctx.sampleRate; let ph = 0, sum = 0, n = 0;
+      sp.onaudioprocess = e => {
+        const inp = e.inputBuffer.getChannelData(0);
+        for (let i = 0; i < inp.length; i++) { sum += inp[i]; n++; ph += inc; if (ph >= 1) { ph -= 1; rl.buf.push(sum / n); sum = 0; n = 0; } }
+        while (rl.buf.length >= RL_FR) relaySendFrame(Float32Array.from(rl.buf.splice(0, RL_FR)));
+      };
+      rl.src = src; rl.sp = sp; rl.mute = mute;
+    } catch (e) { diag('relay mic: ' + (e && e.message || e)); }
+  }
+}
+function relaySendFrame(f) {
+  const c = call, rl = c && c.rl; if (!rl || !rl.subbed || c.micOff) return;
+  if (!relayNeed()) { rl.hang = 0; return; }
+  let e = 0; for (let i = 0; i < f.length; i += 4) e += f[i] * f[i];
+  e = Math.sqrt(e / (f.length / 4));
+  if (e > 0.006) rl.hang = 4; else if (rl.hang > 0) rl.hang--; else return;     // silence: send nothing (saves messages)
+  const d = adpcmEnc(f, rl.st);
+  try { const pr = rl.ch.send({ type: 'broadcast', event: 'a', payload: { u: me.id, q: rl.seq++, d: b64e(d) } }); if (pr && pr.catch) pr.catch(() => {}); } catch (_) {}
+}
+function relayRecv(pl) {
+  const c = call, rl = c && c.rl; if (!rl || !pl || !pl.u || pl.u === me.id || typeof pl.d !== 'string') return;
+  const peer = c.peers.get(pl.u);
+  if (!relayOnly() && peer && p2pOk(peer)) return;            // direct audio already flowing: ignore the server copy
+  const ctx = rl.ctx; if (!ctx || ctx.state === 'closed') return;
+  const pcm = adpcmDec(b64d(pl.d)); if (!pcm.length) return;
+  let r = rl.rx.get(pl.u); if (!r) { r = { next: 0, gain: ctx.createGain() }; r.gain.connect(ctx.destination); rl.rx.set(pl.u, r); }
+  const ab = ctx.createBuffer(1, pcm.length, RL_SR); ab.getChannelData(0).set(pcm);
+  const s = ctx.createBufferSource(); s.buffer = ab; s.connect(r.gain);
+  const now = ctx.currentTime;
+  if (r.next < now + 0.02 || r.next - now > 1) r.next = now + 0.2;
+  s.start(r.next); r.next += pcm.length / RL_SR;
+  if (peer && Date.now() - (peer.rlT || 0) > 2500) { peer.rlT = Date.now(); setTileStatus(peer, 'از طریق سرور'); }
+  if (!c.connected) { c.connected = true; startTimer(); }
+}
+function relayStop(c) {
+  const rl = c && c.rl; if (!rl) return; c.rl = null;
+  try { rl.sp && (rl.sp.onaudioprocess = null); rl.src && rl.src.disconnect(); rl.sp && rl.sp.disconnect(); } catch (_) {}
+  try { rl.ch && sb.removeChannel(rl.ch); } catch (_) {}
+  try { rl.ctx && rl.ctx.close(); } catch (_) {}
 }
 
 /* ---------- start / join / end ---------- */
@@ -5019,7 +5130,7 @@ async function endCall(reason) {
 function cleanupCall(msg) {
   if (!call) return;
   try { if (call.share) { call.share.ds.getTracks().forEach(t => t.stop()); call.share.ctx && call.share.ctx.close(); } } catch (_) {}
-  const c = call; call = null;
+  const c = call; call = null; relayStop(c);
   clearTimeout(c.timer); clearInterval(c.tick); clearInterval(c.poll); clearInterval(c.qIv);
   c.peers.forEach(p => { try { closePC(p); } catch (_) {} });
   c.stream.getTracks().forEach(t => t.stop());
