@@ -1268,6 +1268,34 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 .mepage .mpav{position:relative;z-index:1}
 @media (max-width:760px){#fabNew{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
+/* ===== v2.26: visual editor ===== */
+#kkEd{position:fixed;inset:0;z-index:100000;pointer-events:none;font-size:13px}
+#kkEd>*{pointer-events:auto}
+#kkEd .edtop{position:absolute;top:0;inset-inline:0;display:flex;align-items:center;gap:5px;flex-wrap:nowrap;padding:max(6px,env(safe-area-inset-top)) 8px 6px;background:var(--panel);border-bottom:1px solid var(--accent);box-shadow:0 4px 18px rgba(0,0,0,.3)}
+#kkEd .edtop b{font-size:13px;white-space:nowrap}
+#kkEd .edhint{display:none}
+#kkEd button{padding:6px 9px;white-space:nowrap;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink);font-size:13px;display:inline-flex;align-items:center;gap:4px}
+#kkEd button .i{width:14px;height:14px}
+#kkEd button.on{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+#kkEd button.pri{background:var(--accent);color:var(--accent-ink);border-color:transparent;margin-inline-start:auto}
+#kkEd .edbox{position:fixed;border:2px solid var(--accent);background:rgba(80,160,255,.12);border-radius:4px;touch-action:none;cursor:move;box-shadow:0 0 0 1px #fff8}
+#kkEd .edbox[hidden]{display:none}
+#kkEd .edh{position:absolute;bottom:-12px;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid #fff;touch-action:none;box-shadow:0 1px 6px #0006}
+#kkEd .edh.l{left:-6px;cursor:nesw-resize}#kkEd .edh.r{right:-6px;cursor:nwse-resize}
+#kkEd .edsheet{position:absolute;bottom:0;inset-inline:0;background:var(--panel);border-top:1px solid var(--accent);padding:8px 10px max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;box-shadow:0 -6px 22px rgba(0,0,0,.3);max-height:46vh;overflow:auto}
+#kkEd .edsheet.top{bottom:auto;top:54px;border-top:0;border-bottom:1px solid var(--accent);box-shadow:0 6px 22px rgba(0,0,0,.3)}
+#kkEd .edsheet[hidden]{display:none}
+#kkEd .edr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#kkEd .edn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#kkEd .edc{display:flex;align-items:center;gap:6px}
+#kkEd .edc input{width:38px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:none}
+#kkEd .edg{flex:1 1 30%;min-width:96px;display:flex;flex-direction:column;gap:2px}
+#kkEd .edg span{font-size:12px;color:var(--ink-2);display:flex;justify-content:space-between}
+#kkEd .edg em{font-style:normal;color:var(--ink)}
+#kkEd .edg input{width:100%;accent-color:var(--accent)}
+body.kkedit .edtop~*{}
+body.kkedit:not(.kkpass) *{-webkit-user-select:none;user-select:none}
+
 /* ===== v2.25: watch room polish ===== */
 #room .rtop{gap:2px;padding:6px 6px;padding-top:max(6px,env(safe-area-inset-top))}
 #room .rtop .ib{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;color:var(--ink-2)}
@@ -1594,7 +1622,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۲۵" title="نسخه ۲٫۲۵">۲.۲۵</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۲۶" title="نسخه ۲٫۲۶">۲.۲۶</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1997,7 +2025,7 @@ function applyCustom() {
   applyOrder(); SAFE(placeFab);
 }
 function applyUi() {
-  const r = document.documentElement;
+  const r = document.documentElement; SAFE(applyEls);
   if (settings.theme === 'light' || settings.theme === 'dark') r.dataset.theme = settings.theme; else delete r.dataset.theme;
   if (ui.accent) {
     r.style.setProperty('--accent', ui.accent); r.style.setProperty('--own', ui.accent);
@@ -2326,6 +2354,7 @@ function openSettings() {
       <div class="seg3" id="lgSeg"><button type="button" data-lg="fa" class="${LANG === 'fa' ? 'on' : ''}">فارسی</button><button type="button" data-lg="en" class="${LANG === 'en' ? 'on' : ''}">English</button></div>
       <div class="swatches">${ACCENTS.map(c => `<button type="button" data-ac="${c}" style="background:${c}" class="${(ui.accent || ACCENTS[0]) === c ? 'on' : ''}" aria-label="رنگ"></button>`).join('')}</div>
       <button class="btn ghost" type="button" id="sStudio" style="width:100%;margin:8px 0">🎨 طراحی کامل ظاهر پیام‌رسان…</button>
+      <button class="btn" type="button" id="sEditor" style="width:100%;margin:0 0 8px">✋ ویرایشگر گرافیکی (با دست، روی خود صفحه)</button>
       <label class="f">اندازه متن: <span id="fsv">${ui.font || 15}</span><input type="range" id="fs" min="13" max="20" value="${ui.font || 15}"></label>
     </div>
     <div class="sec"><b>پس‌زمینه چت</b>
@@ -2339,7 +2368,7 @@ function openSettings() {
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۲۵)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۲۶)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2365,6 +2394,7 @@ function openSettings() {
   };
   $('#lgSeg').onclick = e => { const b = e.target.closest('[data-lg]'); if (!b || b.dataset.lg === LANG) return; SAFE(() => localStorage.setItem('kaftar_lang', b.dataset.lg)); location.reload(); };
   $('#sStudio').onclick = openStudio;
+  $('#sEditor').onclick = edStart;
   $('#fs').oninput = e => { ui.font = +e.target.value; $('#fsv').textContent = ui.font; saveUi(); };
   $('#wallF').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
@@ -2658,8 +2688,177 @@ document.addEventListener('visibilitychange', () => {
   try { const t = KKNative.pushToken(); if (t) sb.rpc('register_push_token', { p_token: t, p_platform: 'android' }); } catch (_) {}
 });
 let kkBackT = 0;
+/* ================= visual editor (v2.26) ================= */
+let edOn = false, edPass = false, edSel = null, edAll = false, edHist = [], edDirty = false, edTick = 0;
+const ED_DYN = /^(on|active|sel|selected|mine|big|hidden|open|unread|pinned|danger|kk.*|.*\d.*)$/;
+function edPart(el, nth) {
+  if (el.id) return '#' + CSS.escape(el.id);
+  let p = el.tagName.toLowerCase();
+  p += [...el.classList].filter(c => !ED_DYN.test(c)).slice(0, 2).map(c => '.' + CSS.escape(c)).join('');
+  if (nth && el.parentElement) p += ':nth-child(' + ([...el.parentElement.children].indexOf(el) + 1) + ')';
+  return p;
+}
+function edSelFor(el, all) {
+  if (all) { const p = edPart(el, false); return p[0] === '#' || !el.parentElement || el.parentElement === document.body ? p : edPart(el.parentElement, false) + ' > ' + p; }
+  const parts = []; let e = el;
+  while (e && e !== document.body && e !== document.documentElement && parts.length < 6) { parts.unshift(edPart(e, true)); if (e.id) break; e = e.parentElement; }
+  return parts.join(' > ');
+}
+function applyEls() {
+  let st = $('#kkEl'); if (!st) { st = document.createElement('style'); st.id = 'kkEl'; document.head.appendChild(st); }
+  const E = ui.el || {}; let css = '';
+  for (const k in E) {
+    const d = E[k]; if (!d) continue;
+    try { document.querySelector(k); } catch (_) { continue; }
+    const r = [];
+    if (d.x || d.y) r.push('translate:' + (d.x || 0) + 'px ' + (d.y || 0) + 'px');
+    if (d.w) r.push('width:' + d.w + 'px;min-width:0;max-width:none;flex:none;box-sizing:border-box');
+    if (d.h) r.push('height:' + d.h + 'px;min-height:0;max-height:none;box-sizing:border-box');
+    if (d.bg) r.push('background-color:' + d.bg + ';background-image:none');
+    if (d.c) r.push('color:' + d.c);
+    if (d.fs) r.push('font-size:' + d.fs + 'px');
+    if (d.r !== undefined) r.push('border-radius:' + d.r + 'px');
+    if (d.o !== undefined) r.push('opacity:' + d.o);
+    if (d.hide) r.push(edOn ? 'opacity:.25' : 'display:none');
+    if (r.length) css += k + '{' + r.join('!important;') + '!important}\n';
+  }
+  st.textContent = css;
+}
+const edKey = () => edSel ? edSelFor(edSel, edAll) : null;
+const edData = () => { const k = edKey(); return k ? ((ui.el = ui.el || {})[k] = ui.el[k] || {}) : {}; };
+function edSnap() { edHist.push(JSON.stringify(ui.el || {})); if (edHist.length > 40) edHist.shift(); }
+function edTouch() { if (!edDirty) { edSnap(); edDirty = true; } }
+function edClean() { const E = ui.el || {}; for (const k in E) if (!Object.keys(E[k]).length) delete E[k]; }
+function edCommit() { edDirty = false; edClean(); saveUi(); }
+const edUI = t => t && t.closest && t.closest('#kkEd');
+function edStart() {
+  closeModal(); edOn = true; edPass = false; edSel = null; edHist = [];
+  document.body.classList.add('kkedit');
+  let w = $('#kkEd'); if (w) w.remove();
+  w = document.createElement('div'); w.id = 'kkEd';
+  w.innerHTML = `<div class="edtop"><b>ویرایشگر</b><span class="edhint" id="edHint">روی هر بخش ضربه بزنید</span>
+    <button type="button" id="edNav" title="رفتن به صفحه‌ی دیگر">${icon('chat')}<span>پیمایش</span></button>
+    <button type="button" id="edUndo">بازگشت</button><button type="button" id="edAll">پاک‌سازی</button><button type="button" id="edDone" class="pri">پایان</button></div>
+    <div class="edbox" id="edBox" hidden><i class="edh l"></i><i class="edh r"></i></div>
+    <div class="edsheet" id="edSheet" hidden></div>`;
+  document.body.appendChild(w);
+  $('#edDone').onclick = edStop;
+  $('#edUndo').onclick = () => { if (!edHist.length) return toast('چیزی برای بازگشت نیست'); ui.el = JSON.parse(edHist.pop()); edDirty = false; saveUi(); edDraw(); };
+  $('#edAll').onclick = () => { if (!ui.el || !Object.keys(ui.el).length) return toast('تغییری ثبت نشده'); if (!confirm('همهٔ تغییرات ظاهری این ویرایشگر پاک شود؟')) return; edSnap(); ui.el = {}; saveUi(); edSel = null; edDraw(); };
+  $('#edNav').onclick = () => { edPass = !edPass; document.body.classList.toggle('kkpass', edPass); $('#edNav').classList.toggle('on', edPass); if (edPass) { edSel = null; edDraw(); } $('#edHint').textContent = edPass ? 'حالت پیمایش: صفحه را عوض کنید، دوباره روی «پیمایش» بزنید' : 'روی هر بخش ضربه بزنید'; };
+  const box = $('#edBox');
+  const hs = box.querySelectorAll('.edh');
+  let drag = null;
+  const rectNow = () => edSel.getBoundingClientRect();
+  box.addEventListener('pointerdown', e => {
+    if (!edSel) return; e.preventDefault(); box.setPointerCapture(e.pointerId);
+    const d = edData(), r0 = rectNow();
+    drag = { m: e.target.classList.contains('l') ? 'l' : e.target.classList.contains('r') ? 'r' : 'mv', sx: e.clientX, sy: e.clientY, x: d.x || 0, y: d.y || 0, r: r0, moved: false, snapped: false };
+  });
+  box.addEventListener('pointermove', e => {
+    if (!drag || !edSel) return;
+    const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+    if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+    drag.moved = true; if (!drag.snapped) { edSnap(); drag.snapped = true; edDirty = true; }
+    const d = edData();
+    if (drag.m === 'mv') { d.x = Math.round(drag.x + dx); d.y = Math.round(drag.y + dy); applyEls(); }
+    else {
+      const R = drag.r, nw = Math.max(24, Math.round(drag.m === 'r' ? R.width + dx : R.width - dx)), nh = Math.max(20, Math.round(R.height + dy));
+      d.w = nw; d.h = nh; d.x = drag.x; d.y = drag.y; applyEls();
+      const n = rectNow();
+      if (drag.m === 'r') d.x = Math.round(drag.x + (R.right + dx) - n.right); else d.x = Math.round(drag.x + (R.left + dx) - n.left);
+      d.y = Math.round(drag.y + (R.top - n.top)); applyEls();
+    }
+    edPlace();
+  });
+  const up = e => {
+    if (!drag) return; const g = drag; drag = null;
+    if (!g.moved) { box.hidden = true; const t = document.elementFromPoint(e.clientX, e.clientY); box.hidden = false; if (t && !edUI(t)) edPick(t); return; }
+    edCommit(); edDraw();
+  };
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', () => { drag = null; });
+  edTick = setInterval(() => { if (edSel && !document.body.contains(edSel)) { edSel = null; edDraw(); } else edPlace(); }, 400);
+  window.addEventListener('scroll', edPlace, true); window.addEventListener('resize', edPlace);
+  edDraw();
+  toast('ویرایشگر باز شد؛ روی هر بخش ضربه بزنید و با انگشت جابه‌جا یا بزرگ‌ترش کنید', 4200);
+}
+function edStop() {
+  edOn = false; edPass = false; edSel = null; clearInterval(edTick);
+  document.body.classList.remove('kkedit', 'kkpass');
+  const w = $('#kkEd'); if (w) w.remove();
+  window.removeEventListener('scroll', edPlace, true); window.removeEventListener('resize', edPlace);
+  edClean(); saveUi(); applyEls();
+}
+function edPick(t) {
+  if (t.closest('svg') && !(t instanceof SVGSVGElement)) t = t.closest('svg');
+  if (t === document.body || t === document.documentElement) return;
+  edSel = t; edDraw();
+}
+function edPlace() {
+  const box = $('#edBox'), sh = $('#edSheet'); if (!box) return;
+  if (!edSel || !document.body.contains(edSel)) { box.hidden = true; return; }
+  const r = edSel.getBoundingClientRect();
+  box.hidden = false;
+  box.style.cssText = `left:${r.left}px;top:${r.top}px;width:${Math.max(r.width, 20)}px;height:${Math.max(r.height, 20)}px`;
+  if (sh) sh.classList.toggle('top', r.top + r.height / 2 > innerHeight * 0.5);
+}
+function edDraw() {
+  applyEls();
+  const sh = $('#edSheet'); if (!sh) return;
+  const hint = $('#edHint'); if (hint && !edPass) hint.hidden = !!edSel;
+  if (!edSel) { sh.hidden = true; $('#edBox').hidden = true; return; }
+  const cs = getComputedStyle(edSel), d = edData(), k = edKey();
+  const hex = v => { try { return toHex(v) || '#888888'; } catch (_) { return '#888888'; } };
+  const bgc = cs.backgroundColor, bgHex = /rgba\(.*,\s*0\)|transparent/.test(bgc) ? '#ffffff' : hex(bgc);
+  const nm = edSel.tagName.toLowerCase() + (edSel.classList[0] ? '.' + edSel.classList[0] : '') + (edSel.textContent.trim() ? ' «' + edSel.textContent.trim().slice(0, 14) + '»' : '');
+  const fs = d.fs !== undefined ? d.fs : Math.round(parseFloat(cs.fontSize) || 14), rad = d.r !== undefined ? d.r : Math.round(parseFloat(cs.borderTopLeftRadius) || 0), op = d.o !== undefined ? d.o : +(+cs.opacity || 1).toFixed(2);
+  sh.hidden = false;
+  sh.innerHTML = `<div class="edr"><b class="edn" dir="auto">${esc(nm)}</b><button type="button" data-e="up">↑ بخش بزرگ‌تر</button><button type="button" data-e="x" aria-label="بستن">${icon('x')}</button></div>
+    <div class="edr"><label class="edc"><span>رنگ متن</span><input type="color" data-e="c" value="${hex(d.c || cs.color)}"></label>
+      <label class="edc"><span>رنگ زمینه</span><input type="color" data-e="bg" value="${d.bg && d.bg !== 'transparent' ? d.bg : bgHex}"></label>
+      <button type="button" data-e="nobg" class="${d.bg === 'transparent' ? 'on' : ''}">بدون زمینه</button></div>
+    <div class="edr"><label class="edg"><span>اندازهٔ متن <em>${fs}</em></span><input type="range" min="8" max="48" step="1" value="${fs}" data-e="fs"></label>
+      <label class="edg"><span>گردی گوشه <em>${rad}</em></span><input type="range" min="0" max="60" step="1" value="${rad}" data-e="r"></label>
+      <label class="edg"><span>شفافیت <em>${op}</em></span><input type="range" min="0.1" max="1" step="0.05" value="${op}" data-e="o"></label></div>
+    <div class="edr"><button type="button" data-e="hide" class="${d.hide ? 'on' : ''}">${d.hide ? 'نمایش دوباره' : 'پنهان کردن'}</button>
+      <button type="button" data-e="sim" class="${edAll ? 'on' : ''}">همهٔ مشابه‌ها</button>
+      <button type="button" data-e="rs">بازنشانی این بخش</button></div>`;
+  sh.oninput = e => {
+    const t = e.target, f = t.dataset.e; if (!f) return; edTouch(); const dd = edData();
+    if (f === 'c') dd.c = t.value; else if (f === 'bg') dd.bg = t.value;
+    else if (f === 'fs') { dd.fs = +t.value; t.previousElementSibling.querySelector('em').textContent = t.value; }
+    else if (f === 'r') { dd.r = +t.value; t.previousElementSibling.querySelector('em').textContent = t.value; }
+    else if (f === 'o') { dd.o = +t.value; t.previousElementSibling.querySelector('em').textContent = t.value; }
+    applyEls(); edPlace();
+  };
+  sh.onchange = () => { edCommit(); };
+  sh.onclick = e => {
+    const b = e.target.closest('button[data-e]'); if (!b) return; const f = b.dataset.e, dd = edData();
+    if (f === 'x') { edSel = null; return edDraw(); }
+    if (f === 'up') { if (edSel.parentElement && edSel.parentElement !== document.body) edPick(edSel.parentElement); return; }
+    if (f === 'sim') { edAll = !edAll; return edDraw(); }
+    edSnap();
+    if (f === 'nobg') dd.bg = dd.bg === 'transparent' ? undefined : 'transparent';
+    if (f === 'hide') dd.hide = !dd.hide;
+    if (f === 'rs') delete ui.el[k];
+    if (dd && dd.bg === undefined) delete dd.bg;
+    edCommit(); edDraw();
+  };
+  edPlace();
+}
+document.addEventListener('pointerup', e => {
+  if (!edOn || edPass || edUI(e.target)) return;
+  if (e.target.closest && e.target.closest('#toast')) return;
+  e.preventDefault(); e.stopPropagation(); edPick(e.target);
+}, true);
+['pointerdown', 'mousedown', 'touchstart', 'touchend', 'click', 'dblclick', 'contextmenu'].forEach(n => document.addEventListener(n, e => {
+  if (!edOn || edPass || edUI(e.target)) return;
+  e.stopPropagation(); if (n === 'click' || n === 'contextmenu' || n === 'dblclick') e.preventDefault();
+}, true));
+
 window.__kkBack = () => { try { return kkBack1(); } catch (e) { return true; } };
 function kkBack1() {
+  if (edOn) { if (edPass) { $('#edNav').click(); return true; } if (edSel) { edSel = null; edDraw(); return true; } edStop(); return true; }
   const dg = document.querySelector('.hgd'); if (dg) { dg.click(); return true; }
   if (selOn) { exitSel(); return true; }
   const lb = $('#lb'); if (lb && !lb.hidden) { closeLb(); return true; }
