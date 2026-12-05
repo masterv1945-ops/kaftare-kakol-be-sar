@@ -141,6 +141,8 @@ label.f input[dir=ltr]{text-align:left}
 #tiles.solo{display:block;padding:0}
 .tile{position:relative;background:#16242a;border-radius:14px;overflow:hidden;min-height:0;display:grid;place-items:center}
 .tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .rlv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;background:#000}
+.tile .rlv[hidden]{display:none}
 .tile.novid video{visibility:hidden}
 .tile .av{width:84px;height:84px;font-size:34px;position:relative;z-index:1}
 .tile.me video{transform:none}
@@ -1645,7 +1647,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۳۰" title="نسخه ۲٫۳۰">۲.۳۰</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۳۱" title="نسخه ۲٫۳۱">۲.۳۱</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2390,9 +2392,9 @@ function openSettings() {
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
-      <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (مستقیم، اگر نشد از طریق سرور)'], ['relay', 'فقط از طریق سرور (فقط صدا، برای نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
+      <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (مستقیم، اگر نشد از طریق سرور)'], ['relay', 'فقط از طریق سرور (صدا و تصویر کم‌کیفیت، برای نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۳۰)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۳۱)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -5017,10 +5019,12 @@ function relayStart() {
   const rl = c.rl = { ctx: null, ch: null, rx: new Map(), seq: 0, st: { pred: 0, idx: 0 }, buf: [], hang: 0, t0: Date.now(), subbed: false };
   try { rl.ctx = new (window.AudioContext || window.webkitAudioContext)(); rl.ctx.resume().catch(() => {}); } catch (_) { c.rl = null; return; }
   const ch = rl.ch = sb.channel('callrelay-' + c.id, { config: { broadcast: { self: false } } });
-  ch.on('broadcast', { event: 'a' }, m => { try { relayRecv(m.payload); } catch (_) {} }).subscribe(s => {
+  ch.on('broadcast', { event: 'a' }, m => { try { relayRecv(m.payload); } catch (_) {} })
+    .on('broadcast', { event: 'v' }, m => { try { relayVid(m.payload); } catch (_) {} }).subscribe(s => {
     rl.subbed = s === 'SUBSCRIBED';
     if (rl.subbed && relayOnly() && call === c && !c.connected) { c.connected = true; startTimer(); }
   });
+  rl.vIv = setInterval(() => { try { relayVidSend(); relayVidSweep(); } catch (_) {} }, 500);
   const at = c.stream.getAudioTracks()[0];
   if (at) {
     try {
@@ -5045,6 +5049,32 @@ function relaySendFrame(f) {
   const d = adpcmEnc(f, rl.st);
   try { const pr = rl.ch.send({ type: 'broadcast', event: 'a', payload: { u: me.id, q: rl.seq++, d: b64e(d) } }); if (pr && pr.catch) pr.catch(() => {}); } catch (_) {}
 }
+function relayVidSend() {
+  const c = call, rl = c && c.rl; if (!rl || !rl.subbed || !relayNeed()) return;
+  const vt = c.stream.getVideoTracks()[0]; if (!vt || !vt.enabled || vt.readyState !== 'live' || c.autoVidOff) return;
+  const t = tileOf('me'), v = t && t.querySelector('video'); if (!v || !v.videoWidth) return;
+  const w = 224, h = Math.max(2, Math.round(w * v.videoHeight / v.videoWidth));
+  const cv = rl.cv || (rl.cv = document.createElement('canvas')); cv.width = w; cv.height = h;
+  try {
+    cv.getContext('2d').drawImage(v, 0, 0, w, h);
+    const u = cv.toDataURL('image/jpeg', 0.5); const d = u.slice(u.indexOf(',') + 1); if (d.length > 60000) return;
+    const pr = rl.ch.send({ type: 'broadcast', event: 'v', payload: { u: me.id, d } }); if (pr && pr.catch) pr.catch(() => {});
+  } catch (_) {}
+}
+function relayVid(pl) {
+  const c = call, rl = c && c.rl; if (!rl || !pl || !pl.u || pl.u === me.id || typeof pl.d !== 'string' || pl.d.length > 80000) return;
+  const peer = c.peers.get(pl.u); if (!relayOnly() && peer && p2pOk(peer)) return;
+  const t = tileOf(pl.u); if (!t) return;
+  let im = t.querySelector('.rlv'); if (!im) { im = document.createElement('img'); im.className = 'rlv'; im.alt = ''; t.insertBefore(im, t.querySelector('.tn')); }
+  im.src = 'data:image/jpeg;base64,' + pl.d; im.hidden = false; t.classList.remove('novid'); t.dataset.rlv = Date.now();
+  if (peer && Date.now() - (peer.rlT || 0) > 2500) { peer.rlT = Date.now(); setTileStatus(peer, 'از طریق سرور'); }
+}
+function relayVidSweep() {
+  document.querySelectorAll('#tiles .tile[data-rlv]').forEach(t => {
+    const peer = call && call.peers.get(t.dataset.uid), old = Date.now() - Number(t.dataset.rlv) > 3500;
+    if (old || (peer && p2pOk(peer) && !relayOnly())) { const im = t.querySelector('.rlv'); if (im) im.hidden = true; delete t.dataset.rlv; if (!(peer && peer.stream && peer.stream.getVideoTracks().some(x => x.readyState === 'live'))) t.classList.add('novid'); }
+  });
+}
 function relayRecv(pl) {
   const c = call, rl = c && c.rl; if (!rl || !pl || !pl.u || pl.u === me.id || typeof pl.d !== 'string') return;
   const peer = c.peers.get(pl.u);
@@ -5062,6 +5092,7 @@ function relayRecv(pl) {
 }
 function relayStop(c) {
   const rl = c && c.rl; if (!rl) return; c.rl = null;
+  clearInterval(rl.vIv);
   try { rl.sp && (rl.sp.onaudioprocess = null); rl.src && rl.src.disconnect(); rl.sp && rl.sp.disconnect(); } catch (_) {}
   try { rl.ch && sb.removeChannel(rl.ch); } catch (_) {}
   try { rl.ctx && rl.ctx.close(); } catch (_) {}

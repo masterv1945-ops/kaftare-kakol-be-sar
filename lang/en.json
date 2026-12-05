@@ -833,10 +833,10 @@
 "↓ داخلی": "↓ Inner",
 "↑ بزرگ‌تر": "↑ Outer",
 "چیزی داخلش نیست": "Nothing inside",
-"نسخه ۲٫۳۰": "Version 2.30",
-"نمایش نشان نسخه (۲.۳۰)": "Show version badge (2.30)",
 "خودکار (مستقیم، اگر نشد از طریق سرور)": "Auto (direct, via server if it fails)",
-"فقط از طریق سرور (فقط صدا، برای نت فیلترشده)": "Server only (audio only, for filtered networks)",
 "از طریق سرور": "via server",
-"متصل از طریق سرور": "connected via server"
+"متصل از طریق سرور": "connected via server",
+"نسخه ۲٫۳۱": "Version 2.31",
+"نمایش نشان نسخه (۲.۳۱)": "Show version badge (2.31)",
+"فقط از طریق سرور (صدا و تصویر کم‌کیفیت، برای نت فیلترشده)": "Server only (audio + low-quality video, for filtered networks)"
 }
