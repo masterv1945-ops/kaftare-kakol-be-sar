@@ -1652,7 +1652,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۴۱" title="نسخه ۲٫۴۱">۲.۴۱</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۴۲" title="نسخه ۲٫۴۲">۲.۴۲</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2397,12 +2397,12 @@ function openSettings() {
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
-      <label class="f">تماس صوتی<select id="sVoice">${[['direct', 'خودکار (پیشنهادی)'], ['server', 'همیشه از سرور (برای نت فیلترشده)']].map(o => `<option value="${o[0]}"${voiceMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
-      <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: تماس مستقیم و با کیفیت برقرار می‌شود و اگر با اینترنت شما وصل نشد، برنامه خودش صدا را از سرور رد می‌کند؛ پس با هر اینترنتی بالا می‌آید. «همیشه از سرور»: از همان اول فقط از سرور رد می‌شود (کیفیت کمتر، ولی بدون نیاز به اتصال مستقیم). اگر تماس تصویری باشد، تصویر مستقیم می‌رود.</p>
-      <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['relay', 'فقط سرور (برای اینترنت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
-      <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: تماس‌های کم‌نفره مستقیم برقرار می‌شود و اگر نفرات زیاد شد یا وصل نشد، برنامه خودش به سرور می‌رود. «فقط سرور»: همیشه از سرور رد می‌شود؛ مناسب وقتی اینترنت فیلتر است، ولی تصویر کم‌کیفیت و کندتر است.</p>
+      <label class="f">تماس صوتی<select id="sVoice">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['turn', 'مستقیم از مسیر TURN'], ['server', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${voiceMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
+      <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: اول مستقیم، اگر نشد خودش از TURN و بعد از سرور وصل می‌شود. «فقط مستقیم»: بدون پشتیبان سرور. «TURN»: همیشه از سرور واسط Metered. «فقط سرور»: صدا فقط از سرور برنامه (کیفیت کمتر). هر دو نفر می‌توانند گزینهٔ متفاوت داشته باشند؛ برنامه خودش راه مشترک را پیدا می‌کند و اگر لازم شد صدا را از سرور می‌رساند. در تماس تصویری، تصویر مستقیم می‌رود.</p>
+      <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
+      <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۴۱)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۴۲)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2444,7 +2444,7 @@ function openSettings() {
   $('#sSeen').onchange = e => saveSettings({ last_seen_visibility: e.target.checked ? 'everyone' : 'nobody' });
   $('#sLock').onclick = setupLock;
   { const sbk = $('#sBack'); if (sbk) sbk.onclick = closeModal; }
-  $('#sVoice').onchange = e => SAFE(() => localStorage.setItem('kaftar_voice2', e.target.value));
+  $('#sVoice').onchange = e => SAFE(() => localStorage.setItem('kaftar_voice3', e.target.value));
   $('#sGrp').onchange = e => SAFE(() => localStorage.setItem('kaftar_grpmode', e.target.value));
   $('#sMirror').onchange = e => SAFE(() => localStorage.setItem('kaftar_mirror', e.target.checked ? '1' : '0'));
   if ($('#sPush')) $('#sPush').onclick = async () => {
@@ -4698,7 +4698,7 @@ function restartIce(peer, why) {
 }
 function makePC(peer) {
   closePC(peer);
-  const pc = new RTCPeerConnection(peer.forceRelay ? Object.assign({}, ICE_CFG, { iceTransportPolicy: 'relay' }) : ICE_CFG);
+  const pc = new RTCPeerConnection(peer.forceRelay || voiceMode() === 'turn' ? Object.assign({}, ICE_CFG, { iceTransportPolicy: 'relay' }) : ICE_CFG);
   peer.pc = pc; peer.t0 = Date.now(); peer.cand = { host: 0, srflx: 0, relay: 0 };
   call.stream.getTracks().forEach(t => { if (!(t.kind === 'audio' && audioRelay())) pc.addTrack(t, call.stream); });
   if (call.share) applyShare(pc, false);
@@ -4984,10 +4984,11 @@ function startLoops() {
    Auto: direct WebRTC (Metered TURN) first; any member whose direct link is not up gets their audio
    through the server channel instead. "relay": everyone talks only through the server (audio only). */
 const grpMode = () => SAFE(() => localStorage.getItem('kaftar_grpmode') || 'auto', 'auto');
-const voiceMode = () => SAFE(() => localStorage.getItem('kaftar_voice2') || 'direct', 'direct');
+const voiceMode = () => SAFE(() => localStorage.getItem('kaftar_voice3') || 'auto', 'auto');
 /* voice-only calls can run entirely through the Supabase server (no Metered/LiveKit quota); video always uses direct/LiveKit */
 const ownVideoOn = c => { const t = c && c.stream && c.stream.getVideoTracks()[0]; return !!(t && t.enabled && t.readyState === 'live'); };
 /* audio always goes through the Supabase server (when chosen); video uses direct / LiveKit and carries no audio */
+const noFb = () => !!(call && (call.group ? grpMode() : voiceMode()) === 'direct');   /* 'direct only': never starts a server fallback on its own */
 const audioRelay = () => !!(call && ((call.group && grpMode() === 'relay') || voiceMode() === 'server'));
 const relayOnly = () => !!(call && ((call.group && grpMode() === 'relay') || (voiceMode() === 'server' && call.kind !== 'video' && !call.vidSeen && !call.share && !ownVideoOn(call))));
 const p2pOk = p => !!(p && p.pc && (p.pc.connectionState === 'connected' || ['connected', 'completed'].includes(p.pc.iceConnectionState)));
@@ -5029,10 +5030,12 @@ function adpcmDec(b) {
 }
 const b64e = u => { let s = ''; for (let i = 0; i < u.length; i += 4096) s += String.fromCharCode.apply(null, u.subarray(i, i + 4096)); return btoa(s); };
 const b64d = s => { const r = atob(s), u = new Uint8Array(r.length); for (let i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); return u; };
-function relayNeedAudio() { return !!(call && call.rl && call.peers.size && (audioRelay() || relayNeedVid())); }
+function relayHeard() { for (const p of call.peers.values()) if (!peerOk(p) && Date.now() - (p.rlRx || 0) < 3000) return true; return false; }   // a peer we cannot reach directly is talking to us through the server: answer there, whatever our own choice
+function relayNeedAudio() { return !!(call && call.rl && call.peers.size && (audioRelay() || relayNeedVid() || relayHeard())); }
 function relayNeedVid() {
   const c = call; if (!c || !c.rl || !c.peers.size) return false;
   if (relayOnly()) return true;
+  if (noFb()) return false;
   if (Date.now() - c.rl.t0 < 5000) return false;
   for (const p of c.peers.values()) if (!peerOk(p)) return true;
   return false;
@@ -5055,7 +5058,7 @@ function relayStart() {
   const ch = rl.ch = sb.channel('callrelay-' + c.id, { config: { broadcast: { self: false } } });
   ch.on('broadcast', { event: 'a' }, m => { try { relayRecv(m.payload); } catch (_) {} })
     .on('broadcast', { event: 'v' }, m => { try { relayVid(m.payload); } catch (_) {} })
-    .on('broadcast', { event: 'lk' }, () => { if (call === c && !c.lk && !c.lkBusy && grpMode() !== 'relay') { c.lkWanted = true; } }).subscribe(s => {
+    .on('broadcast', { event: 'lk' }, () => { if (call === c && !c.lk && !c.lkBusy && grpMode() !== 'relay' && grpMode() !== 'direct') { c.lkWanted = true; } }).subscribe(s => {
     rl.subbed = s === 'SUBSCRIBED';
     if (rl.subbed && relayOnly() && call === c && !c.connected) { c.connected = true; startTimer(); }
   });
@@ -5118,7 +5121,7 @@ function relayRecv(pl) {
   if (!pl.r && !relayOnly() && peer && peerOk(peer)) return;   // direct / LiveKit audio already flowing: ignore the relay copy
   const ctx = rl.ctx; if (!ctx || ctx.state === 'closed') return;
   const pcm = adpcmDec(b64d(pl.d)); if (!pcm.length) return;
-  rl.lastRx = Date.now();
+  rl.lastRx = Date.now(); if (peer) peer.rlRx = Date.now();
   let r = rl.rx.get(pl.u); if (!r) { r = { next: 0, lead: 0.3, gain: ctx.createGain() }; r.gain.connect(ctx.destination); rl.rx.set(pl.u, r); }
   const ab = ctx.createBuffer(1, pcm.length, RL_SR); ab.getChannelData(0).set(pcm);
   const s = ctx.createBufferSource(); s.buffer = ab; s.connect(r.gain);
@@ -5165,7 +5168,7 @@ const sfuOn = () => !!(call && call.lkOk && call.lk);
 const viaLk = uid => !!(call && call.lkOk && call.lk && call.lk.remoteParticipants && call.lk.remoteParticipants.has(uid));
 const peerOk = p => p2pOk(p) || viaLk(p.uid);
 async function lkStart(c) {
-  if (!c || !c.group || c.lk || c.lkBusy || grpMode() === 'relay') return;
+  if (!c || !c.group || c.lk || c.lkBusy || grpMode() === 'relay' || grpMode() === 'direct') return;
   c.lkBusy = true; c.lkTrying = true; c.lkPub = {};
   try {
     lkLoad().catch(() => {});                               // start loading the SDK while the token is fetched
@@ -5213,11 +5216,11 @@ async function lkStart(c) {
 /* LiveKit minutes are limited, so small calls (up to 3 people) go direct first; the server is used from 4 people up,
    or when a direct link does not come up within 10 s, and then everyone in the call joins it. */
 function lkAuto(c) {
-  if (c.lk || c.lkBusy || grpMode() === 'relay' || relayOnly()) return;
+  if (c.lk || c.lkBusy || grpMode() === 'relay' || grpMode() === 'direct' || relayOnly()) return;
   if (c.lkTried && Date.now() - c.lkTried < 30000) return;
   const n = c.peers.size; if (!n) return;
   if (!c.firstPeerAt) c.firstPeerAt = Date.now();
-  const need = c.lkWanted || n >= 3 || (Date.now() - c.firstPeerAt > 10000 && [...c.peers.values()].some(p => !p2pOk(p)));
+  const need = c.lkWanted || grpMode() === 'lk' || n >= 3 || (Date.now() - c.firstPeerAt > 10000 && [...c.peers.values()].some(p => !p2pOk(p)));
   if (need) { c.lkTried = Date.now(); lkStart(c); }
 }
 function lkSync(c) {
