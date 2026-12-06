@@ -1270,6 +1270,7 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 .mepage .mpav{position:relative;z-index:1}
 @media (max-width:760px){#fabNew{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
+#callui:not(.mini) #callbar{width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;box-sizing:border-box;gap:clamp(4px,1.6vw,12px)!important;padding:8px clamp(6px,2vw,14px)!important;justify-content:space-between}#callui:not(.mini) #callbar .cb{flex:1 1 0;min-width:0;width:auto!important;max-width:54px;height:auto!important;aspect-ratio:1/1;margin:0!important}#callui:not(.mini) #callbar #btnHang{margin:0!important}
 #toast{bottom:calc(86px + env(safe-area-inset-bottom))}
 #toast span{max-width:90vw;text-align:center;line-height:1.6}
 body.inroom #toast,body.kkedit #toast{bottom:calc(24px + env(safe-area-inset-bottom))}
@@ -1647,7 +1648,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۳۵" title="نسخه ۲٫۳۵">۲.۳۵</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۳۶" title="نسخه ۲٫۳۶">۲.۳۶</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2395,7 +2396,7 @@ function openSettings() {
       <label class="f">تماس صوتی<select id="sVoice">${[['server', 'صدا همیشه از Supabase (بدون محدودیت Metered و LiveKit؛ تصویر جدا)'], ['direct', 'مستقیم (کیفیت بهتر، با محدودیت Metered)']].map(o => `<option value="${o[0]}"${voiceMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (تا ۳ نفر مستقیم؛ از ۴ نفر یا اگر مستقیم نشد، LiveKit؛ بعد رلهٔ Supabase)'], ['relay', 'فقط رلهٔ Supabase (صدا و تصویر کم‌کیفیت، برای نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۳۵)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۳۶)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
