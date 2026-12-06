@@ -1305,6 +1305,7 @@ body.inroom #toast,body.kkedit #toast{bottom:calc(24px + env(safe-area-inset-bot
 #kkEd .edlb{font-size:12px;color:var(--ink-2);min-width:110px}
 #kkEd #edPg{position:absolute;top:56px;inset-inline:10px;background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 #kkEd.barb .edtop{top:auto;bottom:0;border-bottom:0;border-top:1px solid var(--accent);padding:6px 8px max(6px,env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(0,0,0,.3)}
+body:has(#kkEd.barb) #tgNav{bottom:var(--edbh,52px)!important;padding-bottom:4px!important}
 #kkEd.barb .edsheet{bottom:52px;border-top:1px solid var(--accent)}
 #kkEd.barb .edsheet.top{bottom:auto;top:0;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid var(--accent)}
 #kkEd.barb #edPg{top:auto;bottom:58px}
@@ -1650,7 +1651,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۳۸" title="نسخه ۲٫۳۸">۲.۳۸</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۳۹" title="نسخه ۲٫۳۹">۲.۳۹</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2400,7 +2401,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['relay', 'فقط سرور (برای اینترنت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: تماس‌های کم‌نفره مستقیم برقرار می‌شود و اگر نفرات زیاد شد یا وصل نشد، برنامه خودش به سرور می‌رود. «فقط سرور»: همیشه از سرور رد می‌شود؛ مناسب وقتی اینترنت فیلتر است، ولی تصویر کم‌کیفیت و کندتر است.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۳۸)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۳۹)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2913,6 +2914,7 @@ function edPick(t) {
 }
 function edPlace() {
   const box = $('#edBox'), sh = $('#edSheet'); if (!box) return;
+  const tb = document.querySelector('#kkEd .edtop'); if (tb) document.documentElement.style.setProperty('--edbh', Math.round(tb.getBoundingClientRect().height) + 'px');
   if (!edSel || !document.body.contains(edSel)) { box.hidden = true; return; }
   const r = edSel.getBoundingClientRect();
   box.hidden = false;
