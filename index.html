@@ -1647,7 +1647,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۳۴" title="نسخه ۲٫۳۴">۲.۳۴</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۳۵" title="نسخه ۲٫۳۵">۲.۳۵</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2392,10 +2392,10 @@ function openSettings() {
     <div class="sec"><b>حریم خصوصی</b>
       ${sw('sSeen', 'نمایش آخرین بازدید من', settings.last_seen_visibility !== 'nobody')}
       ${sw('sNoAv', 'در تماس فقط اسم نمایش داده شود (بدون عکس پروفایل)', noAvPref())}
-      <label class="f">تماس صوتی<select id="sVoice">${[['server', 'از طریق سرور Supabase (بدون محدودیت Metered و LiveKit)'], ['direct', 'مستقیم (کیفیت بهتر، با محدودیت Metered)']].map(o => `<option value="${o[0]}"${voiceMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
+      <label class="f">تماس صوتی<select id="sVoice">${[['server', 'صدا همیشه از Supabase (بدون محدودیت Metered و LiveKit؛ تصویر جدا)'], ['direct', 'مستقیم (کیفیت بهتر، با محدودیت Metered)']].map(o => `<option value="${o[0]}"${voiceMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (تا ۳ نفر مستقیم؛ از ۴ نفر یا اگر مستقیم نشد، LiveKit؛ بعد رلهٔ Supabase)'], ['relay', 'فقط رلهٔ Supabase (صدا و تصویر کم‌کیفیت، برای نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۳۴)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۳۵)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -4690,7 +4690,7 @@ function makePC(peer) {
   closePC(peer);
   const pc = new RTCPeerConnection(peer.forceRelay ? Object.assign({}, ICE_CFG, { iceTransportPolicy: 'relay' }) : ICE_CFG);
   peer.pc = pc; peer.t0 = Date.now(); peer.cand = { host: 0, srflx: 0, relay: 0 };
-  call.stream.getTracks().forEach(t => pc.addTrack(t, call.stream));
+  call.stream.getTracks().forEach(t => { if (!(t.kind === 'audio' && audioRelay())) pc.addTrack(t, call.stream); });
   if (call.share) applyShare(pc, false);
   setVideoQuality(pc, call.vq || 0);
   pc.ontrack = e => {
@@ -4831,12 +4831,12 @@ function startQuality() {
         if (cs === 'connected') {
           p.upT = p.upT || Date.now();
           let hasIn = false; st.forEach(r => { if (r.type === 'inbound-rtp' && r.kind === 'audio') hasIn = true; });
-          if (!hasIn && Date.now() - p.upT > 9000 && !p.making && Date.now() - (p.healT || 0) > 15000) { p.healT = Date.now(); diag('heal ' + p.uid.slice(0, 4)); sendOffer(p, false).catch(() => {}); p.upT = 0; }
+          if (!hasIn && !audioRelay() && Date.now() - p.upT > 9000 && !p.making && Date.now() - (p.healT || 0) > 15000) { p.healT = Date.now(); diag('heal ' + p.uid.slice(0, 4)); sendOffer(p, false).catch(() => {}); p.upT = 0; }
         } else p.upT = 0;
         /* one-way audio guard: connected but no audio packets flowing in or out for ~12s -> re-send the mic track and renegotiate */
         { let outP = 0; st.forEach(r => { if (r.type === 'outbound-rtp' && r.kind === 'audio') outP += r.packetsSent || 0; });
           const q = p.flow || (p.flow = { rec: -1, out: -1, inS: 0, outS: 0 });
-          if (cs === 'connected') {
+          if (cs === 'connected' && !audioRelay()) {
             q.inS = (q.rec >= 0 && rec === q.rec) ? q.inS + 1 : 0; q.outS = (q.out >= 0 && outP === q.out) ? q.outS + 1 : 0;
             const mic = c.stream.getAudioTracks()[0];
             if (q.outS >= 3 && mic && mic.readyState === 'live' && mic.enabled && Date.now() - (p.flowT || 0) > 20000) {
@@ -4977,6 +4977,8 @@ const grpMode = () => SAFE(() => localStorage.getItem('kaftar_grpmode') || 'auto
 const voiceMode = () => SAFE(() => localStorage.getItem('kaftar_voice') || 'server', 'server');
 /* voice-only calls can run entirely through the Supabase server (no Metered/LiveKit quota); video always uses direct/LiveKit */
 const ownVideoOn = c => { const t = c && c.stream && c.stream.getVideoTracks()[0]; return !!(t && t.enabled && t.readyState === 'live'); };
+/* audio always goes through the Supabase server (when chosen); video uses direct / LiveKit and carries no audio */
+const audioRelay = () => !!(call && ((call.group && grpMode() === 'relay') || voiceMode() === 'server'));
 const relayOnly = () => !!(call && ((call.group && grpMode() === 'relay') || (voiceMode() === 'server' && call.kind !== 'video' && !call.vidSeen && !call.share && !ownVideoOn(call))));
 const p2pOk = p => !!(p && p.pc && (p.pc.connectionState === 'connected' || ['connected', 'completed'].includes(p.pc.iceConnectionState)));
 const RL_SR = 16000, RL_FR = 1600;
@@ -5017,7 +5019,8 @@ function adpcmDec(b) {
 }
 const b64e = u => { let s = ''; for (let i = 0; i < u.length; i += 4096) s += String.fromCharCode.apply(null, u.subarray(i, i + 4096)); return btoa(s); };
 const b64d = s => { const r = atob(s), u = new Uint8Array(r.length); for (let i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); return u; };
-function relayNeed() {
+function relayNeedAudio() { return !!(call && call.rl && call.peers.size && (audioRelay() || relayNeedVid())); }
+function relayNeedVid() {
   const c = call; if (!c || !c.rl || !c.peers.size) return false;
   if (relayOnly()) return true;
   if (Date.now() - c.rl.t0 < 5000) return false;
@@ -5053,15 +5056,15 @@ function relayStart() {
 }
 function relaySendFrame(f) {
   const c = call, rl = c && c.rl; if (!rl || !rl.subbed || c.micOff) return;
-  if (!relayNeed()) { rl.hang = 0; return; }
+  if (!relayNeedAudio()) { rl.hang = 0; return; }
   let e = 0; for (let i = 0; i < f.length; i += 4) e += f[i] * f[i];
   e = Math.sqrt(e / (f.length / 4));
   if (e > 0.006) rl.hang = 4; else if (rl.hang > 0) rl.hang--; else return;     // silence: send nothing (saves messages)
   const d = adpcmEnc(f, rl.st);
-  try { const pr = rl.ch.send({ type: 'broadcast', event: 'a', payload: { u: me.id, q: rl.seq++, d: b64e(d) } }); if (pr && pr.catch) pr.catch(() => {}); } catch (_) {}
+  try { const pr = rl.ch.send({ type: 'broadcast', event: 'a', payload: { u: me.id, q: rl.seq++, d: b64e(d), r: audioRelay() ? 1 : 0 } }); if (pr && pr.catch) pr.catch(() => {}); } catch (_) {}
 }
 function relayVidSend() {
-  const c = call, rl = c && c.rl; if (!rl || !rl.subbed || !relayNeed()) return;
+  const c = call, rl = c && c.rl; if (!rl || !rl.subbed || !relayNeedVid()) return;
   const vt = c.stream.getVideoTracks()[0]; if (!vt || !vt.enabled || vt.readyState !== 'live' || c.autoVidOff) return;
   const t = tileOf('me'), v = t && t.querySelector('video'); if (!v || !v.videoWidth) return;
   const w = 224, h = Math.max(2, Math.round(w * v.videoHeight / v.videoWidth));
@@ -5089,7 +5092,7 @@ function relayVidSweep() {
 function relayRecv(pl) {
   const c = call, rl = c && c.rl; if (!rl || !pl || !pl.u || pl.u === me.id || typeof pl.d !== 'string') return;
   const peer = c.peers.get(pl.u);
-  if (!relayOnly() && peer && peerOk(peer)) return;           // direct / LiveKit audio already flowing: ignore the relay copy
+  if (!pl.r && !relayOnly() && peer && peerOk(peer)) return;   // direct / LiveKit audio already flowing: ignore the relay copy
   const ctx = rl.ctx; if (!ctx || ctx.state === 'closed') return;
   const pcm = adpcmDec(b64d(pl.d)); if (!pcm.length) return;
   let r = rl.rx.get(pl.u); if (!r) { r = { next: 0, gain: ctx.createGain() }; r.gain.connect(ctx.destination); rl.rx.set(pl.u, r); }
@@ -5183,7 +5186,7 @@ async function lkStart(c) {
 /* LiveKit minutes are limited, so small calls (up to 3 people) go direct first; the server is used from 4 people up,
    or when a direct link does not come up within 10 s, and then everyone in the call joins it. */
 function lkAuto(c) {
-  if (c.lk || c.lkBusy || grpMode() === 'relay') return;
+  if (c.lk || c.lkBusy || grpMode() === 'relay' || relayOnly()) return;
   if (c.lkTried && Date.now() - c.lkTried < 30000) return;
   const n = c.peers.size; if (!n) return;
   if (!c.firstPeerAt) c.firstPeerAt = Date.now();
@@ -5194,7 +5197,7 @@ function lkSync(c) {
   const room = c.lk, L = window.LivekitClient; if (!room || !c.lkOk || !L) return;
   const lp = room.localParticipant, S = L.Track.Source;
   const want = [
-    ['audio', c.stream.getAudioTracks()[0], { name: 'mic', source: S.Microphone }],
+    ['audio', audioRelay() ? null : c.stream.getAudioTracks()[0], { name: 'mic', source: S.Microphone }],
     ['video', c.stream.getVideoTracks()[0], { name: 'cam', source: S.Camera, simulcast: true }],
     ['screen', c.share && c.share.ds && c.share.ds.getVideoTracks()[0], { name: 'screen', source: S.ScreenShare, simulcast: false }]
   ];

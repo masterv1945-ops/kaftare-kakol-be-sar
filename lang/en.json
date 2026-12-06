@@ -837,8 +837,8 @@
 "متصل از طریق سرور": "connected via server",
 "فقط رلهٔ Supabase (صدا و تصویر کم‌کیفیت، برای نت فیلترشده)": "Supabase relay only (audio + low-quality video, for filtered networks)",
 "خودکار (تا ۳ نفر مستقیم؛ از ۴ نفر یا اگر مستقیم نشد، LiveKit؛ بعد رلهٔ Supabase)": "Auto (direct up to 3 people; LiveKit from 4, or if direct fails; then Supabase relay)",
-"نسخه ۲٫۳۴": "Version 2.34",
-"نمایش نشان نسخه (۲.۳۴)": "Show version badge (2.34)",
-"از طریق سرور Supabase (بدون محدودیت Metered و LiveKit)": "Via Supabase server (no Metered/LiveKit quota)",
-"مستقیم (کیفیت بهتر، با محدودیت Metered)": "Direct (better quality, Metered quota applies)"
+"مستقیم (کیفیت بهتر، با محدودیت Metered)": "Direct (better quality, Metered quota applies)",
+"نسخه ۲٫۳۵": "Version 2.35",
+"نمایش نشان نسخه (۲.۳۵)": "Show version badge (2.35)",
+"صدا همیشه از Supabase (بدون محدودیت Metered و LiveKit؛ تصویر جدا)": "Audio always via Supabase (no Metered/LiveKit quota; video separate)"
 }
