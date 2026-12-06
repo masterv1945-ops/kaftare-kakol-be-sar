@@ -1270,6 +1270,7 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 .mepage .mpav{position:relative;z-index:1}
 @media (max-width:760px){#fabNew{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
+#callRoute{margin:2px 0 0;font-size:11.5px;opacity:.8;text-align:center;line-height:1.5}#callRoute:empty{display:none}#callRoute.bad{color:#ffb454;opacity:1}
 #callui:not(.mini) #callbar{width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;box-sizing:border-box;gap:clamp(4px,1.6vw,12px)!important;padding:8px clamp(6px,2vw,14px)!important;justify-content:space-between}#callui:not(.mini) #callbar .cb{flex:1 1 0;min-width:0;width:auto!important;max-width:54px;height:auto!important;aspect-ratio:1/1;margin:0!important}#callui:not(.mini) #callbar #btnHang{margin:0!important}
 #toast{bottom:calc(86px + env(safe-area-inset-bottom))}
 #toast span{max-width:90vw;text-align:center;line-height:1.6}
@@ -1651,7 +1652,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۳۹" title="نسخه ۲٫۳۹">۲.۳۹</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۴۰" title="نسخه ۲٫۴۰">۲.۴۰</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1673,7 +1674,7 @@ html.noavcall .tile .tn{display:block!important}
   <div id="callinfo">
     <span class="av" id="callAv"></span>
     <div class="ci"><h2 id="callName"></h2>
-    <p id="callStatus"></p></div>
+    <p id="callStatus"></p><p id="callRoute" dir="rtl"></p></div>
   </div>
   <div id="diag" dir="ltr"></div>
   <div id="spkPop" hidden><label class="spv"><span id="spkIc"></span><input id="spkVol" type="range" min="0" max="100" step="1" aria-label="میزان صدا"><b id="spkPct">۱۰۰٪</b></label><div id="spkOut"></div><p id="spkHint" class="hint"></p></div>
@@ -1728,7 +1729,7 @@ const PUBLIC_TURN = [{ urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.me
 const DEFAULT_ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:stun2.l.google.com:19302', 'stun:stun.l.google.com:3478'] }, { urls: ['stun:stun.cloudflare.com:3478', 'stun:global.stun.twilio.com:3478'] }].concat(PUBLIC_TURN);
 const RTC_OPTS = { iceCandidatePoolSize: 4, bundlePolicy: 'max-bundle', rtcpMuxPolicy: 'require' };
 let authTok = '';
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { realtime: { params: { eventsPerSecond: 40 } } });
 addEventListener('error', e => { try { toast('خطای برنامه: ' + (e.message || '')); } catch (_) {} });
 addEventListener('unhandledrejection', e => { try { toast('خطا: ' + ((e.reason && e.reason.message) || e.reason || '')); } catch (_) {} });
 
@@ -2401,7 +2402,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['relay', 'فقط سرور (برای اینترنت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: تماس‌های کم‌نفره مستقیم برقرار می‌شود و اگر نفرات زیاد شد یا وصل نشد، برنامه خودش به سرور می‌رود. «فقط سرور»: همیشه از سرور رد می‌شود؛ مناسب وقتی اینترنت فیلتر است، ولی تصویر کم‌کیفیت و کندتر است.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۳۹)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۴۰)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -5036,9 +5037,20 @@ function relayNeedVid() {
   for (const p of c.peers.values()) if (!peerOk(p)) return true;
   return false;
 }
+function relayRoute() {
+  const c = call, el = $('#callRoute'); if (!c || !el) return;
+  const ps = [...c.peers.values()]; if (!ps.length) { el.textContent = ''; return; }
+  const how = p => p2pOk(p) ? 'مستقیم' : viaLk(p.uid) ? 'LiveKit' : 'سرور';
+  const kinds = a => [...new Set(a)].join(' + ');
+  const aud = audioRelay() ? 'سرور' : kinds(ps.map(how));
+  const vid = (ownVideoOn(c) || c.vidSeen || c.kind === 'video') ? kinds(ps.map(p => p2pOk(p) || viaLk(p.uid) ? how(p) : (c.rl && Date.now() - (p.rlvT || 0) < 4000 ? 'سرور (کم‌کیفیت)' : 'در حال اتصال'))) : '';
+  const rl = c.rl, bad = !!(rl && rl.gapT && Date.now() - rl.gapT < 6000);
+  el.textContent = 'صدا: ' + aud + (vid ? ' · تصویر: ' + vid : '') + (bad ? ' · ⚠ اینترنت ضعیف' : '');
+  el.classList.toggle('bad', bad);
+}
 function relayStart() {
   const c = call; if (!c || c.rl) return;
-  const rl = c.rl = { ctx: null, ch: null, rx: new Map(), seq: 0, st: { pred: 0, idx: 0 }, buf: [], hang: 0, t0: Date.now(), subbed: false };
+  const rl = c.rl = { ctx: null, ch: null, lastRx: 0, gapT: 0, rx: new Map(), seq: 0, st: { pred: 0, idx: 0 }, buf: [], hang: 0, t0: Date.now(), subbed: false };
   try { rl.ctx = new (window.AudioContext || window.webkitAudioContext)(); rl.ctx.resume().catch(() => {}); } catch (_) { c.rl = null; return; }
   const ch = rl.ch = sb.channel('callrelay-' + c.id, { config: { broadcast: { self: false } } });
   ch.on('broadcast', { event: 'a' }, m => { try { relayRecv(m.payload); } catch (_) {} })
@@ -5047,7 +5059,7 @@ function relayStart() {
     rl.subbed = s === 'SUBSCRIBED';
     if (rl.subbed && relayOnly() && call === c && !c.connected) { c.connected = true; startTimer(); }
   });
-  rl.vIv = setInterval(() => { try { relayVidSend(); relayVidSweep(); } catch (_) {} }, 500);
+  rl.vIv = setInterval(() => { try { relayVidSend(); relayVidSweep(); relayRoute(); } catch (_) {} }, 500);
   const at = c.stream.getAudioTracks()[0];
   if (at) {
     try {
@@ -5068,7 +5080,8 @@ function relaySendFrame(f) {
   if (!relayNeedAudio()) { rl.hang = 0; return; }
   let e = 0; for (let i = 0; i < f.length; i += 4) e += f[i] * f[i];
   e = Math.sqrt(e / (f.length / 4));
-  if (e > 0.006) rl.hang = 4; else if (rl.hang > 0) rl.hang--; else return;     // silence: send nothing (saves messages)
+  const gate = Date.now() - rl.lastRx < 450 ? 0.05 : 0.006;     // while the other side is heard, only clearly-local speech passes (stops speaker→mic echo)
+  if (e > gate) rl.hang = 4; else if (rl.hang > 0) rl.hang--; else return;     // silence: send nothing (saves messages)
   const d = adpcmEnc(f, rl.st);
   try { const pr = rl.ch.send({ type: 'broadcast', event: 'a', payload: { u: me.id, q: rl.seq++, d: b64e(d), r: audioRelay() ? 1 : 0 } }); if (pr && pr.catch) pr.catch(() => {}); } catch (_) {}
 }
@@ -5087,6 +5100,7 @@ function relayVidSend() {
 function relayVid(pl) {
   const c = call, rl = c && c.rl; if (!rl || !pl || !pl.u || pl.u === me.id || typeof pl.d !== 'string' || pl.d.length > 80000) return;
   const peer = c.peers.get(pl.u); if (!relayOnly() && peer && peerOk(peer)) return;
+  if (peer) peer.rlvT = Date.now();
   const t = tileOf(pl.u); if (!t) return;
   let im = t.querySelector('.rlv'); if (!im) { im = document.createElement('img'); im.className = 'rlv'; im.alt = ''; t.insertBefore(im, t.querySelector('.tn')); }
   im.src = 'data:image/jpeg;base64,' + pl.d; im.hidden = false; t.classList.remove('novid'); t.dataset.rlv = Date.now();
@@ -5104,11 +5118,15 @@ function relayRecv(pl) {
   if (!pl.r && !relayOnly() && peer && peerOk(peer)) return;   // direct / LiveKit audio already flowing: ignore the relay copy
   const ctx = rl.ctx; if (!ctx || ctx.state === 'closed') return;
   const pcm = adpcmDec(b64d(pl.d)); if (!pcm.length) return;
-  let r = rl.rx.get(pl.u); if (!r) { r = { next: 0, gain: ctx.createGain() }; r.gain.connect(ctx.destination); rl.rx.set(pl.u, r); }
+  rl.lastRx = Date.now();
+  let r = rl.rx.get(pl.u); if (!r) { r = { next: 0, lead: 0.3, gain: ctx.createGain() }; r.gain.connect(ctx.destination); rl.rx.set(pl.u, r); }
   const ab = ctx.createBuffer(1, pcm.length, RL_SR); ab.getChannelData(0).set(pcm);
   const s = ctx.createBufferSource(); s.buffer = ab; s.connect(r.gain);
   const now = ctx.currentTime;
-  if (r.next < now + 0.02 || r.next - now > 1) r.next = now + 0.2;
+  if (r.next < now + 0.02 || r.next - now > 1.2) {
+    if (r.next && now - r.next < 0.2) { r.lead = Math.min(r.lead + 0.1, 0.8); rl.gapT = Date.now(); }   // ran dry in mid-speech: deepen the jitter buffer
+    r.next = now + r.lead;
+  }
   s.start(r.next); r.next += pcm.length / RL_SR;
   if (peer && Date.now() - (peer.rlT || 0) > 2500) { peer.rlT = Date.now(); setTileStatus(peer, 'از طریق سرور'); }
   if (!c.connected) { c.connected = true; startTimer(); }
