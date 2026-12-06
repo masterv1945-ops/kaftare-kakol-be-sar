@@ -1270,6 +1270,25 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 .mepage .mpav{position:relative;z-index:1}
 @media (max-width:760px){#fabNew{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
+#mkt{position:fixed;inset:0;z-index:44;background:var(--bg);display:flex;flex-direction:column}
+#mkt[hidden]{display:none}
+#mkt .mkh{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px}
+#mkt .mkh b{font-size:18px;flex:1}
+#mkt .mkh button{width:38px;height:38px;border-radius:50%;background:var(--panel-2);color:var(--ink);display:grid;place-items:center;font-size:18px}
+#mkt .mkt2{display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto;scrollbar-width:none}
+#mkt .mkt2 button{flex:none;padding:7px 14px;border-radius:18px;background:var(--panel-2);color:var(--ink-2);font-size:13.5px}
+#mkt .mkt2 button.on{background:var(--accent);color:var(--accent-ink)}
+#mkt .mkq{margin:0 12px 8px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+#mkt .mkl{flex:1;overflow:auto;padding:0 12px calc(16px + env(safe-area-inset-bottom))}
+#mkt .mkr{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}
+#mkt .mkr .mksy{min-width:48px;font-size:12px;color:var(--ink-2);direction:ltr;text-align:center}
+#mkt .mkr .mknm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mkt .mkr .mkpr{text-align:left;flex:none}
+#mkt .mkr small{opacity:.65}
+#mkt .mkr .mkch{direction:ltr;display:inline-block;font-size:12px}
+#mkt .mkup{color:var(--ok)}#mkt .mkdn{color:var(--danger)}
+#mkt .mks{padding:6px 14px 4px;font-size:12px;color:var(--ink-2)}
+#mkt .mkf{padding:6px 14px calc(8px + env(safe-area-inset-bottom));font-size:12px;color:var(--ink-2);text-align:center}
 #callRoute{margin:2px 0 0;font-size:11.5px;opacity:.8;text-align:center;line-height:1.5}#callRoute:empty{display:none}#callRoute.bad{color:#ffb454;opacity:1}
 #callui:not(.mini) #callbar{width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;box-sizing:border-box;gap:clamp(4px,1.6vw,12px)!important;padding:8px clamp(6px,2vw,14px)!important;justify-content:space-between}#callui:not(.mini) #callbar .cb{flex:1 1 0;min-width:0;width:auto!important;max-width:54px;height:auto!important;aspect-ratio:1/1;margin:0!important}#callui:not(.mini) #callbar #btnHang{margin:0!important}
 #toast{bottom:calc(86px + env(safe-area-inset-bottom))}
@@ -1652,7 +1671,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۴۳" title="نسخه ۲٫۴۳">۲.۴۳</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۴۴" title="نسخه ۲٫۴۴">۲.۴۴</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1713,6 +1732,7 @@ html.noavcall .tile .tn{display:block!important}
 <div id="ctx" hidden></div>
 <div id="modal" hidden></div>
 <div id="room" hidden></div>
+<div id="mkt" hidden></div>
 <div id="roomMini" hidden></div>
 <div id="toast"></div>
 
@@ -2402,7 +2422,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۴۳)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۴۴)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2413,7 +2433,7 @@ function openSettings() {
       ${window.KKNative && KKNative.pushToken ? `<button class="srow" type="button" id="sPush"><i class="si" style="background:#e5a42b">${icon('chat')}</i><span id="sPushT">بررسی اعلان‌ها (برنامه بسته)</span></button>` : ''}
       <button class="srow" type="button" id="sLock"><i class="si" style="background:#3fae5a">${icon('user')}</i><span>قفل برنامه با رمز</span></button>
       <button class="srow" type="button" id="sBots"><i class="si" style="background:#3d8bff">${icon('chat')}</i><span>ربات‌ها (BotFather)</span></button>
-      <button class="srow" type="button" id="sFx"><i class="si" style="background:#16a085">${icon('file')}</i><span>قیمت ارز</span></button>
+      <button class="srow" type="button" id="sFx"><i class="si" style="background:#16a085">${icon('file')}</i><span>بازار (ارز، رمزارز، طلا)</span></button>
       <button class="srow" type="button" id="sRoom"><i class="si" style="background:#e5524f">${icon('video')}</i><span>اتاق تماشا</span></button>
       <button class="srow" type="button" id="sGuide"><i class="si" style="background:#8a63e8">${icon('file')}</i><span>راهنما و دسترسی‌ها</span></button>
     </div></div>
@@ -3003,6 +3023,7 @@ function kkBack1() {
   if (edOn) { if (edPass) { $('#edNav').click(); return true; } if (edSel) { edSel = null; edDraw(); return true; } edStop(); return true; }
   const dg = document.querySelector('.hgd'); if (dg) { dg.click(); return true; }
   if (selOn) { exitSel(); return true; }
+  const mk0 = $('#mkt'); if (mk0 && !mk0.hidden) { closeMkt(); return true; }
   const lb = $('#lb'); if (lb && !lb.hidden) { closeLb(); return true; }
   const sv0 = $('#stv'); if (sv0 && !sv0.hidden) { if (!$('#svList').hidden) { $('#svList').hidden = true; return true; } closeStory(); return true; }
   const bt = document.querySelector('#callui .tile.big'); if (bt) { $('#callui').classList.remove('tilebig'); bt.classList.remove('big'); return true; }
@@ -3021,30 +3042,51 @@ function kkBack1() {
 $('#tgSearch').onclick = () => { const sd = $('#side'); sd.classList.toggle('searching'); if (sd.classList.contains('searching')) $('#gsearch').focus(); else { const g = $('#gsearch'); g.value = ''; g.dispatchEvent(new Event('input')); } };
 $('#tgMore').onclick = e => {
   const r = e.currentTarget.getBoundingClientRect();
-  showCtx(r.left, r.bottom + 4, null, [['علامت‌گذاری همه به‌عنوان خوانده', async () => { for (const c of convs.filter(isUnread)) await sb.rpc('mark_read', { conv: c.id }); refreshConvs(); toast('همه خوانده شد'); }], ['گروه جدید', () => $('#newGroup').click()], ['قیمت ارز', () => openFx()], ['ذخیره‌شده‌ها', () => $('#starBtn').click()], [isFs() ? 'خروج از تمام‌صفحه' : 'تمام‌صفحه', () => toggleFs()], ['خروج', () => $('#logoutBtn').click()]]);
+  showCtx(r.left, r.bottom + 4, null, [['علامت‌گذاری همه به‌عنوان خوانده', async () => { for (const c of convs.filter(isUnread)) await sb.rpc('mark_read', { conv: c.id }); refreshConvs(); toast('همه خوانده شد'); }], ['گروه جدید', () => $('#newGroup').click()], ['بازار (ارز، طلا، رمزارز)', () => openFx()], ['ذخیره‌شده‌ها', () => $('#starBtn').click()], [isFs() ? 'خروج از تمام‌صفحه' : 'تمام‌صفحه', () => toggleFs()], ['خروج', () => $('#logoutBtn').click()]]);
 };
 /* ---------- currency prices (ArzDigital via a server-side job; the key never reaches the app) ---------- */
 const FX_FA = { USD: 'دلار آمریکا', EUR: 'یورو', GBP: 'پوند انگلیس', AED: 'درهم امارات', TRY: 'لیر ترکیه', CAD: 'دلار کانادا', AUD: 'دلار استرالیا', CHF: 'فرانک سوئیس', CNY: 'یوان چین', JPY: 'ین ژاپن', RUB: 'روبل روسیه', INR: 'روپیه هند', SAR: 'ریال عربستان', IQD: 'دینار عراق', KWD: 'دینار کویت', QAR: 'ریال قطر', OMR: 'ریال عمان', BHD: 'دینار بحرین', AFN: 'افغانی', PKR: 'روپیه پاکستان', SEK: 'کرون سوئد', NOK: 'کرون نروژ', DKK: 'کرون دانمارک', NZD: 'دلار نیوزیلند', SGD: 'دلار سنگاپور', HKD: 'دلار هنگ‌کنگ', MYR: 'رینگیت مالزی', THB: 'بات تایلند', KRW: 'وون کره', IDR: 'روپیه اندونزی', BRL: 'ریال برزیل', MXN: 'پزو مکزیک', PLN: 'زلوتی لهستان', CZK: 'کرون چک', HUF: 'فورینت مجارستان', TWD: 'دلار تایوان', PHP: 'پزو فیلیپین', CLP: 'پزو شیلی', EGP: 'پوند مصر', AMD: 'درام ارمنستان', AZN: 'منات آذربایجان', GEL: 'لاری گرجستان', KZT: 'تنگه قزاقستان', UAH: 'هریونیا اوکراین', ZAR: 'رند آفریقای جنوبی', SYP: 'لیر سوریه', LBP: 'لیر لبنان', JOD: 'دینار اردن' };
 const FX_TOP = ['USD', 'EUR', 'GBP', 'AED', 'TRY', 'CAD', 'AUD', 'CNY', 'IQD', 'SAR', 'AFN', 'RUB', 'JPY', 'CHF'];
-const fxFmt = n => { n = Number(n); const d = n >= 1000 ? 0 : n >= 100 ? 1 : 2; return fa(n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: d })).replace(/,/g, '٬'); };
+const MK_TABS = [['fiat', 'ارزها'], ['coin', 'رمزارزها'], ['gold', 'طلا و سکه'], ['metal', 'فلزات']];
+const MK_METAL = ['XAG', 'XPD', 'XPT', 'XCU', 'ALI', 'LED', 'NIC', 'XZN'];
+const mkNum = (n, d) => { n = Number(n); if (!isFinite(n)) return '—'; const a = Math.abs(n); const dd = d != null ? d : a >= 1000 ? 0 : a >= 100 ? 1 : a >= 1 ? 2 : a >= 0.01 ? 4 : 6; return fa(n.toLocaleString('en-US', { maximumFractionDigits: dd })).replace(/,/g, '٬'); };
+let mkState = { tab: 'fiat', rows: null };
+function closeMkt() { const el = $('#mkt'); if (el) { el.hidden = true; el.innerHTML = ''; } }
 async function openFx() {
-  openModal(`<div class="card" id="fxc" style="max-height:86vh;display:flex;flex-direction:column"><h3 style="margin:0 0 4px">قیمت ارز</h3><p class="hint" id="fxSub" style="margin:0 0 8px">در حال دریافت…</p><input id="fxQ" placeholder="جستجو (دلار، EUR…)" style="margin-bottom:8px"><div id="fxL" style="overflow:auto;flex:1;min-height:120px"></div><div class="sfoot" style="margin-top:10px"><button class="btn" type="button" id="fxX" style="width:100%">بستن</button></div></div>`);
-  $('#fxX').onclick = closeModal;
-  let rows = [];
+  const el = $('#mkt'); el.hidden = false;
+  el.innerHTML = `<div class="mkh"><button type="button" id="mkBack" aria-label="بازگشت">→</button><b>بازار</b><button type="button" id="mkRef" aria-label="تازه‌سازی">↻</button></div><div class="mkt2">${MK_TABS.map(t => `<button type="button" data-t="${t[0]}"${mkState.tab === t[0] ? ' class="on"' : ''}>${t[1]}</button>`).join('')}</div><input class="mkq" id="mkQ" placeholder="جستجو (دلار، BTC، سکه…)"><div class="mkl" id="mkL"><p class="mks">در حال دریافت…</p></div><div class="mkf" id="mkF"></div>`;
+  $('#mkBack').onclick = closeMkt;
+  const kindOf = r => r.kind === 'commodity' ? (MK_METAL.includes(r.symbol) ? 'metal' : 'gold') : r.kind;
   const draw = () => {
-    const q = ($('#fxQ').value || '').trim().toLowerCase();
-    const list = rows.filter(r => !q || r.symbol.toLowerCase().includes(q) || (FX_FA[r.symbol] || '').includes(q) || (r.name || '').toLowerCase().includes(q));
-    $('#fxL').innerHTML = list.map(r => { const ch = Number(r.change_24h), up = ch >= 0; return `<div class="fxr" style="display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid rgba(128,128,128,.18)"><b style="min-width:44px;opacity:.7;font-size:12px;direction:ltr">${esc(r.symbol)}</b><span style="flex:1">${esc(FX_FA[r.symbol] || r.fa_symbol || r.name || r.symbol)}</span><span style="text-align:left"><b>${fxFmt(r.price_irt)}</b> <small style="opacity:.6">تومان</small><br><small style="color:${up ? '#2fb457' : '#e5524f'};direction:ltr;display:inline-block">${up ? '▲' : '▼'} ${fa(Math.abs(ch).toFixed(2))}٪</small></span></div>`; }).join('') || '<p class="hint">چیزی پیدا نشد.</p>';
+    const q = ($('#mkQ').value || '').trim().toLowerCase(), tab = mkState.tab;
+    let list = (mkState.rows || []).filter(r => kindOf(r) === tab);
+    if (q) list = (mkState.rows || []).filter(r => (r.symbol + ' ' + (r.name || '') + ' ' + (r.fa_symbol || '') + ' ' + (FX_FA[r.symbol] || '')).toLowerCase().includes(q));
+    if (tab === 'fiat' && !q) list.sort((a, b) => { const ia = FX_TOP.indexOf(a.symbol), ib = FX_TOP.indexOf(b.symbol); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.rank_ord - b.rank_ord; });
+    else list.sort((a, b) => a.rank_ord - b.rank_ord);
+    $('#mkL').innerHTML = list.map(r => {
+      const k = kindOf(r), isCoin = k === 'coin', ch = Number(k === 'fiat' ? r.change_24h_irt : r.change_24h), up = !(ch < 0);
+      const nm = k === 'fiat' ? (FX_FA[r.symbol] || r.fa_symbol || r.name) : k === 'coin' ? (r.name || r.symbol) : (r.fa_symbol || r.name || r.symbol);
+      const main = isCoin ? `<b>${mkNum(r.price_usd)}</b> <small>دلار</small>` : `<b>${mkNum(r.price_irt)}</b> <small>تومان</small>`;
+      const sub = isCoin && r.price_irt ? `<small>${mkNum(r.price_irt, 0)} تومان</small><br>` : '';
+      return `<div class="mkr"><span class="mksy">${esc(r.symbol)}</span><span class="mknm">${esc(nm)}</span><span class="mkpr">${main}<br>${sub}${isFinite(ch) ? `<span class="mkch ${up ? 'mkup' : 'mkdn'}">${up ? '▲' : '▼'} ${fa(Math.abs(ch).toFixed(2))}٪</span>` : ''}</span></div>`;
+    }).join('') || '<p class="mks">چیزی پیدا نشد.</p>';
   };
-  try {
-    const { data, error } = await sb.from('fx_rates').select('*');
-    if (error) throw error;
-    rows = (data || []).sort((a, b) => { const ia = FX_TOP.indexOf(a.symbol), ib = FX_TOP.indexOf(b.symbol); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.rank_ord - b.rank_ord; });
-    const t = rows.reduce((m, r) => Math.max(m, new Date(r.updated_at).getTime()), 0);
-    const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
-    $('#fxSub').textContent = rows.length ? 'به‌روزرسانی: ' + (mins < 2 ? 'همین الان' : mins < 90 ? fa(mins) + ' دقیقه پیش' : fa(Math.round(mins / 60)) + ' ساعت پیش') + ' · هر ساعت تازه می‌شود' : 'هنوز قیمتی ذخیره نشده است.';
-    draw(); $('#fxQ').oninput = draw;
-  } catch (e) { $('#fxSub').textContent = 'دریافت قیمت‌ها ممکن نشد؛ دوباره امتحان کنید.'; }
+  const tabs = el.querySelector('.mkt2');
+  tabs.onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; mkState.tab = b.dataset.t; tabs.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('#mkL').scrollTop = 0; draw(); };
+  $('#mkQ').oninput = draw;
+  const load = async () => {
+    try {
+      const { data, error } = await sb.from('market_assets').select('*').limit(1000);
+      if (error) throw error;
+      mkState.rows = data || [];
+      const lat = k => mkState.rows.filter(r => r.kind === k).reduce((m, r) => Math.max(m, new Date(r.updated_at).getTime()), 0);
+      const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return !t ? '—' : m < 2 ? 'همین الان' : m < 90 ? fa(m) + ' دقیقه پیش' : fa(Math.round(m / 60)) + ' ساعت پیش'; };
+      $('#mkF').textContent = mkState.rows.length ? 'ارزها ' + ago(lat('fiat')) + ' · رمزارز ' + ago(lat('coin')) + ' · طلا و فلز ' + ago(lat('commodity')) : 'هنوز قیمتی ذخیره نشده است.';
+      draw();
+    } catch (e) { $('#mkL').innerHTML = '<p class="mks">دریافت قیمت‌ها ممکن نشد؛ دوباره امتحان کنید.</p>'; }
+  };
+  $('#mkRef').onclick = () => { toast('در حال تازه‌سازی…'); load(); };
+  load();
 }
 $('#tChats').onclick = () => { tab = 'chats'; syncTabs(); };
 $('#tUsers').onclick = () => { tab = 'users'; syncTabs(); };
