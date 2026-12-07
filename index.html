@@ -1671,7 +1671,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۴۷" title="نسخه ۲٫۴۷">۲.۴۷</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۴۸" title="نسخه ۲٫۴۸">۲.۴۸</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2423,7 +2423,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۴۷)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۴۸)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3074,7 +3074,8 @@ async function openFx() {
     list.sort((a, b) => a.pri - b.pri || a.ord - b.ord);
     $('#mkL').innerHTML = list.map(r => {
       const ch = Number(r.ch), up = !(ch < 0);
-      const main = `<b>${mkNum(r.price)}</b> <small>${r.unit}</small>`;
+      const L = (l, p, u) => `${l ? `<small>${l}</small> ` : ''}<b>${mkNum(p)}</b> <small>${u}</small>`;
+      const main = L(r.lab, r.price, r.unit) + (r.alt ? '<br>' + L(r.alt.lab, r.alt.price, r.alt.unit) : '');
       const sub = r.sub ? `<small>${r.sub}</small><br>` : '';
       return `<div class="mkr"><span class="mksy">${esc(r.sym)}</span><span class="mknm">${esc(r.nm)}</span><span class="mkpr">${main}<br>${sub}${isFinite(ch) && r.ch != null ? `<span class="mkch ${up ? 'mkup' : 'mkdn'}">${up ? '▲' : '▼'} ${fa(Math.abs(ch).toFixed(2))}٪</span>` : ''}</span></div>`;
     }).join('') || '<p class="mks">چیزی پیدا نشد.</p>';
@@ -3086,7 +3087,7 @@ async function openFx() {
     try {
       const [a, b, c] = await Promise.all([
         sb.from('iran_prices').select('symbol,category,market,name_fa,name_en,currency,price,change_pct,stale,updated_at').eq('stale', false).limit(1500),
-        sb.from('market_assets').select('*').eq('kind', 'coin').limit(200),
+        sb.from('market_assets').select('*').limit(500),
         sb.from('iran_meta').select('generated_at,last_ok').eq('id', 1).maybeSingle()]);
       if (a.error) throw a.error;
       const rows = [];
@@ -3096,14 +3097,27 @@ async function openFx() {
         let pri = 50, nm = (r.name_fa || r.symbol).replace(/\s*\(بازار آزاد\)\s*/, '');
         if (tab === 'fiat') { const x = MK_FX.indexOf(r.symbol); pri = x < 0 ? 99 : x; if (x < 0 && r.symbol.startsWith('PRICE_')) pri = 120; }
         if (tab === 'gold') { const x = MK_GOLD.indexOf(r.symbol); pri = x < 0 ? 99 : x; }
-        rows.push({ tab, sym: tab === 'fiat' ? r.symbol.replace('_IRR_FREE', '').replace('PRICE_', '') : r.symbol.replace(/_IRR$|_USD$/, '').slice(0, 12), nm, en: r.name_en || '', price: r.price, unit, ch: r.change_pct, pri, ord: k });
+        rows.push({ tab, sym: tab === 'fiat' ? r.symbol.replace('_IRR_FREE', '').replace('PRICE_', '') : r.symbol.replace(/_IRR$|_USD$/, '').slice(0, 12), nm, en: r.name_en || '', price: r.price, unit, ch: r.change_pct, pri, ord: k, full: r.symbol });
       });
-      (b.data || []).forEach(r => rows.push({ tab: 'coin', sym: r.symbol, nm: r.name || r.symbol, en: r.slug || '', price: r.price_usd, unit: 'دلار', sub: r.price_irt ? mkNum(r.price_irt, 0) + ' تومان' : '', ch: r.change_24h, pri: 0, ord: r.rank_ord }));
+      const AL = { EMAMI: 'COIN_EMAMI_IRR', GOLD18: 'GOLD_18K_IRR', GOLD24: 'GOLD_24K_IRR', MGOLD: 'GOLD_MESGHAL_IRR' };
+      const byKey = {}; rows.forEach(r => { r.lab = 'tgju'; byKey[r.tab + ':' + (r.key || '')] = r; });
+      (b.data || []).filter(r => r.kind !== 'coin').forEach(r => {
+        const sy = String(r.symbol || ''), fx = r.kind === 'fiat';
+        if (/^P(RS|GOLD|AZADI|GERAMI|EMAMI|½|¼)/.test(sy) || !(Number(r.price_irt) > 0)) return;
+        const tabs = fx ? ['fiat'] : ['gold', 'metal'];
+        let hit = null; for (const t of tabs) hit = hit || rows.find(x => x.tab === t && [sy + '_IRR_FREE', 'COIN_' + sy + '_IRR', AL[sy], 'PRICE_' + sy].includes(x.full));
+        const a = { lab: 'ارزدیجیتال', price: r.price_irt, unit: 'تومان' };
+        if (hit) { hit.alt = a; return; }
+        const gold = /AZADI|EMAMI|GERAMI|GOLD/.test(sy);
+        rows.push({ tab: fx ? 'fiat' : gold ? 'gold' : 'metal', sym: sy.slice(0, 12), nm: r.fa_symbol || r.name || sy, en: r.name || '', price: a.price, unit: a.unit, lab: a.lab, ch: fx ? r.change_24h_irt : r.change_24h, pri: fx ? 150 : 98, ord: r.rank_ord });
+      });
+      (b.data || []).filter(r => r.kind === 'coin').forEach(r => rows.push({ tab: 'coin', sym: r.symbol, nm: r.name || r.symbol, en: r.slug || '', price: r.price_usd, unit: 'دلار', sub: r.price_irt ? mkNum(r.price_irt, 0) + ' تومان' : '', ch: r.change_24h, pri: 0, ord: r.rank_ord }));
       mkState.rows = rows;
       const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return !t ? '—' : m < 2 ? 'همین الان' : m < 90 ? fa(m) + ' دقیقه پیش' : fa(Math.round(m / 60)) + ' ساعت پیش'; };
       const gen = c.data && c.data.generated_at ? new Date(c.data.generated_at).getTime() : 0;
-      const cl = (b.data || []).reduce((m, r) => Math.max(m, new Date(r.updated_at).getTime()), 0);
-      $('#mkF').textContent = rows.length ? 'قیمت بازار ایران: ' + ago(gen) + ' (هر ۳۰ دقیقه) · رمزارز: ' + ago(cl) : 'هنوز قیمتی ذخیره نشده است.';
+      const cl0 = (b.data || []).filter(r => r.kind !== 'coin').reduce((m, r) => Math.max(m, new Date(r.updated_at).getTime()), 0);
+      const cl = (b.data || []).filter(r => r.kind === 'coin').reduce((m, r) => Math.max(m, new Date(r.updated_at).getTime()), 0);
+      $('#mkF').textContent = rows.length ? 'tgju: ' + ago(gen) + ' · ارزدیجیتال: ' + ago(cl0) + ' · رمزارز: ' + ago(cl) : 'هنوز قیمتی ذخیره نشده است.';
       draw();
     } catch (e) { $('#mkL').innerHTML = '<p class="mks">دریافت قیمت‌ها ممکن نشد؛ دوباره امتحان کنید.</p>'; }
   };
