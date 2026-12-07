@@ -1285,14 +1285,17 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 #mkt .mkq{margin:0 12px 8px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 #mkt .mkl{flex:1;overflow:auto;padding:0 12px calc(16px + env(safe-area-inset-bottom))}
 #mkt .mkr{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}
-#mkt .mkr .mksy{min-width:48px;font-size:12px;color:var(--ink-2);direction:ltr;text-align:center}
+#mkt .mkr .mkic{flex:none;width:40px;height:40px;display:grid;place-items:center}
+#mkt .mkr .mkem,#mkt .mkr .mkimg{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;object-fit:contain;background:var(--panel-2)}
+#mkt .mkr .mknm small{display:block;font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
 #mkt .mkr .mknm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mkt .mkr .mknm b{font-weight:600}
 #mkt .mkr .mkpr{text-align:left;flex:none}
 #mkt .mkr small{opacity:.65}
 #mkt .mkr .mkch{direction:ltr;display:inline-block;font-size:12px}
 #mkt .mkup{color:var(--ok)}#mkt .mkdn{color:var(--danger)}
 #mkt .mks{padding:6px 14px 4px;font-size:12px;color:var(--ink-2)}
-#mkt .mkf{padding:6px 14px calc(8px + env(safe-area-inset-bottom));font-size:12px;color:var(--ink-2);text-align:center}
+#mkt .mkf{padding:6px 14px calc(8px + env(safe-area-inset-bottom));font-size:12px;color:var(--ink-2);text-align:center;direction:rtl;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px}
 #callRoute{margin:2px 0 0;font-size:11.5px;opacity:.8;text-align:center;line-height:1.5}#callRoute:empty{display:none}#callRoute.bad{color:#ffb454;opacity:1}
 #callui:not(.mini) #callbar{width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;box-sizing:border-box;gap:clamp(4px,1.6vw,12px)!important;padding:8px clamp(6px,2vw,14px)!important;justify-content:space-between}#callui:not(.mini) #callbar .cb{flex:1 1 0;min-width:0;width:auto!important;max-width:54px;height:auto!important;aspect-ratio:1/1;margin:0!important}#callui:not(.mini) #callbar #btnHang{margin:0!important}
 #toast{bottom:calc(86px + env(safe-area-inset-bottom))}
@@ -1675,7 +1678,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۵۰" title="نسخه ۲٫۵۰">۲.۵۰</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۵۱" title="نسخه ۲٫۵۱">۲.۵۱</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2427,7 +2430,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۵۰)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۵۱)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3068,6 +3071,26 @@ function mkTab(r) {
   if (r.category === 'index') return 'index';
   return null;
 }
+const MK_PER = { coin: 'هر سکه', gram: 'هر گرم', mesghal: 'هر مثقال', troy_ounce: 'هر اونس', barrel: 'هر بشکه' };
+const MK_PERSYM = { EMAMI: 'هر سکه', AZADI: 'هر سکه', '½AZADI': 'هر نیم‌سکه', '¼AZADI': 'هر ربع‌سکه', GERAMI: 'هر سکه ۱ گرمی', MGOLD: 'هر مثقال', XAU: 'هر اونس', XAG: 'هر اونس', XPD: 'هر اونس', XPT: 'هر اونس' };
+const mkIcon = r => {
+  const sym = String(r.sym || ''), full = String(r.full || ''), tx = (full + ' ' + sym + ' ' + (r.en || '') + ' ' + (r.nm || '')).toLowerCase();
+  let e = '', bg = 'var(--panel-2)';
+  if (r.tab === 'fiat') { const c = (full || sym).replace(/^PRICE_/, '').slice(0, 2).toUpperCase(); if (/^[A-Z]{2}$/.test(c)) e = String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0))); else e = '💱'; }
+  else if (r.tab === 'coin') return `<img class="mkimg" loading="lazy" alt="" data-l="${esc(sym.slice(0, 3).toUpperCase())}" src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/${encodeURIComponent(sym.toLowerCase())}.png">`;
+  else if (r.tab === 'index') { e = '📈'; bg = '#2f7de133'; }
+  else if (/azadi|emami|bahar|sekee|nim|rob|coin|gerami|سکه/.test(tx) && !/gold_/.test(full.toLowerCase())) { e = '🪙'; bg = '#e5a42b44'; }
+  else if (/xau|gold|طلا|مثقال/.test(tx)) { e = '🥇'; bg = '#e5a42b44'; }
+  else if (/xag|silver|نقره/.test(tx)) { e = '🥈'; bg = '#9aa5b144'; }
+  else if (/xpt|xpd|platin|pallad|پلاتین|پالادیوم/.test(tx)) { e = '⚪'; bg = '#9aa5b133'; }
+  else if (/xcu|copper|مس/.test(tx)) { e = '🟠'; bg = '#e0702d33'; }
+  else if (/oil|brent|wti|crude|نفت|opec|barrel/.test(tx)) { e = '🛢️'; bg = '#56657333'; }
+  else if (/gas|گاز|diesel|gasoil/.test(tx)) { e = '🔥'; bg = '#e0702d33'; }
+  else if (/steel|iron|آهن|فولاد|ali|alum|لید|lead|nick|zinc/.test(tx)) { e = '🔩'; bg = '#56657333'; }
+  else if (/wheat|corn|rice|sugar|coffee|cocoa|cotton|soy|گندم/.test(tx)) { e = '🌾'; bg = '#3a9d4b33'; }
+  else e = '📦';
+  return `<span class="mkem" style="background:${bg}">${e}</span>`;
+};
 async function openFx() {
   const el = $('#mkt'); el.hidden = false;
   el.innerHTML = `<div class="mkh"><button type="button" id="mkBack" aria-label="بازگشت">→</button><b>بازار</b><button type="button" id="mkRef" aria-label="تازه‌سازی">↻</button></div><div class="mkt2">${MK_TABS.map(t => `<button type="button" data-t="${t[0]}"${mkState.tab === t[0] ? ' class="on"' : ''}>${t[1]}</button>`).join('')}</div><input class="mkq" id="mkQ" placeholder="جستجو (دلار، سکه، BTC…)"><div class="mkl" id="mkL"><p class="mks">در حال دریافت…</p></div><div class="mkf" id="mkF"></div>`;
@@ -3081,16 +3104,17 @@ async function openFx() {
       const L = (l, p, u) => `${l ? `<small>${l}</small> ` : ''}<b>${mkNum(p)}</b> <small>${u}</small>`;
       const main = L(r.lab, r.price, r.unit) + (r.alt ? '<br>' + L(r.alt.lab, r.alt.price, r.alt.unit) : '');
       const sub = r.sub ? `<small>${r.sub}</small><br>` : '';
-      return `<div class="mkr"><span class="mksy">${esc(r.sym)}</span><span class="mknm">${esc(r.nm)}</span><span class="mkpr">${main}<br>${sub}${isFinite(ch) && r.ch != null ? `<span class="mkch ${up ? 'mkup' : 'mkdn'}">${up ? '▲' : '▼'} ${fa(Math.abs(ch).toFixed(2))}٪</span>` : ''}</span></div>`;
+      return `<div class="mkr"><span class="mkic">${mkIcon(r)}</span><span class="mknm"><b>${esc(r.nm)}</b><small>${esc(r.sym)}${r.per ? ' · ' + r.per : ''}</small></span><span class="mkpr">${main}<br>${sub}${isFinite(ch) && r.ch != null ? `<span class="mkch ${up ? 'mkup' : 'mkdn'}">${up ? '▲' : '▼'} ${fa(Math.abs(ch).toFixed(2))}٪</span>` : ''}</span></div>`;
     }).join('') || '<p class="mks">چیزی پیدا نشد.</p>';
   };
   const tabs = el.querySelector('.mkt2');
   tabs.onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; mkState.tab = b.dataset.t; tabs.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('#mkL').scrollTop = 0; draw(); };
   $('#mkQ').oninput = draw;
+  $('#mkL').addEventListener('error', e => { const i = e.target; if (i && i.classList && i.classList.contains('mkimg')) { const sp = document.createElement('span'); sp.className = 'mkem'; sp.textContent = i.dataset.l || '?'; sp.style.fontSize = '11px'; sp.style.fontWeight = '700'; i.replaceWith(sp); } }, true);
   const load = async () => {
     try {
       const [a, b, c] = await Promise.all([
-        sb.from('iran_prices').select('symbol,category,market,name_fa,name_en,currency,price,change_pct,stale,updated_at').eq('stale', false).limit(1500),
+        sb.from('iran_prices').select('symbol,category,market,name_fa,name_en,currency,unit,price,change_pct,stale,updated_at').eq('stale', false).limit(1500),
         sb.from('market_assets').select('*').limit(500),
         sb.from('iran_meta').select('generated_at,last_ok').eq('id', 1).maybeSingle()]);
       if (a.error) throw a.error;
@@ -3101,7 +3125,7 @@ async function openFx() {
         let pri = 50, nm = (r.name_fa || r.symbol).replace(/\s*\(بازار آزاد\)\s*/, '');
         if (tab === 'fiat') { const x = MK_FX.indexOf(r.symbol); pri = x < 0 ? 99 : x; if (x < 0 && r.symbol.startsWith('PRICE_')) pri = 120; }
         if (tab === 'gold') { const x = MK_GOLD.indexOf(r.symbol); pri = x < 0 ? 99 : x; }
-        rows.push({ tab, sym: tab === 'fiat' ? r.symbol.replace('_IRR_FREE', '').replace('PRICE_', '') : r.symbol.replace(/_IRR$|_USD$/, '').slice(0, 12), nm, en: r.name_en || '', price: r.price, unit, ch: r.change_pct, pri, ord: k, full: r.symbol });
+        rows.push({ tab, sym: tab === 'fiat' ? r.symbol.replace('_IRR_FREE', '').replace('PRICE_', '') : r.symbol.replace(/_IRR$|_USD$/, '').slice(0, 12), nm, en: r.name_en || '', price: r.price, unit, ch: r.change_pct, pri, ord: k, full: r.symbol, per: r.category === 'currency' ? 'هر ۱ واحد' : (MK_PER[r.unit] || '') });
       });
       const AL = { EMAMI: 'COIN_EMAMI_IRR', GOLD18: 'GOLD_18K_IRR', GOLD24: 'GOLD_24K_IRR', MGOLD: 'GOLD_MESGHAL_IRR' };
       const byKey = {}; rows.forEach(r => { r.lab = 'tgju'; byKey[r.tab + ':' + (r.key || '')] = r; });
@@ -3112,16 +3136,17 @@ async function openFx() {
         let hit = null; for (const t of tabs) hit = hit || rows.find(x => x.tab === t && [sy + '_IRR_FREE', 'COIN_' + sy + '_IRR', AL[sy], 'PRICE_' + sy].includes(x.full));
         const a = { lab: 'ارزدیجیتال', price: r.price_irt, unit: 'تومان' };
         if (hit) { hit.alt = a; return; }
+        a.per = MK_PERSYM[sy] || (/^GOLD\d/.test(sy) ? 'هر گرم' : '');
         const gold = /AZADI|EMAMI|GERAMI|GOLD/.test(sy);
-        rows.push({ tab: fx ? 'fiat' : gold ? 'gold' : 'metal', sym: sy.slice(0, 12), nm: r.fa_symbol || r.name || sy, en: r.name || '', price: a.price, unit: a.unit, lab: a.lab, ch: fx ? r.change_24h_irt : r.change_24h, pri: fx ? 150 : 98, ord: r.rank_ord });
+        rows.push({ tab: fx ? 'fiat' : gold ? 'gold' : 'metal', sym: sy.slice(0, 12), nm: r.fa_symbol || r.name || sy, en: r.name || '', price: a.price, unit: a.unit, lab: a.lab, ch: fx ? r.change_24h_irt : r.change_24h, pri: fx ? 150 : 98, ord: r.rank_ord, per: fx ? 'هر ۱ واحد' : a.per, full: sy });
       });
-      (b.data || []).filter(r => r.kind === 'coin').forEach(r => rows.push({ tab: 'coin', sym: r.symbol, nm: r.name || r.symbol, en: r.slug || '', price: r.price_usd, unit: 'دلار', sub: r.price_irt ? mkNum(r.price_irt, 0) + ' تومان' : '', ch: r.change_24h, pri: 0, ord: r.rank_ord }));
+      (b.data || []).filter(r => r.kind === 'coin').forEach(r => rows.push({ tab: 'coin', sym: r.symbol, nm: r.name || r.symbol, en: r.slug || '', price: r.price_usd, unit: 'دلار', sub: r.price_irt ? mkNum(r.price_irt, 0) + ' تومان' : '', ch: r.change_24h, pri: 0, ord: r.rank_ord, per: 'هر ۱ ' + r.symbol }));
       mkState.rows = rows;
       const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return !t ? '—' : m < 2 ? 'همین الان' : m < 90 ? fa(m) + ' دقیقه پیش' : fa(Math.round(m / 60)) + ' ساعت پیش'; };
       const gen = c.data && c.data.generated_at ? new Date(c.data.generated_at).getTime() : 0;
       const cl0 = (b.data || []).filter(r => r.kind !== 'coin').reduce((m, r) => Math.max(m, new Date(r.updated_at).getTime()), 0);
       const cl = (b.data || []).filter(r => r.kind === 'coin').reduce((m, r) => Math.max(m, new Date(r.updated_at).getTime()), 0);
-      $('#mkF').textContent = rows.length ? 'tgju: ' + ago(gen) + ' · ارزدیجیتال: ' + ago(cl0) + ' · رمزارز: ' + ago(cl) : 'هنوز قیمتی ذخیره نشده است.';
+      $('#mkF').innerHTML = rows.length ? `<div><bdi>tgju</bdi>: ${ago(gen)}</div><div>ارزدیجیتال: ${ago(cl0)}</div><div>رمزارزها: ${ago(cl)}</div>` : 'هنوز قیمتی ذخیره نشده است.';
       draw();
     } catch (e) { $('#mkL').innerHTML = '<p class="mks">دریافت قیمت‌ها ممکن نشد؛ دوباره امتحان کنید.</p>'; }
   };
