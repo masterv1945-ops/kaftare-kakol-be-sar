@@ -1671,7 +1671,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۴۶" title="نسخه ۲٫۴۶">۲.۴۶</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۴۷" title="نسخه ۲٫۴۷">۲.۴۷</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2423,7 +2423,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۴۶)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۴۷)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3050,28 +3050,33 @@ $('#tgMore').onclick = e => {
 /* ---------- currency prices (ArzDigital via a server-side job; the key never reaches the app) ---------- */
 const FX_FA = { USD: 'دلار آمریکا', EUR: 'یورو', GBP: 'پوند انگلیس', AED: 'درهم امارات', TRY: 'لیر ترکیه', CAD: 'دلار کانادا', AUD: 'دلار استرالیا', CHF: 'فرانک سوئیس', CNY: 'یوان چین', JPY: 'ین ژاپن', RUB: 'روبل روسیه', INR: 'روپیه هند', SAR: 'ریال عربستان', IQD: 'دینار عراق', KWD: 'دینار کویت', QAR: 'ریال قطر', OMR: 'ریال عمان', BHD: 'دینار بحرین', AFN: 'افغانی', PKR: 'روپیه پاکستان', SEK: 'کرون سوئد', NOK: 'کرون نروژ', DKK: 'کرون دانمارک', NZD: 'دلار نیوزیلند', SGD: 'دلار سنگاپور', HKD: 'دلار هنگ‌کنگ', MYR: 'رینگیت مالزی', THB: 'بات تایلند', KRW: 'وون کره', IDR: 'روپیه اندونزی', BRL: 'ریال برزیل', MXN: 'پزو مکزیک', PLN: 'زلوتی لهستان', CZK: 'کرون چک', HUF: 'فورینت مجارستان', TWD: 'دلار تایوان', PHP: 'پزو فیلیپین', CLP: 'پزو شیلی', EGP: 'پوند مصر', AMD: 'درام ارمنستان', AZN: 'منات آذربایجان', GEL: 'لاری گرجستان', KZT: 'تنگه قزاقستان', UAH: 'هریونیا اوکراین', ZAR: 'رند آفریقای جنوبی', SYP: 'لیر سوریه', LBP: 'لیر لبنان', JOD: 'دینار اردن' };
 const FX_TOP = ['USD', 'EUR', 'GBP', 'AED', 'TRY', 'CAD', 'AUD', 'CNY', 'IQD', 'SAR', 'AFN', 'RUB', 'JPY', 'CHF'];
-const MK_TABS = [['fiat', 'ارزها'], ['coin', 'رمزارزها'], ['gold', 'طلا و سکه'], ['metal', 'فلزات']];
-const MK_METAL = ['XAG', 'XPD', 'XPT', 'XCU', 'ALI', 'LED', 'NIC', 'XZN'];
+const MK_TABS = [['fiat', 'ارزها'], ['gold', 'طلا و سکه'], ['coin', 'رمزارزها'], ['metal', 'فلزات و کالا'], ['index', 'شاخص‌ها']];
+const MK_FX = ['USD', 'EUR', 'GBP', 'AED', 'TRY', 'CAD', 'AUD', 'CNY', 'IQD', 'SAR', 'AFN', 'RUB', 'JPY', 'CHF'].map(x => x + '_IRR_FREE');
+const MK_GOLD = ['COIN_EMAMI_IRR', 'COIN_BAHAR_IRR', 'GOLD_18K_IRR', 'GOLD_24K_IRR', 'GOLD_MESGHAL_IRR', 'XAU_USD'];
 const mkNum = (n, d) => { n = Number(n); if (!isFinite(n)) return '—'; const a = Math.abs(n); const dd = d != null ? d : a >= 1000 ? 0 : a >= 100 ? 1 : a >= 1 ? 2 : a >= 0.01 ? 4 : 6; return fa(n.toLocaleString('en-US', { maximumFractionDigits: dd })).replace(/,/g, '٬'); };
 let mkState = { tab: 'fiat', rows: null };
 function closeMkt() { const el = $('#mkt'); if (el) { el.hidden = true; el.innerHTML = ''; } }
+function mkTab(r) {
+  if (r.category === 'currency') return r.market === 'iran_free' ? 'fiat' : null;
+  if (r.category === 'gold' || r.category === 'coin') return /^(IME_FUND|RATIO)/.test(r.symbol) ? null : 'gold';
+  if (r.category === 'precious_metal') return /^RATIO/.test(r.symbol) ? null : 'metal';
+  if (r.category === 'commodity' || r.category === 'energy') return 'metal';
+  if (r.category === 'index') return 'index';
+  return null;
+}
 async function openFx() {
   const el = $('#mkt'); el.hidden = false;
-  el.innerHTML = `<div class="mkh"><button type="button" id="mkBack" aria-label="بازگشت">→</button><b>بازار</b><button type="button" id="mkRef" aria-label="تازه‌سازی">↻</button></div><div class="mkt2">${MK_TABS.map(t => `<button type="button" data-t="${t[0]}"${mkState.tab === t[0] ? ' class="on"' : ''}>${t[1]}</button>`).join('')}</div><input class="mkq" id="mkQ" placeholder="جستجو (دلار، BTC، سکه…)"><div class="mkl" id="mkL"><p class="mks">در حال دریافت…</p></div><div class="mkf" id="mkF"></div>`;
+  el.innerHTML = `<div class="mkh"><button type="button" id="mkBack" aria-label="بازگشت">→</button><b>بازار</b><button type="button" id="mkRef" aria-label="تازه‌سازی">↻</button></div><div class="mkt2">${MK_TABS.map(t => `<button type="button" data-t="${t[0]}"${mkState.tab === t[0] ? ' class="on"' : ''}>${t[1]}</button>`).join('')}</div><input class="mkq" id="mkQ" placeholder="جستجو (دلار، سکه، BTC…)"><div class="mkl" id="mkL"><p class="mks">در حال دریافت…</p></div><div class="mkf" id="mkF"></div>`;
   $('#mkBack').onclick = closeMkt;
-  const kindOf = r => r.kind === 'commodity' ? (MK_METAL.includes(r.symbol) ? 'metal' : 'gold') : r.kind;
   const draw = () => {
     const q = ($('#mkQ').value || '').trim().toLowerCase(), tab = mkState.tab;
-    let list = (mkState.rows || []).filter(r => kindOf(r) === tab);
-    if (q) list = (mkState.rows || []).filter(r => (r.symbol + ' ' + (r.name || '') + ' ' + (r.fa_symbol || '') + ' ' + (FX_FA[r.symbol] || '')).toLowerCase().includes(q));
-    if (tab === 'fiat' && !q) list.sort((a, b) => { const ia = FX_TOP.indexOf(a.symbol), ib = FX_TOP.indexOf(b.symbol); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.rank_ord - b.rank_ord; });
-    else list.sort((a, b) => a.rank_ord - b.rank_ord);
+    let list = (mkState.rows || []).filter(r => q ? (r.sym + ' ' + r.nm + ' ' + r.en).toLowerCase().includes(q) : r.tab === tab);
+    list.sort((a, b) => a.pri - b.pri || a.ord - b.ord);
     $('#mkL').innerHTML = list.map(r => {
-      const k = kindOf(r), isCoin = k === 'coin', ch = Number(k === 'fiat' ? r.change_24h_irt : r.change_24h), up = !(ch < 0);
-      const nm = k === 'fiat' ? (FX_FA[r.symbol] || r.fa_symbol || r.name) : k === 'coin' ? (r.name || r.symbol) : (r.fa_symbol || r.name || r.symbol);
-      const main = isCoin ? `<b>${mkNum(r.price_usd)}</b> <small>دلار</small>` : `<b>${mkNum(r.price_irt)}</b> <small>تومان</small>`;
-      const sub = isCoin && r.price_irt ? `<small>${mkNum(r.price_irt, 0)} تومان</small><br>` : '';
-      return `<div class="mkr"><span class="mksy">${esc(r.symbol)}</span><span class="mknm">${esc(nm)}</span><span class="mkpr">${main}<br>${sub}${isFinite(ch) ? `<span class="mkch ${up ? 'mkup' : 'mkdn'}">${up ? '▲' : '▼'} ${fa(Math.abs(ch).toFixed(2))}٪</span>` : ''}</span></div>`;
+      const ch = Number(r.ch), up = !(ch < 0);
+      const main = `<b>${mkNum(r.price)}</b> <small>${r.unit}</small>`;
+      const sub = r.sub ? `<small>${r.sub}</small><br>` : '';
+      return `<div class="mkr"><span class="mksy">${esc(r.sym)}</span><span class="mknm">${esc(r.nm)}</span><span class="mkpr">${main}<br>${sub}${isFinite(ch) && r.ch != null ? `<span class="mkch ${up ? 'mkup' : 'mkdn'}">${up ? '▲' : '▼'} ${fa(Math.abs(ch).toFixed(2))}٪</span>` : ''}</span></div>`;
     }).join('') || '<p class="mks">چیزی پیدا نشد.</p>';
   };
   const tabs = el.querySelector('.mkt2');
@@ -3079,12 +3084,26 @@ async function openFx() {
   $('#mkQ').oninput = draw;
   const load = async () => {
     try {
-      const { data, error } = await sb.from('market_assets').select('*').limit(1000);
-      if (error) throw error;
-      mkState.rows = data || [];
-      const lat = k => mkState.rows.filter(r => r.kind === k).reduce((m, r) => Math.max(m, new Date(r.updated_at).getTime()), 0);
+      const [a, b, c] = await Promise.all([
+        sb.from('iran_prices').select('symbol,category,market,name_fa,name_en,currency,price,change_pct,stale,updated_at').eq('stale', false).limit(1500),
+        sb.from('market_assets').select('*').eq('kind', 'coin').limit(200),
+        sb.from('iran_meta').select('generated_at,last_ok').eq('id', 1).maybeSingle()]);
+      if (a.error) throw a.error;
+      const rows = [];
+      (a.data || []).forEach((r, k) => {
+        const tab = mkTab(r); if (!tab) return;
+        const unit = r.currency === 'USD' ? 'دلار' : r.currency === 'IRT' || r.currency === 'IRR' ? 'تومان' : r.currency || '';
+        let pri = 50, nm = (r.name_fa || r.symbol).replace(/\s*\(بازار آزاد\)\s*/, '');
+        if (tab === 'fiat') { const x = MK_FX.indexOf(r.symbol); pri = x < 0 ? 99 : x; if (x < 0 && r.symbol.startsWith('PRICE_')) pri = 120; }
+        if (tab === 'gold') { const x = MK_GOLD.indexOf(r.symbol); pri = x < 0 ? 99 : x; }
+        rows.push({ tab, sym: tab === 'fiat' ? r.symbol.replace('_IRR_FREE', '').replace('PRICE_', '') : r.symbol.replace(/_IRR$|_USD$/, '').slice(0, 12), nm, en: r.name_en || '', price: r.price, unit, ch: r.change_pct, pri, ord: k });
+      });
+      (b.data || []).forEach(r => rows.push({ tab: 'coin', sym: r.symbol, nm: r.name || r.symbol, en: r.slug || '', price: r.price_usd, unit: 'دلار', sub: r.price_irt ? mkNum(r.price_irt, 0) + ' تومان' : '', ch: r.change_24h, pri: 0, ord: r.rank_ord }));
+      mkState.rows = rows;
       const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return !t ? '—' : m < 2 ? 'همین الان' : m < 90 ? fa(m) + ' دقیقه پیش' : fa(Math.round(m / 60)) + ' ساعت پیش'; };
-      $('#mkF').textContent = mkState.rows.length ? 'ارزها ' + ago(lat('fiat')) + ' · رمزارز ' + ago(lat('coin')) + ' · طلا و فلز ' + ago(lat('commodity')) : 'هنوز قیمتی ذخیره نشده است.';
+      const gen = c.data && c.data.generated_at ? new Date(c.data.generated_at).getTime() : 0;
+      const cl = (b.data || []).reduce((m, r) => Math.max(m, new Date(r.updated_at).getTime()), 0);
+      $('#mkF').textContent = rows.length ? 'قیمت بازار ایران: ' + ago(gen) + ' (هر ۳۰ دقیقه) · رمزارز: ' + ago(cl) : 'هنوز قیمتی ذخیره نشده است.';
       draw();
     } catch (e) { $('#mkL').innerHTML = '<p class="mks">دریافت قیمت‌ها ممکن نشد؛ دوباره امتحان کنید.</p>'; }
   };
@@ -4680,7 +4699,8 @@ function renderDiag() {
   if (!call) { el.textContent = ''; return; }
   const parts = [];
   call.peers.forEach(p => parts.push((call.group ? nameOf(p.uid) + ' ' : '') + (p.pc ? p.pc.iceConnectionState : 'waiting') + ' [host ' + p.cand.host + ' · stun ' + p.cand.srflx + ' · relay ' + p.cand.relay + ']'));
-  el.textContent = parts.join(' | ') + (call.dbg ? ' | ' + call.dbg : '');
+  const okAll = call.peers.size && [...call.peers.values()].every(p => p.pc && /^(connected|completed)$/.test(p.pc.iceConnectionState));
+  el.textContent = okAll ? '' : parts.join(' | ') + (call.dbg ? ' | ' + call.dbg : '');
 }
 function diag(t) { if (call) { call.dbg = t; renderDiag(); } }
 
@@ -5107,7 +5127,7 @@ function relayNeedVid() {
   const c = call; if (!c || !c.rl || !c.peers.size) return false;
   if (relayOnly()) return true;
   if (noFb()) return false;
-  if (Date.now() - c.rl.t0 < 5000) return false;
+  if (Date.now() - c.rl.t0 < 14000) return false;   // plain peer-to-peer gets a real chance first
   for (const p of c.peers.values()) if (!peerOk(p)) return true;
   return false;
 }
@@ -5291,7 +5311,7 @@ function lkAuto(c) {
   if (c.lkTried && Date.now() - c.lkTried < 30000) return;
   const n = c.peers.size; if (!n) return;
   if (!c.firstPeerAt) c.firstPeerAt = Date.now();
-  const need = c.lkWanted || grpMode() === 'lk' || n >= 3 || (Date.now() - c.firstPeerAt > 10000 && [...c.peers.values()].some(p => !p2pOk(p)));
+  const need = c.lkWanted || grpMode() === 'lk' || n >= 3 || (Date.now() - c.firstPeerAt > 16000 && [...c.peers.values()].some(p => !p2pOk(p)));
   if (need) { c.lkTried = Date.now(); lkStart(c); }
 }
 function lkSync(c) {
@@ -5643,6 +5663,17 @@ async function camOn() {
     }
     $('#btnCam').className = 'cb'; $('#btnCam').innerHTML = icon('video');
     updFlip(); syncMedia();
+    setTimeout(async () => {   // laptop webcams sometimes open but never deliver frames: retry once with the plainest request
+      if (!call || call.camHealed || vt.readyState !== 'live' || !vt.muted) return;
+      call.camHealed = true;
+      try {
+        const st2 = await navigator.mediaDevices.getUserMedia({ video: true }); const nt = st2.getVideoTracks()[0]; if (!nt || !call) return;
+        const old = call.stream.getVideoTracks()[0]; if (old) { call.stream.removeTrack(old); old.stop(); }
+        call.stream.addTrack(nt); camToVideoUI();
+        for (const peer of call.peers.values()) { const vs = peer.pc && peer.pc.getSenders().find(x => x.track && x.track.kind === 'video'); if (vs) vs.replaceTrack(nt).catch(() => {}); }
+        syncMedia();
+      } catch (_) { toast('تصویر دوربین نمی‌آید؛ دوربین را ببندید و دوباره روشن کنید'); }
+    }, 4000);
   } catch (e) {
     const nm = e && e.name;
     toast(nm === 'NotAllowedError' ? 'دسترسی به دوربین داده نشد' : nm === 'NotFoundError' ? 'دوربین پیدا نشد' : 'دوربین باز نشد؛ شاید برنامهٔ دیگری از آن استفاده می‌کند');
