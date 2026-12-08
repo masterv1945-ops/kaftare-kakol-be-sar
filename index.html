@@ -1730,7 +1730,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۵۶" title="نسخه ۲٫۵۶">۲.۵۶</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۵۷" title="نسخه ۲٫۵۷">۲.۵۷</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2524,7 +2524,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۵۶)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۵۷)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2673,7 +2673,7 @@ function refreshConvs() {
     await loadConvs();
     if (activeId && !active()) { activeId = null; renderMain(); }
     else { renderHeader(); if (activeId && JSON.stringify(readBy[activeId] || null) !== rb) refreshTicks(); }
-  }, 250);
+  }, 60);
 }
 const isMuted = c => c.mine && c.mine.muted_until && new Date(c.mine.muted_until) > new Date();
 function unreadCount(c) {
@@ -4113,11 +4113,21 @@ function sendTyping(kind) {
 async function insertMsg(row) {
   const payload = { conversation_id: activeId, sender_id: me.id, ...row };
   if (replyTo) { payload.reply_to = replyTo.id; }
+  const opt = row.kind === 'text' && window.crypto && crypto.randomUUID;   // show the text bubble at once; the server copy replaces it in place
+  let tmp = null;
+  if (opt) {
+    payload.id = crypto.randomUUID(); tmp = { ...payload, created_at: new Date().toISOString(), deleted_at: null };
+    replyTo = null; renderReply(); msgs.push(tmp); upsertMsg(tmp); patchConv(tmp); playSound('send');
+  }
   const { data, error } = await sb.from('messages').insert(payload).select().single();
-  if (error) { toast('ارسال نشد: ' + (error.message || '')); return null; }
+  if (error) {
+    if (tmp) { msgs = msgs.filter(m => m.id !== tmp.id); const e = $('#msgs') && $('#msgs').querySelector('[data-id="' + tmp.id + '"]'); if (e) e.remove(); refreshConvs(); }
+    toast('ارسال نشد: ' + (error.message || '')); return null;
+  }
   replyTo = null; renderReply();
-  if (data && data.conversation_id === activeId && !msgs.some(m => m.id === data.id)) { msgs.push(data); upsertMsg(data); }
-  playSound('send'); markRead(); refreshConvs();
+  if (data && data.conversation_id === activeId) { const i = msgs.findIndex(m => m.id === data.id); if (i >= 0) { msgs[i] = data; upsertMsg(data); } else { msgs.push(data); upsertMsg(data); } }
+  if (data) patchConv(data);
+  if (!tmp) playSound('send'); markRead(); refreshConvs();
   return data;
 }
 async function sendText() {
@@ -4433,6 +4443,12 @@ function playSound(kind) {
     o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + (kind === 'send' ? .07 : .14));
   } catch (_) {}
 }
+function patchConv(row) {   // update the chat list at once, before the full reload finishes
+  const c = convs.find(x => x.id === row.conversation_id); if (!c) return;
+  const r = { id: row.id, conversation_id: row.conversation_id, sender_id: row.sender_id, kind: row.kind, body: row.body, created_at: row.created_at, deleted_at: row.deleted_at || null };
+  c.recent = (c.recent || []).filter(m => m.id !== r.id); c.recent.push(r); c.recent.sort((a, b) => a.created_at < b.created_at ? 1 : -1);
+  c.last = c.recent[0]; renderSide();
+}
 function onMsg(p) {
   const row = p.new;
   if (p.eventType === 'DELETE') return;
@@ -4444,11 +4460,13 @@ function onMsg(p) {
     } else if (row.sender_id !== me.id) {
       if (!c || !isMuted(c)) { playSound('in'); notifyMsg(row, c); msgBanner(row); }
     }
+    patchConv(row);
     if (row.conversation_id === activeId && row.sender_id !== me.id && call && !document.hidden) { const c2 = convs.find(x => x.id === row.conversation_id); if (!c2 || !isMuted(c2)) msgBanner(row); }
     refreshConvs();
   } else if (p.eventType === 'UPDATE') {
     const i = msgs.findIndex(m => m.id === row.id);
     if (i >= 0) { msgs[i] = row; upsertMsg(row); }
+    patchConv(row);
     refreshConvs();
   }
 }
