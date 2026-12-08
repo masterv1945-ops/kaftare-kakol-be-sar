@@ -1270,6 +1270,17 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 .mepage .mpav{position:relative;z-index:1}
 @media (max-width:760px){#fabNew{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
+#cropOv{position:fixed;inset:0;z-index:100001;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;gap:14px;padding:calc(18px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+#cropOv .cph{text-align:center;display:flex;flex-direction:column;gap:4px}#cropOv .cph small{opacity:.7;font-size:12px}
+#cropOv .cst{position:relative;width:min(88vw,380px);aspect-ratio:1;overflow:hidden;touch-action:none;background:#111;border-radius:6px;flex:none}
+#cropOv .cst img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#cropOv .cmk{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.62);border:2px solid rgba(255,255,255,.85);pointer-events:none}
+#cropOv .czm{display:flex;align-items:center;gap:12px;width:min(88vw,380px);direction:ltr}
+#cropOv .czm input{flex:1}
+#cropOv .czm button{width:40px;height:40px;border-radius:50%;background:#262626;color:#fff;font-size:22px;line-height:1}
+#cropOv .cbt{margin-top:auto;display:flex;gap:10px;width:min(88vw,380px)}
+#cropOv .cbt button{flex:1;padding:13px;border-radius:14px;background:#262626;color:#fff;font-weight:600}
+#cropOv .cbt .pri{background:#2f7de1}
 #tgNav button .nl{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:430px){#tgNav{padding:5px 4px!important}#tgNav button{padding:7px 1px!important;font-size:11px!important}#tgNav button .ni svg.i{width:24px!important;height:24px!important}}
 #msgBan{position:fixed;inset-inline:12px;top:max(10px,env(safe-area-inset-top,0px));z-index:100000;display:none;flex-direction:column;gap:2px;text-align:start;padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);box-shadow:0 8px 28px rgba(0,0,0,.28);max-width:460px;margin-inline:auto;font:inherit}
@@ -1719,7 +1730,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۵۴" title="نسخه ۲٫۵۴">۲.۵۴</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۵۵" title="نسخه ۲٫۵۵">۲.۵۵</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2165,8 +2176,48 @@ async function cropImage(file, size, square) {
     return await new Promise(res => cv.toBlob(res, 'image/jpeg', .85));
   } finally { URL.revokeObjectURL(url); }
 }
+function pickCrop(file) {
+  return new Promise(resolve => {
+    const url = URL.createObjectURL(file), img = new Image();
+    const done = v => { URL.revokeObjectURL(url); const o = $('#cropOv'); if (o) o.remove(); resolve(v); };
+    img.onerror = () => { toast('عکس باز نشد'); done(null); };
+    img.onload = () => {
+      const ov = document.createElement('div'); ov.id = 'cropOv';
+      ov.innerHTML = `<div class="cph"><b>بخش دلخواه عکس را انتخاب کنید</b><small>با انگشت جابه‌جا کنید و با دو انگشت یا نوار پایین بزرگ و کوچک کنید</small></div><div class="cst" id="cSt"><img id="cImg" alt="" draggable="false"><i class="cmk"></i></div><div class="czm"><button type="button" id="cMi" aria-label="کوچک‌تر">−</button><input type="range" id="cR" min="0" max="100" value="0"><button type="button" id="cPl" aria-label="بزرگ‌تر">+</button></div><div class="cbt"><button type="button" id="cNo">انصراف</button><button type="button" id="cOk" class="pri">تأیید</button></div>`;
+      document.body.appendChild(ov);
+      const st = $('#cSt'), im = $('#cImg'); im.src = url;
+      const S = st.getBoundingClientRect().width, iw = img.naturalWidth, ih = img.naturalHeight;
+      const min = S / Math.min(iw, ih), max = min * 5;
+      let sc = min, tx = (S - iw * sc) / 2, ty = (S - ih * sc) / 2;
+      const clamp = () => { tx = Math.min(0, Math.max(S - iw * sc, tx)); ty = Math.min(0, Math.max(S - ih * sc, ty)); };
+      const R = $('#cR');
+      const apply = () => { clamp(); im.style.width = iw * sc + 'px'; im.style.height = ih * sc + 'px'; im.style.transform = `translate(${tx}px,${ty}px)`; R.value = Math.round((sc - min) / (max - min) * 100); };
+      const zoomAt = (ns, cx, cy) => { ns = Math.min(max, Math.max(min, ns)); const k = ns / sc; tx = cx - (cx - tx) * k; ty = cy - (cy - ty) * k; sc = ns; apply(); };
+      const pts = new Map(); let d0 = 0, s0 = 1;
+      st.addEventListener('pointerdown', e => { st.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { const [a, b] = [...pts.values()]; d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); s0 = sc; } });
+      st.addEventListener('pointermove', e => {
+        if (!pts.has(e.pointerId)) return; const o = pts.get(e.pointerId);
+        if (pts.size === 1) { tx += e.clientX - o[0]; ty += e.clientY - o[1]; pts.set(e.pointerId, [e.clientX, e.clientY]); apply(); }
+        else { pts.set(e.pointerId, [e.clientX, e.clientY]); const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); const r = st.getBoundingClientRect(); if (d0) zoomAt(s0 * d / d0, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); }
+      });
+      const up = e => { pts.delete(e.pointerId); d0 = 0; };
+      st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+      st.addEventListener('wheel', e => { e.preventDefault(); const r = st.getBoundingClientRect(); zoomAt(sc * (e.deltaY < 0 ? 1.1 : 1 / 1.1), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+      R.oninput = () => zoomAt(min + (max - min) * R.value / 100, S / 2, S / 2);
+      $('#cPl').onclick = () => zoomAt(sc * 1.2, S / 2, S / 2); $('#cMi').onclick = () => zoomAt(sc / 1.2, S / 2, S / 2);
+      $('#cNo').onclick = () => done(null);
+      $('#cOk').onclick = () => {
+        const cv = document.createElement('canvas'); cv.width = cv.height = 480;
+        cv.getContext('2d').drawImage(img, -tx / sc, -ty / sc, S / sc, S / sc, 0, 0, 480, 480);
+        cv.toBlob(b => done(b), 'image/jpeg', .88);
+      };
+      apply();
+    };
+    img.src = url;
+  });
+}
 async function uploadAvatar(file, name) {
-  const blob = await cropImage(file, 480, true);
+  let blob = await pickCrop(file); if (!blob) return null;
   const path = me.id + '/' + name + '-' + Date.now() + '.jpg';
   const { error } = await sb.storage.from('avatars').upload(path, blob, { contentType: 'image/jpeg' });
   if (error) { toast('آپلود عکس ناموفق بود'); return null; }
@@ -2473,7 +2524,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۵۴)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۵۵)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
