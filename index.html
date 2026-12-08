@@ -1294,6 +1294,9 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 #aiw .aih{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 6px}
 #aiw .aih .rb,#aiw .aipill{height:46px;border-radius:23px;background:var(--panel-2);color:var(--ink);display:flex;align-items:center;justify-content:center}
 #aiw .aih .rb{width:46px}
+#aiw .aimode{display:flex;padding:3px;border-radius:21px;background:var(--panel-2)}
+#aiw .aimode button{padding:8px 14px;border-radius:18px;color:var(--ink-2);font-weight:600;font-size:13.5px}
+#aiw .aimode button.on{background:#2f7de1;color:#fff}
 #aiw .aipill{gap:2px;padding:0 6px}
 #aiw .aipill button{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:50%}
 #aiw .ail{flex:1;overflow:auto;padding:10px 16px 18px;display:flex;flex-direction:column;gap:18px}
@@ -1730,7 +1733,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۵۷" title="نسخه ۲٫۵۷">۲.۵۷</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۵۸" title="نسخه ۲٫۵۸">۲.۵۸</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2524,7 +2527,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۵۷)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۵۸)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3186,7 +3189,8 @@ function openAi() {
   const save = () => { try { localStorage.setItem(K, JSON.stringify({ list: st.list.slice(0, 40), cur: st.cur })); } catch (_) {} };
   const cur = () => st.list.find(c => c.id === st.cur) || null;
   let busy = false, fb = {};
-  el.innerHTML = `<div class="aih"><button type="button" class="rb" id="aiMenu" aria-label="گفتگوهای قبلی">${aiSvg('menu')}</button><div class="aipill"><button type="button" id="aiNew" aria-label="گفتگوی تازه">${aiSvg('edit')}</button><button type="button" id="aiMore" aria-label="گزینه‌ها">${aiSvg('more')}</button></div></div><div class="ail" id="aiL"></div><div class="aif"><div class="abox"><textarea id="aiT" rows="1" placeholder="از هر چیزی بپرسید"></textarea><button type="button" class="asend" id="aiS" aria-label="ارسال" disabled>${aiSvg('up')}</button></div></div><div class="adr" id="aiD" hidden><div class="dpn"><h3>گفتگوها</h3><div class="dl" id="aiDL"></div><button type="button" class="dnew" id="aiDN">${aiSvg('edit')}<span>گفتگوی تازه</span></button></div><div class="dsh" id="aiDS"></div></div>`;
+  let mode = 'smart'; try { mode = localStorage.getItem('kaftar_ai_mode') === 'fast' ? 'fast' : 'smart'; } catch (_) {}
+  el.innerHTML = `<div class="aih"><button type="button" class="rb" id="aiMenu" aria-label="گفتگوهای قبلی">${aiSvg('menu')}</button><div class="aimode" id="aiMode" role="group" aria-label="نوع هوش مصنوعی"><button type="button" data-m="smart">باهوش</button><button type="button" data-m="fast">سریع</button></div><div class="aipill"><button type="button" id="aiNew" aria-label="گفتگوی تازه">${aiSvg('edit')}</button><button type="button" id="aiMore" aria-label="گزینه‌ها">${aiSvg('more')}</button></div></div><div class="ail" id="aiL"></div><div class="aif"><div class="abox"><textarea id="aiT" rows="1" placeholder="از هر چیزی بپرسید"></textarea><button type="button" class="asend" id="aiS" aria-label="ارسال" disabled>${aiSvg('up')}</button></div></div><div class="adr" id="aiD" hidden><div class="dpn"><h3>گفتگوها</h3><div class="dl" id="aiDL"></div><button type="button" class="dnew" id="aiDN">${aiSvg('edit')}<span>گفتگوی تازه</span></button></div><div class="dsh" id="aiDS"></div></div>`;
   const L = $('#aiL'), T = $('#aiT'), S = $('#aiS');
   const draw = () => {
     const c = cur(), ms = c ? c.msgs : [];
@@ -3212,7 +3216,7 @@ function openAi() {
     let c = cur(); if (!c) { c = { id: 'c' + Date.now(), t: q.slice(0, 40), msgs: [] }; st.list.unshift(c); st.cur = c.id; }
     c.msgs.push({ role: 'user', content: q }); T.value = ''; busy = true; upd(); draw(); save();
     try {
-      const r = await sb.functions.invoke('ai-chat', { body: { messages: c.msgs.slice(-20) } });
+      const r = await sb.functions.invoke('ai-chat', { body: { messages: c.msgs.slice(-20), mode } });
       const d = r && r.data;
       if (r.error || !d || d.error || !d.text) throw new Error(d && d.error || (r.error && r.error.message) || 'خالی');
       c.msgs.push({ role: 'assistant', content: d.text });
@@ -3224,6 +3228,9 @@ function openAi() {
   const drawD = () => {
     $('#aiDL').innerHTML = st.list.length ? st.list.map(c => `<div class="dr${c.id === st.cur ? ' on' : ''}" data-id="${c.id}"><span>${esc(c.t || 'گفتگو')}</span><button type="button" data-del="${c.id}" aria-label="حذف">${aiSvg('x')}</button></div>`).join('') : '<div class="dnone">هنوز گفتگویی ندارید.</div>';
   };
+  const setMode = m => { mode = m; try { localStorage.setItem('kaftar_ai_mode', m); } catch (_) {} $('#aiMode').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); T.placeholder = m === 'smart' ? 'از هر چیزی بپرسید (حالت باهوش)' : 'از هر چیزی بپرسید (حالت سریع)'; };
+  $('#aiMode').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { setMode(b.dataset.m); toast(b.dataset.m === 'smart' ? 'حالت باهوش: دقیق‌تر ولی کندتر' : 'حالت سریع: سریع‌تر ولی ساده‌تر'); } };
+  setMode(mode);
   $('#aiMenu').onclick = () => { drawD(); $('#aiD').hidden = false; };
   $('#aiDS').onclick = () => { $('#aiD').hidden = true; };
   $('#aiDN').onclick = newChat; $('#aiNew').onclick = newChat;
