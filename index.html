@@ -1274,7 +1274,19 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 #msgBan.on{display:flex;animation:banIn .25s ease-out}
 #msgBan b{font-size:13.5px}#msgBan span{font-size:13px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @keyframes banIn{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
-#mkt{position:fixed;inset:0;z-index:44;background:var(--bg);display:flex;flex-direction:column}
+#mkt,#aiw{position:fixed;inset:0;z-index:44;background:var(--bg);display:flex;flex-direction:column}
+#aiw[hidden]{display:none}
+#aiw .aih{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px}
+#aiw .aih b{font-size:18px;flex:1}
+#aiw .aih button{width:38px;height:38px;border-radius:50%;background:var(--panel-2);color:var(--ink);display:grid;place-items:center;font-size:18px}
+#aiw .ail{flex:1;overflow:auto;padding:8px 12px;display:flex;flex-direction:column;gap:8px}
+#aiw .aim{max-width:86%;padding:9px 13px;border-radius:16px;line-height:1.7;white-space:pre-wrap;word-break:break-word;background:var(--panel);border:1px solid var(--line)}
+#aiw .aim.u{align-self:flex-start;background:var(--own);color:var(--own-ink);border-color:transparent}
+#aiw .aim.a{align-self:flex-end}
+#aiw .aie{margin:auto;text-align:center;color:var(--ink-2);padding:0 24px;line-height:1.9}
+#aiw .aif{display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+#aiw .aif textarea{flex:1;resize:none;max-height:120px;padding:9px 12px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+#aiw .aif button{flex:none;padding:0 16px;border-radius:18px;background:var(--accent);color:var(--accent-ink);font-weight:700}
 #mkt[hidden]{display:none}
 #mkt .mkh{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px}
 #mkt .mkh b{font-size:18px;flex:1}
@@ -1678,7 +1690,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۵۱" title="نسخه ۲٫۵۱">۲.۵۱</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۵۲" title="نسخه ۲٫۵۲">۲.۵۲</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -1740,6 +1752,7 @@ html.noavcall .tile .tn{display:block!important}
 <div id="modal" hidden></div>
 <div id="room" hidden></div>
 <div id="mkt" hidden></div>
+<div id="aiw" hidden></div>
 <div id="roomMini" hidden></div>
 <div id="toast"></div>
 
@@ -2430,7 +2443,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۵۱)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۵۲)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2442,6 +2455,7 @@ function openSettings() {
       <button class="srow" type="button" id="sLock"><i class="si" style="background:#3fae5a">${icon('user')}</i><span>قفل برنامه با رمز</span></button>
       <button class="srow" type="button" id="sBots"><i class="si" style="background:#3d8bff">${icon('chat')}</i><span>ربات‌ها (BotFather)</span></button>
       <button class="srow" type="button" id="sFx"><i class="si" style="background:#16a085">${icon('file')}</i><span>بازار (ارز، رمزارز، طلا)</span></button>
+      <button class="srow" type="button" id="sAi"><i class="si" style="background:#8e5bd6">${icon('chat')}</i><span>هوش مصنوعی</span></button>
       <button class="srow" type="button" id="sRoom"><i class="si" style="background:#e5524f">${icon('video')}</i><span>اتاق تماشا</span></button>
       <button class="srow" type="button" id="sGuide"><i class="si" style="background:#8a63e8">${icon('file')}</i><span>راهنما و دسترسی‌ها</span></button>
     </div></div>
@@ -2510,6 +2524,7 @@ function openSettings() {
   $('#sProf').onclick = openProfile;
   $('#sBots').onclick = openBots;
   $('#sFx').onclick = () => { closeModal(); openFx(); };
+  $('#sAi').onclick = () => { closeModal(); openAi(); };
   $('#sRoom').onclick = () => { closeModal(); if (room) { room.min = false; showRoom(); } else newRoomDialog(); };
   const bl = $('#blkList');
   const drawBlk = () => {
@@ -3033,6 +3048,7 @@ function kkBack1() {
   if (edOn) { if (edPass) { $('#edNav').click(); return true; } if (edSel) { edSel = null; edDraw(); return true; } edStop(); return true; }
   const dg = document.querySelector('.hgd'); if (dg) { dg.click(); return true; }
   if (selOn) { exitSel(); return true; }
+  const ai0 = $('#aiw'); if (ai0 && !ai0.hidden) { closeAi(); return true; }
   const mk0 = $('#mkt'); if (mk0 && !mk0.hidden) { closeMkt(); return true; }
   const lb = $('#lb'); if (lb && !lb.hidden) { closeLb(); return true; }
   const sv0 = $('#stv'); if (sv0 && !sv0.hidden) { if (!$('#svList').hidden) { $('#svList').hidden = true; return true; } closeStory(); return true; }
@@ -3052,7 +3068,7 @@ function kkBack1() {
 $('#tgSearch').onclick = () => { const sd = $('#side'); sd.classList.toggle('searching'); if (sd.classList.contains('searching')) $('#gsearch').focus(); else { const g = $('#gsearch'); g.value = ''; g.dispatchEvent(new Event('input')); } };
 $('#tgMore').onclick = e => {
   const r = e.currentTarget.getBoundingClientRect();
-  showCtx(r.left, r.bottom + 4, null, [['علامت‌گذاری همه به‌عنوان خوانده', async () => { for (const c of convs.filter(isUnread)) await sb.rpc('mark_read', { conv: c.id }); refreshConvs(); toast('همه خوانده شد'); }], ['گروه جدید', () => $('#newGroup').click()], ['بازار (ارز، طلا، رمزارز)', () => openFx()], ['ذخیره‌شده‌ها', () => $('#starBtn').click()], [isFs() ? 'خروج از تمام‌صفحه' : 'تمام‌صفحه', () => toggleFs()], ['خروج', () => $('#logoutBtn').click()]]);
+  showCtx(r.left, r.bottom + 4, null, [['علامت‌گذاری همه به‌عنوان خوانده', async () => { for (const c of convs.filter(isUnread)) await sb.rpc('mark_read', { conv: c.id }); refreshConvs(); toast('همه خوانده شد'); }], ['گروه جدید', () => $('#newGroup').click()], ['بازار (ارز، طلا، رمزارز)', () => openFx()], ['هوش مصنوعی', () => openAi()], ['ذخیره‌شده‌ها', () => $('#starBtn').click()], [isFs() ? 'خروج از تمام‌صفحه' : 'تمام‌صفحه', () => toggleFs()], ['خروج', () => $('#logoutBtn').click()]]);
 };
 /* ---------- currency prices (ArzDigital via a server-side job; the key never reaches the app) ---------- */
 const FX_FA = { USD: 'دلار آمریکا', EUR: 'یورو', GBP: 'پوند انگلیس', AED: 'درهم امارات', TRY: 'لیر ترکیه', CAD: 'دلار کانادا', AUD: 'دلار استرالیا', CHF: 'فرانک سوئیس', CNY: 'یوان چین', JPY: 'ین ژاپن', RUB: 'روبل روسیه', INR: 'روپیه هند', SAR: 'ریال عربستان', IQD: 'دینار عراق', KWD: 'دینار کویت', QAR: 'ریال قطر', OMR: 'ریال عمان', BHD: 'دینار بحرین', AFN: 'افغانی', PKR: 'روپیه پاکستان', SEK: 'کرون سوئد', NOK: 'کرون نروژ', DKK: 'کرون دانمارک', NZD: 'دلار نیوزیلند', SGD: 'دلار سنگاپور', HKD: 'دلار هنگ‌کنگ', MYR: 'رینگیت مالزی', THB: 'بات تایلند', KRW: 'وون کره', IDR: 'روپیه اندونزی', BRL: 'ریال برزیل', MXN: 'پزو مکزیک', PLN: 'زلوتی لهستان', CZK: 'کرون چک', HUF: 'فورینت مجارستان', TWD: 'دلار تایوان', PHP: 'پزو فیلیپین', CLP: 'پزو شیلی', EGP: 'پوند مصر', AMD: 'درام ارمنستان', AZN: 'منات آذربایجان', GEL: 'لاری گرجستان', KZT: 'تنگه قزاقستان', UAH: 'هریونیا اوکراین', ZAR: 'رند آفریقای جنوبی', SYP: 'لیر سوریه', LBP: 'لیر لبنان', JOD: 'دینار اردن' };
@@ -3062,6 +3078,33 @@ const MK_FX = ['USD', 'EUR', 'GBP', 'AED', 'TRY', 'CAD', 'AUD', 'CNY', 'IQD', 'S
 const MK_GOLD = ['COIN_EMAMI_IRR', 'COIN_BAHAR_IRR', 'GOLD_18K_IRR', 'GOLD_24K_IRR', 'GOLD_MESGHAL_IRR', 'XAU_USD'];
 const mkNum = (n, d) => { n = Number(n); if (!isFinite(n)) return '—'; const a = Math.abs(n); const dd = d != null ? d : a >= 1000 ? 0 : a >= 100 ? 1 : a >= 1 ? 2 : a >= 0.01 ? 4 : 6; return fa(n.toLocaleString('en-US', { maximumFractionDigits: dd })).replace(/,/g, '٬'); };
 let mkState = { tab: 'fiat', rows: null };
+function closeAi() { const el = $('#aiw'); if (el) { el.hidden = true; el.innerHTML = ''; } }
+function openAi() {
+  const el = $('#aiw'); el.hidden = false;
+  const K = 'kaftar_ai_' + (me ? me.id : '');
+  let hist = []; try { hist = JSON.parse(localStorage.getItem(K) || '[]'); } catch (_) {}
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(hist.slice(-30))); } catch (_) {} };
+  el.innerHTML = `<div class="aih"><button type="button" id="aiBack" aria-label="بازگشت">→</button><b>هوش مصنوعی</b><button type="button" id="aiClr" aria-label="گفتگوی تازه">↻</button></div><div class="ail" id="aiL"></div><div class="aif"><textarea id="aiT" rows="1" placeholder="هر چیزی بپرسید…"></textarea><button type="button" id="aiS">ارسال</button></div>`;
+  const L = $('#aiL'); let busy = false;
+  const draw = () => { L.innerHTML = hist.length ? hist.map(m => `<div class="aim ${m.role === 'user' ? 'u' : 'a'}">${esc(m.content)}</div>`).join('') : '<div class="aie">سلام! من «کفتر» هستم؛ دستیار هوشمند پیام‌رسان. هر چیزی بخواهید می‌پرسم، می‌نویسم، ترجمه می‌کنم یا توضیح می‌دهم.</div>'; L.scrollTop = L.scrollHeight; };
+  const send = async () => {
+    const t = $('#aiT'), q = t.value.trim(); if (!q || busy) return;
+    busy = true; t.value = ''; hist.push({ role: 'user', content: q }); draw();
+    const w = document.createElement('div'); w.className = 'aim a'; w.textContent = '…'; L.appendChild(w); L.scrollTop = L.scrollHeight;
+    try {
+      const r = await sb.functions.invoke('ai-chat', { body: { messages: hist.slice(-20) } });
+      const d = r && r.data;
+      if (r.error || !d || d.error || !d.text) throw new Error(d && d.error || (r.error && r.error.message) || 'خالی');
+      hist.push({ role: 'assistant', content: d.text }); save();
+    } catch (e) { hist.pop(); t.value = q; toast('پاسخ دریافت نشد؛ دوباره امتحان کنید'); }
+    busy = false; if ($('#aiL')) draw();
+  };
+  $('#aiBack').onclick = closeAi;
+  $('#aiClr').onclick = () => { hist = []; save(); draw(); };
+  $('#aiS').onclick = send;
+  $('#aiT').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !('ontouchstart' in window)) { e.preventDefault(); send(); } };
+  draw();
+}
 function closeMkt() { const el = $('#mkt'); if (el) { el.hidden = true; el.innerHTML = ''; } }
 function mkTab(r) {
   if (r.category === 'currency') return r.market === 'iran_free' ? 'fiat' : null;
@@ -3205,6 +3248,7 @@ const CTX_IC = Object.assign(Object.create(null), {
   'فعال کردن اعلان': { p: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>' }, 'بی‌صدا (۸ ساعت)': { p: '<path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.9 17.9 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/>' }, 'بی‌صدا (همیشه)': { p: '<path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.9 17.9 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/>' },
   'بایگانی': { p: '<polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>' }, 'خارج کردن از بایگانی': { p: '<polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>' },
   'علامت خوانده': { p: '<polyline points="20 6 9 17 4 12"/>' }, 'علامت‌گذاری همه به‌عنوان خوانده': { p: '<polyline points="18 6 7 17 2 12"/><polyline points="22 10 13 19 12 18"/>' },
+  'هوش مصنوعی': { p: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>' },
   'بازار (ارز، طلا، رمزارز)': { p: '<path d="M3 3v18h18"/><polyline points="7 15 11 10 14 13 20 6"/>' },
   'گروه جدید': { p: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>' }, 'ذخیره‌شده‌ها': { p: CX_STAR },
   'خروج': { p: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>' }, 'ترک گروه': { p: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>', d: 1 }, 'خروج از گروه': { p: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>', d: 1 },
