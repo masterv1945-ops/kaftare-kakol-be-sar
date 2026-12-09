@@ -1294,9 +1294,23 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 #aiw .aih{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 6px}
 #aiw .aih .rb,#aiw .aipill{height:46px;border-radius:23px;background:var(--panel-2);color:var(--ink);display:flex;align-items:center;justify-content:center}
 #aiw .aih .rb{width:46px}
-#aiw .aimode{display:flex;padding:3px;border-radius:21px;background:var(--panel-2)}
-#aiw .aimode button{padding:8px 14px;border-radius:18px;color:var(--ink-2);font-weight:600;font-size:13.5px}
-#aiw .aimode button.on{background:#2f7de1;color:#fff}
+#aiw .aimodel{display:flex;align-items:center;gap:6px;max-width:46vw;height:46px;padding:0 14px;border-radius:23px;background:var(--panel-2);color:var(--ink);font-weight:600;font-size:14px}
+#aiw .aimodel b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#aiw .aby{font-size:11.5px;color:var(--ink-2);margin-top:4px}
+#aiw .amsh{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end}
+#aiw .amsc{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+#aiw .amp{position:relative;max-height:82%;overflow:auto;background:var(--panel);border-radius:22px 22px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));animation:amin .2s ease-out}
+@keyframes amin{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#aiw .amp h3{margin:0 4px 10px;font-size:18px}
+#aiw .amr{display:block;width:100%;text-align:start;padding:12px;border-radius:16px;margin-bottom:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#aiw .amr.on{border-color:#2f7de1;background:color-mix(in srgb,#2f7de1 12%,var(--bg))}
+#aiw .amt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#aiw .amt small{color:var(--ink-2);font-size:12px}
+#aiw .amc{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 6px}
+#aiw .amc i{font-style:normal;font-size:11.5px;padding:3px 9px;border-radius:10px;background:var(--panel-2);color:var(--ink-2)}
+#aiw .amn{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.7}
+#aiw .amn.w{color:#d98a1f}
+#aiw .amf{font-size:12px;color:var(--ink-2);line-height:1.8;margin:6px 4px 0}
 #aiw .aipill{gap:2px;padding:0 6px}
 #aiw .aipill button{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:50%}
 #aiw .ail{flex:1;overflow:auto;padding:10px 16px 18px;display:flex;flex-direction:column;gap:18px}
@@ -1743,7 +1757,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۶۰" title="نسخه ۲٫۶۰">۲.۶۰</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۶۱" title="نسخه ۲٫۶۱">۲.۶۱</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2537,7 +2551,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۶۰)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۶۱)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3193,6 +3207,16 @@ const AI_I = {
   dl: '<path d="M12 4v11"/><polyline points="7 11 12 16 17 11"/><path d="M5 20h14"/>'
 };
 const aiSvg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${AI_I[n]}</svg>`;
+const AI_MODELS = [
+  { id: 'luna', name: 'ChatGPT Luna', by: 'OpenAI', caps: ['متن', 'دیدن عکس', 'فارسی خوب'], note: 'مدل پیش‌فرض ChatGPT؛ هم‌اکنون فعال است.' },
+  { id: 'sol', name: 'ChatGPT Sol', by: 'OpenAI', caps: ['قوی‌ترین استدلال', 'دیدن عکس', 'PDF', 'ساخت تصویر*'], note: 'نیاز به اعتبار حساب OpenAI دارد؛ فعلاً اعتبار ندارد و با Gemini جایگزین می‌شود.', warn: 1 },
+  { id: 'gpt55', name: 'GPT-5.5', by: 'OpenAI', caps: ['استدلال', 'دیدن عکس', 'PDF', 'ساخت تصویر*'], note: 'نیاز به اعتبار حساب OpenAI؛ فعلاً اعتبار ندارد.', warn: 1 },
+  { id: 'gpt4o', name: 'GPT-4o', by: 'OpenAI', caps: ['متن', 'دیدن عکس', 'سریع'], note: 'نیاز به اعتبار حساب OpenAI؛ فعلاً اعتبار ندارد.', warn: 1 },
+  { id: 'gemini', name: 'Gemini 3.5 Flash', by: 'Google', caps: ['متن', 'دیدن عکس', 'خواندن PDF و فایل', 'سریع'], note: 'بهترین انتخاب برای عکس و فایل؛ فعال.' },
+  { id: 'oss120', name: 'GPT-OSS 120B', by: 'OpenAI (Groq)', caps: ['استدلال', 'فقط متن', 'سریع'], note: 'متن‌باز و قوی در منطق و کد؛ عکس نمی‌بیند.' },
+  { id: 'oss20', name: 'GPT-OSS 20B', by: 'OpenAI (Groq)', caps: ['فقط متن', 'خیلی سریع'], note: 'ساده و سریع برای کارهای کوچک.' },
+  { id: 'qwen', name: 'Qwen 3.8 27B', by: 'Alibaba (Groq)', caps: ['فقط متن', 'چندزبانه', 'سریع'], note: 'مناسب ترجمه و نوشتن؛ عکس نمی‌بیند.' }
+];
 function openAi() {
   const el = $('#aiw'); el.hidden = false;
   const K = 'kaftar_ai2_' + (me ? me.id : '');
@@ -3202,13 +3226,14 @@ function openAi() {
   const save = () => { try { localStorage.setItem(K, JSON.stringify({ list: st.list.slice(0, 40).map(c => ({ ...c, msgs: c.msgs.map(m => m.img ? { ...m, img: null, imgLost: true } : m) })), cur: st.cur })); } catch (_) {} };
   const cur = () => st.list.find(c => c.id === st.cur) || null;
   let busy = false, fb = {}, pend = [], genOn = false;
-  let mode = 'smart'; try { mode = localStorage.getItem('kaftar_ai_mode') === 'fast' ? 'fast' : 'smart'; } catch (_) {}
-  el.innerHTML = `<div class="aih"><button type="button" class="rb" id="aiMenu" aria-label="گفتگوهای قبلی">${aiSvg('menu')}</button><div class="aimode" id="aiMode" role="group" aria-label="نوع هوش مصنوعی"><button type="button" data-m="smart">باهوش</button><button type="button" data-m="fast">سریع</button></div><div class="aipill"><button type="button" id="aiNew" aria-label="گفتگوی تازه">${aiSvg('edit')}</button><button type="button" id="aiMore" aria-label="گزینه‌ها">${aiSvg('more')}</button></div></div><div class="ail" id="aiL"></div><div class="aif"><div class="apend" id="aiP" hidden></div><div class="abox"><button type="button" class="atool" id="aiAtt" aria-label="پیوست عکس یا فایل">${aiSvg('clip')}</button><button type="button" class="atool" id="aiGen" aria-label="ساخت تصویر">${aiSvg('img')}</button><textarea id="aiT" rows="1" placeholder="از هر چیزی بپرسید"></textarea><button type="button" class="asend" id="aiS" aria-label="ارسال" disabled>${aiSvg('up')}</button></div><input type="file" id="aiF" hidden multiple accept="image/*,application/pdf,.txt,.md,.csv,.json,.js,.ts,.py,.html,.css,.xml,.log"></div><div class="adr" id="aiD" hidden><div class="dpn"><h3>گفتگوها</h3><div class="dl" id="aiDL"></div><button type="button" class="dnew" id="aiDN">${aiSvg('edit')}<span>گفتگوی تازه</span></button></div><div class="dsh" id="aiDS"></div></div>`;
+  let model = 'luna'; try { const m = localStorage.getItem('kaftar_ai_model'); if (AI_MODELS.some(x => x.id === m)) model = m; } catch (_) {}
+  const mInfo = () => AI_MODELS.find(x => x.id === model) || AI_MODELS[0];
+  el.innerHTML = `<div class="aih"><button type="button" class="rb" id="aiMenu" aria-label="گفتگوهای قبلی">${aiSvg('menu')}</button><button type="button" class="aimodel" id="aiMode" aria-label="انتخاب مدل"><b></b><i>▾</i></button><div class="aipill"><button type="button" id="aiNew" aria-label="گفتگوی تازه">${aiSvg('edit')}</button><button type="button" id="aiMore" aria-label="گزینه‌ها">${aiSvg('more')}</button></div></div><div class="ail" id="aiL"></div><div class="aif"><div class="apend" id="aiP" hidden></div><div class="abox"><button type="button" class="atool" id="aiAtt" aria-label="پیوست عکس یا فایل">${aiSvg('clip')}</button><button type="button" class="atool" id="aiGen" aria-label="ساخت تصویر">${aiSvg('img')}</button><textarea id="aiT" rows="1" placeholder="از هر چیزی بپرسید"></textarea><button type="button" class="asend" id="aiS" aria-label="ارسال" disabled>${aiSvg('up')}</button></div><input type="file" id="aiF" hidden multiple accept="image/*,application/pdf,.txt,.md,.csv,.json,.js,.ts,.py,.html,.css,.xml,.log"></div><div class="adr" id="aiD" hidden><div class="dpn"><h3>گفتگوها</h3><div class="dl" id="aiDL"></div><button type="button" class="dnew" id="aiDN">${aiSvg('edit')}<span>گفتگوی تازه</span></button></div><div class="dsh" id="aiDS"></div></div>`;
   const L = $('#aiL'), T = $('#aiT'), S = $('#aiS');
   const draw = () => {
     const c = cur(), ms = c ? c.msgs : [];
     L.innerHTML = ms.length ? ms.map((m, i) => m.role === 'user' ? `<div class="aim u">${(m.att || []).map(a => a.thumb ? `<img class="athumb" src="${a.thumb}" alt="">` : `<span class="afile">📎 ${esc(a.name)}</span>`).join('')}${m.gen ? '<span class="afile">🖼 ساخت تصویر</span>' : ''}${m.content ? `<div>${esc(m.content)}</div>` : ''}</div>` :
-      `<div class="aim a">${m.img ? `<img class="aiimg" src="${m.img}" alt="">` : m.imgLost ? '<div class="afile">🖼 تصویر ساخته‌شده (ذخیره نشده)</div>' : ''}${m.content ? `<div>${fmt(m.content)}</div>` : ''}<div class="aact" data-i="${i}"><button type="button" data-a="copy" aria-label="کپی">${aiSvg('copy')}</button><button type="button" data-a="like" class="${fb[i] === 1 ? 'on' : ''}" aria-label="خوب بود">${aiSvg('like')}</button><button type="button" data-a="dis" class="${fb[i] === -1 ? 'on' : ''}" aria-label="خوب نبود">${aiSvg('dis')}</button>${m.img ? `<button type="button" data-a="dl" aria-label="ذخیره عکس">${aiSvg('dl')}</button>` : `<button type="button" data-a="spk" aria-label="خواندن">${aiSvg('spk')}</button>`}<button type="button" data-a="share" aria-label="اشتراک">${aiSvg('share')}</button></div></div>`).join('') + (busy ? '<div class="aim a"><span class="adots"><i></i><i></i><i></i></span></div>' : '')
+      `<div class="aim a">${m.img ? `<img class="aiimg" src="${m.img}" alt="">` : m.imgLost ? '<div class="afile">🖼 تصویر ساخته‌شده (ذخیره نشده)</div>' : ''}${m.content ? `<div>${fmt(m.content)}</div>` : ''}${m.by || m.via ? `<div class="aby">${esc(m.by || m.via)}</div>` : ''}<div class="aact" data-i="${i}"><button type="button" data-a="copy" aria-label="کپی">${aiSvg('copy')}</button><button type="button" data-a="like" class="${fb[i] === 1 ? 'on' : ''}" aria-label="خوب بود">${aiSvg('like')}</button><button type="button" data-a="dis" class="${fb[i] === -1 ? 'on' : ''}" aria-label="خوب نبود">${aiSvg('dis')}</button>${m.img ? `<button type="button" data-a="dl" aria-label="ذخیره عکس">${aiSvg('dl')}</button>` : `<button type="button" data-a="spk" aria-label="خواندن">${aiSvg('spk')}</button>`}<button type="button" data-a="share" aria-label="اشتراک">${aiSvg('share')}</button></div></div>`).join('') + (busy ? '<div class="aim a"><span class="adots"><i></i><i></i><i></i></span></div>' : '')
       : '<div class="aie">چه کمکی از دستم برمیاد؟</div>';
     L.scrollTop = L.scrollHeight;
   };
@@ -3232,13 +3257,14 @@ function openAi() {
     const txt = pend.filter(f => f.text).map(f => `\n\n[فایل: ${f.name}]\n${f.text}`).join('');
     const um = { role: 'user', content: q, att: pend.map(f => ({ name: f.name, thumb: f.thumb || '' })), gen: genOn || undefined };
     c.msgs.push(um); const sentGen = genOn, sentPend = pend, sentQ = q;
-    T.value = ''; pend = []; genOn = false; $('#aiGen').classList.remove('on'); T.placeholder = mode === 'smart' ? 'از هر چیزی بپرسید (حالت باهوش)' : 'از هر چیزی بپرسید (حالت سریع)'; renderPend(); busy = true; upd(); draw(); save();
+    T.value = ''; pend = []; genOn = false; $('#aiGen').classList.remove('on'); T.placeholder = ph(); renderPend(); busy = true; upd(); draw(); save();
     try {
       const hist = c.msgs.slice(-20).map((m, i, arr) => ({ role: m.role, content: (m === um ? (q || 'این را بررسی کن') + txt : m.content) || (m.img || m.imgLost ? '[تصویر ساخته شد]' : '') }));
-      const r = await sb.functions.invoke('ai-chat', { body: { messages: hist, mode, gen: sentGen || undefined, files } });
+      const r = await sb.functions.invoke('ai-chat', { body: { messages: hist, model, gen: sentGen || undefined, files } });
       const d = r && r.data;
       if (r.error || !d || d.error || !(d.text || d.image)) throw new Error(d && d.error || (r.error && r.error.message) || 'خالی');
-      c.msgs.push(d.image ? { role: 'assistant', content: '', img: 'data:' + d.image.mime + ';base64,' + d.image.data } : { role: 'assistant', content: d.text });
+      if (d.fellBack) toast(d.wanted + ' در دسترس نبود؛ با ' + d.label + ' پاسخ داده شد');
+      c.msgs.push(d.image ? { role: 'assistant', content: '', img: 'data:' + d.image.mime + ';base64,' + d.image.data, via: d.image.via } : { role: 'assistant', content: d.text, by: d.label });
     } catch (e) { c.msgs.pop(); T.value = sentQ; pend = sentPend; renderPend(); toast(sentGen ? 'ساخت تصویر ناموفق بود؛ دوباره امتحان کنید' : 'پاسخ دریافت نشد؛ دوباره امتحان کنید'); }
     busy = false; save(); if ($('#aiL')) { upd(); draw(); }
   };
@@ -3265,15 +3291,21 @@ function openAi() {
   };
   $('#aiAtt').onclick = () => $('#aiF').click();
   $('#aiF').onchange = async e => { const fs = [...e.target.files].slice(0, 4 - pend.length); e.target.value = ''; for (const f of fs) await addFile(f); renderPend(); if (genOn) { genOn = false; $('#aiGen').classList.remove('on'); } };
-  $('#aiGen').onclick = () => { genOn = !genOn; $('#aiGen').classList.toggle('on', genOn); T.placeholder = genOn ? 'تصویری که می‌خواهید را توصیف کنید' : (mode === 'smart' ? 'از هر چیزی بپرسید (حالت باهوش)' : 'از هر چیزی بپرسید (حالت سریع)'); if (genOn) toast('حالا توضیح تصویر را بنویسید و بفرستید'); };
+  $('#aiGen').onclick = () => { genOn = !genOn; $('#aiGen').classList.toggle('on', genOn); T.placeholder = ph(); if (genOn) toast('حالا توضیح تصویر را بنویسید و بفرستید'); };
   S.onclick = send;
   const newChat = () => { st.cur = null; fb = {}; save(); draw(); $('#aiD').hidden = true; T.focus(); };
   const drawD = () => {
     $('#aiDL').innerHTML = st.list.length ? st.list.map(c => `<div class="dr${c.id === st.cur ? ' on' : ''}" data-id="${c.id}"><span>${esc(c.t || 'گفتگو')}</span><button type="button" data-del="${c.id}" aria-label="حذف">${aiSvg('x')}</button></div>`).join('') : '<div class="dnone">هنوز گفتگویی ندارید.</div>';
   };
-  const setMode = m => { mode = m; try { localStorage.setItem('kaftar_ai_mode', m); } catch (_) {} $('#aiMode').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); T.placeholder = m === 'smart' ? 'از هر چیزی بپرسید (حالت باهوش)' : 'از هر چیزی بپرسید (حالت سریع)'; };
-  $('#aiMode').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { setMode(b.dataset.m); toast(b.dataset.m === 'smart' ? 'حالت باهوش: دقیق‌تر ولی کندتر' : 'حالت سریع: سریع‌تر ولی ساده‌تر'); } };
-  setMode(mode);
+  const ph = () => genOn ? 'تصویری که می‌خواهید را توصیف کنید' : 'پیام به ' + mInfo().name;
+  const setModel = m => { model = m; try { localStorage.setItem('kaftar_ai_model', m); } catch (_) {} $('#aiMode').querySelector('b').textContent = mInfo().name; T.placeholder = ph(); };
+  $('#aiMode').onclick = () => {
+    const sh = document.createElement('div'); sh.className = 'amsh';
+    sh.innerHTML = `<div class="amsc"></div><div class="amp"><h3>انتخاب هوش مصنوعی</h3>${AI_MODELS.map(x => `<button type="button" class="amr${x.id === model ? ' on' : ''}" data-id="${x.id}"><span class="amt"><b>${esc(x.name)}</b><small>${esc(x.by)}</small></span><span class="amc">${x.caps.map(c => `<i>${esc(c)}</i>`).join('')}</span><span class="amn${x.warn ? ' w' : ''}">${esc(x.note)}</span></button>`).join('')}<p class="amf">* ساخت تصویر با دکمهٔ 🖼 کنار جعبهٔ نوشتن انجام می‌شود. موتور ساخت تصویر: ابتدا مدل OpenAI/Google (در صورت داشتن اعتبار) و در غیر این‌صورت Flux رایگان.</p></div>`;
+    $('#aiw').appendChild(sh);
+    sh.onclick = e => { const r = e.target.closest('[data-id]'); if (r) { setModel(r.dataset.id); sh.remove(); } else if (e.target.classList.contains('amsc')) sh.remove(); };
+  };
+  setModel(model);
   $('#aiMenu').onclick = () => { drawD(); $('#aiD').hidden = false; };
   $('#aiDS').onclick = () => { $('#aiD').hidden = true; };
   $('#aiDN').onclick = newChat; $('#aiNew').onclick = newChat;
