@@ -1743,7 +1743,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۵۹" title="نسخه ۲٫۵۹">۲.۵۹</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۶۰" title="نسخه ۲٫۶۰">۲.۶۰</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2537,7 +2537,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۵۹)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۶۰)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3296,6 +3296,16 @@ function mkTab(r) {
 }
 const MK_PER = { coin: 'هر سکه', gram: 'هر گرم', mesghal: 'هر مثقال', troy_ounce: 'هر اونس', barrel: 'هر بشکه' };
 const MK_PERSYM = { EMAMI: 'هر سکه', AZADI: 'هر سکه', '½AZADI': 'هر نیم‌سکه', '¼AZADI': 'هر ربع‌سکه', GERAMI: 'هر سکه ۱ گرمی', MGOLD: 'هر مثقال', XAU: 'هر اونس', XAG: 'هر اونس', XPD: 'هر اونس', XPT: 'هر اونس' };
+const T_ = 'هر تن', MK_UNIT = {
+  BASEMETAL_ALUMINUM: [0, T_], BASEMETAL_COPPER: [0, 'هر پوند'], BASEMETAL_LONDON_COPPER: [0, T_], BASEMETAL_LEAD: [0, T_], BASEMETAL_NICKEL: [0, T_], BASEMETAL_ZINC: [0, T_], BASEMETAL_TIN: [0, T_],
+  BASEMETAL_STEEL: ['یوان', T_], BASEMETAL_IRON_ORE: ['یوان', T_], BASE_US_STEEL_COIL: [0, T_], BASEMETAL_LITHIUM: [0, T_], BASEMETAL_AMMONIUM: [0, T_],
+  COMMODITIES_US_WHEAT: ['سنت', 'هر بوشل'], COMMODITIES_US_CORN: ['سنت', 'هر بوشل'], COMMODITIES_US_SOYBEANS: ['سنت', 'هر بوشل'], COMMODITIES_OATS: ['سنت', 'هر بوشل'],
+  COMMODITIES_US_SUGAR: ['سنت', 'هر پوند'], COMMODITIES_US_COFFEE: ['سنت', 'هر پوند'], COMMODITIES_US_COTTON: ['سنت', 'هر پوند'], COMMODITIES_US_SOYBEAN_OIL: ['سنت', 'هر پوند'],
+  COMMODITIES_ROUGH_RICE: [0, 'هر ۱۰۰ پوند'], COMMODITIES_US_SOYBEAN_MEAL: [0, T_], COMMODITIES_US_COCOA: [0, T_], COMMODITIES_PALM_OIL: ['رینگیت', T_],
+  COMMODITIES_LONDON_WHEAT: [0, T_], COMMODITIES_LONDON_COCOA: [0, T_], COMMODITIES_LONDON_COFFEE: [0, T_], COMMODITIES_CANOLA_OIL: [0, T_], COMMODITIES_RAPESEED: [0, T_], COMMODITIES_SUNFLOWER_OIL: [0, T_],
+  ENERGY_NATURAL_GAS: [0, 'هر میلیون BTU'], ENERGY_GASOLINE_RBOB: [0, 'هر گالن'], METHANOL: ['یوان', T_], NAPHTHA: [0, T_], COKING_COAL: [0, T_],
+  BRENT_USD: [0, 'هر بشکه'], OPEC_BASKET_USD: [0, 'هر بشکه'], AZERI_LIGHT: [0, 'هر بشکه'], CENTRAL_ALBERTA: [0, 'هر بشکه'], DME_OMAN: [0, 'هر بشکه'], LOUISIANA_LIGHT_OIL: [0, 'هر بشکه'], LULA: [0, 'هر بشکه'], UMM_LULU: [0, 'هر بشکه'], UPPER_ZAKUM: [0, 'هر بشکه'], URALS: [0, 'هر بشکه']
+};
 const mkIcon = r => {
   const sym = String(r.sym || ''), full = String(r.full || ''), tx = (full + ' ' + sym + ' ' + (r.en || '') + ' ' + (r.nm || '')).toLowerCase();
   let e = '', bg = 'var(--panel-2)';
@@ -3344,17 +3354,19 @@ async function openFx() {
       const rows = [];
       (a.data || []).forEach((r, k) => {
         const tab = mkTab(r); if (!tab) return;
-        const unit = r.currency === 'USD' ? 'دلار' : r.currency === 'IRT' || r.currency === 'IRR' ? 'تومان' : r.currency || '';
+        let unit = r.currency === 'USD' ? 'دلار' : r.currency === 'IRT' || r.currency === 'IRR' ? 'تومان' : r.currency || '';
+        const uo = MK_UNIT[r.symbol]; if (uo && uo[0]) unit = uo[0];
+        if (['commodity', 'energy', 'index'].includes(r.category) && (!r.name_fa || r.name_fa === r.symbol) && !uo) return;
         let pri = 50, nm = (r.name_fa || r.symbol).replace(/\s*\(بازار آزاد\)\s*/, '');
         if (tab === 'fiat') { const x = MK_FX.indexOf(r.symbol); pri = x < 0 ? 99 : x; if (x < 0 && r.symbol.startsWith('PRICE_')) pri = 120; }
         if (tab === 'gold') { const x = MK_GOLD.indexOf(r.symbol); pri = x < 0 ? 99 : x; }
-        rows.push({ tab, sym: tab === 'fiat' ? r.symbol.replace('_IRR_FREE', '').replace('PRICE_', '') : r.symbol.replace(/_IRR$|_USD$/, '').slice(0, 12), nm, en: r.name_en || '', price: r.price, unit, ch: r.change_pct, pri, ord: k, full: r.symbol, per: r.category === 'currency' ? 'هر ۱ واحد' : (MK_PER[r.unit] || '') });
+        rows.push({ tab, sym: tab === 'fiat' ? r.symbol.replace('_IRR_FREE', '').replace('PRICE_', '') : r.symbol.replace(/^(BASEMETAL_|COMMODITIES_|ENERGY_|BASE_US_)/, '').replace(/_IRR$|_USD$/, '').slice(0, 14), nm, en: r.name_en || '', price: r.price, unit, ch: r.change_pct, pri, ord: k, full: r.symbol, per: r.category === 'currency' ? 'هر ۱ واحد' : (uo ? uo[1] : MK_PER[r.unit] || '') });
       });
-      const AL = { EMAMI: 'COIN_EMAMI_IRR', GOLD18: 'GOLD_18K_IRR', GOLD24: 'GOLD_24K_IRR', MGOLD: 'GOLD_MESGHAL_IRR' };
+      const AL = { EMAMI: 'COIN_EMAMI_IRR', GOLD18: 'GOLD_18K_IRR', GOLD24: 'GOLD_24K_IRR', MGOLD: 'GOLD_MESGHAL_IRR', XAU: 'XAU_USD', XAG: 'SILVER', XPT: 'PLATINUM', XPD: 'PALLADIUM' };
       const byKey = {}; rows.forEach(r => { r.lab = 'tgju'; byKey[r.tab + ':' + (r.key || '')] = r; });
       (b.data || []).filter(r => r.kind !== 'coin').forEach(r => {
         const sy = String(r.symbol || ''), fx = r.kind === 'fiat';
-        if (/^P(RS|GOLD|AZADI|GERAMI|EMAMI|½|¼)/.test(sy) || !(Number(r.price_irt) > 0)) return;
+        if (/^P(RS|GOLD|AZADI|GERAMI|EMAMI|½|¼)/.test(sy) || ['XCU', 'ALI', 'LED', 'NIC', 'XZN'].includes(sy) || !(Number(r.price_irt) > 0)) return;
         const tabs = fx ? ['fiat'] : ['gold', 'metal'];
         let hit = null; for (const t of tabs) hit = hit || rows.find(x => x.tab === t && [sy + '_IRR_FREE', 'COIN_' + sy + '_IRR', AL[sy], 'PRICE_' + sy].includes(x.full));
         const a = { lab: 'ارزدیجیتال', price: r.price_irt, unit: 'تومان' };
