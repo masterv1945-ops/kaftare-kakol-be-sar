@@ -1757,7 +1757,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۶۱" title="نسخه ۲٫۶۱">۲.۶۱</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۶۲" title="نسخه ۲٫۶۲">۲.۶۲</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2551,7 +2551,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۶۱)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۶۲)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3208,11 +3208,11 @@ const AI_I = {
 };
 const aiSvg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${AI_I[n]}</svg>`;
 const AI_MODELS = [
-  { id: 'luna', name: 'ChatGPT Luna', by: 'OpenAI', caps: ['متن', 'دیدن عکس', 'فارسی خوب'], note: 'مدل پیش‌فرض ChatGPT؛ هم‌اکنون فعال است.' },
-  { id: 'sol', name: 'ChatGPT Sol', by: 'OpenAI', caps: ['قوی‌ترین استدلال', 'دیدن عکس', 'PDF', 'ساخت تصویر*'], note: 'نیاز به اعتبار حساب OpenAI دارد؛ فعلاً اعتبار ندارد و با Gemini جایگزین می‌شود.', warn: 1 },
-  { id: 'gpt55', name: 'GPT-5.5', by: 'OpenAI', caps: ['استدلال', 'دیدن عکس', 'PDF', 'ساخت تصویر*'], note: 'نیاز به اعتبار حساب OpenAI؛ فعلاً اعتبار ندارد.', warn: 1 },
+  { id: 'luna', name: 'ChatGPT Luna', by: 'OpenAI', caps: ['متن', 'دیدن عکس', 'ساخت تصویر', 'فارسی خوب'], gen: 1, note: 'مدل پیش‌فرض ChatGPT؛ هم‌اکنون فعال است.' },
+  { id: 'sol', name: 'ChatGPT Sol', by: 'OpenAI', caps: ['قوی‌ترین استدلال', 'دیدن عکس', 'PDF', 'ساخت تصویر*'], gen: 1, note: 'نیاز به اعتبار حساب OpenAI دارد؛ فعلاً اعتبار ندارد و با Gemini جایگزین می‌شود.', warn: 1 },
+  { id: 'gpt55', name: 'GPT-5.5', by: 'OpenAI', caps: ['استدلال', 'دیدن عکس', 'PDF', 'ساخت تصویر*'], gen: 1, note: 'نیاز به اعتبار حساب OpenAI؛ فعلاً اعتبار ندارد.', warn: 1 },
   { id: 'gpt4o', name: 'GPT-4o', by: 'OpenAI', caps: ['متن', 'دیدن عکس', 'سریع'], note: 'نیاز به اعتبار حساب OpenAI؛ فعلاً اعتبار ندارد.', warn: 1 },
-  { id: 'gemini', name: 'Gemini 3.5 Flash', by: 'Google', caps: ['متن', 'دیدن عکس', 'خواندن PDF و فایل', 'سریع'], note: 'بهترین انتخاب برای عکس و فایل؛ فعال.' },
+  { id: 'gemini', name: 'Gemini 3.5 Flash', by: 'Google', caps: ['متن', 'دیدن عکس', 'خواندن PDF و فایل', 'ساخت تصویر', 'سریع'], gen: 1, note: 'بهترین انتخاب برای عکس و فایل؛ فعال.' },
   { id: 'oss120', name: 'GPT-OSS 120B', by: 'OpenAI (Groq)', caps: ['استدلال', 'فقط متن', 'سریع'], note: 'متن‌باز و قوی در منطق و کد؛ عکس نمی‌بیند.' },
   { id: 'oss20', name: 'GPT-OSS 20B', by: 'OpenAI (Groq)', caps: ['فقط متن', 'خیلی سریع'], note: 'ساده و سریع برای کارهای کوچک.' },
   { id: 'qwen', name: 'Qwen 3.8 27B', by: 'Alibaba (Groq)', caps: ['فقط متن', 'چندزبانه', 'سریع'], note: 'مناسب ترجمه و نوشتن؛ عکس نمی‌بیند.' }
@@ -3298,7 +3298,7 @@ function openAi() {
     $('#aiDL').innerHTML = st.list.length ? st.list.map(c => `<div class="dr${c.id === st.cur ? ' on' : ''}" data-id="${c.id}"><span>${esc(c.t || 'گفتگو')}</span><button type="button" data-del="${c.id}" aria-label="حذف">${aiSvg('x')}</button></div>`).join('') : '<div class="dnone">هنوز گفتگویی ندارید.</div>';
   };
   const ph = () => genOn ? 'تصویری که می‌خواهید را توصیف کنید' : 'پیام به ' + mInfo().name;
-  const setModel = m => { model = m; try { localStorage.setItem('kaftar_ai_model', m); } catch (_) {} $('#aiMode').querySelector('b').textContent = mInfo().name; T.placeholder = ph(); };
+  const setModel = m => { model = m; try { localStorage.setItem('kaftar_ai_model', m); } catch (_) {} $('#aiMode').querySelector('b').textContent = mInfo().name; if (!mInfo().gen) { genOn = false; $('#aiGen').classList.remove('on'); } $('#aiGen').hidden = !mInfo().gen; T.placeholder = ph(); };
   $('#aiMode').onclick = () => {
     const sh = document.createElement('div'); sh.className = 'amsh';
     sh.innerHTML = `<div class="amsc"></div><div class="amp"><h3>انتخاب هوش مصنوعی</h3>${AI_MODELS.map(x => `<button type="button" class="amr${x.id === model ? ' on' : ''}" data-id="${x.id}"><span class="amt"><b>${esc(x.name)}</b><small>${esc(x.by)}</small></span><span class="amc">${x.caps.map(c => `<i>${esc(c)}</i>`).join('')}</span><span class="amn${x.warn ? ' w' : ''}">${esc(x.note)}</span></button>`).join('')}<p class="amf">* ساخت تصویر با دکمهٔ 🖼 کنار جعبهٔ نوشتن انجام می‌شود. موتور ساخت تصویر: ابتدا مدل OpenAI/Google (در صورت داشتن اعتبار) و در غیر این‌صورت Flux رایگان.</p></div>`;
@@ -5839,7 +5839,7 @@ async function endCallAll() {
   await sb.rpc('end_call_all', { call: id });
 }
 $('#btnHang').onclick = async () => {
-  if (call && call.group && (call.isCaller || (active() && active().id === call.convId && (active().roles || {})[me.id] === 'admin') || ((convs.find(x => x.id === call.convId) || {}).roles || {})[me.id] === 'admin') && (call.peers.size > 0 || call.connected)) {
+  if (call && call.group && (call.isCaller) && (call.peers.size > 0 || call.connected)) {
     const r = await hangChoice(); if (!call) return;
     if (r === 'all') return endCallAll();
     if (r === 'stay') return;
