@@ -1676,6 +1676,51 @@ html.noavcall .tile .tn{display:block!important}
   .sfoot #sProf{flex:1}
   #sDelAcc{background:transparent!important;color:var(--danger)!important;border:1px solid color-mix(in oklab,var(--danger) 45%,transparent)!important;box-shadow:none!important;font-weight:600}
 }
+/* ===== v2.63: new visual identity (indigo-violet, squircles, floating cards) ===== */
+:root{--accent:#6d5df0;--accent-ink:#fff;--sheen:#8b7dff;--eye:#6d5df0;--own:#6d5df0;--own-2:#8f4fe8;--own-ink:#fff;--in:#fff;--bg:#f3f1fb;--panel:#fff;--panel-2:#ecebf7;--line:#e2dff2;--ink:#1c1a2e;--ink-2:#7a7794;--rad:22px;--glass:rgba(255,255,255,.78)}
+:root[data-theme=dark],:root:not([data-theme=light]){--accent:#8b7dff;--accent-ink:#0d0a24;--sheen:#a99dff;--eye:#8b7dff;--own:#6050e6;--own-2:#8a46e0;--own-ink:#fff;--in:#1b1a2b;--bg:#0b0a14;--panel:#151424;--panel-2:#1d1b30;--line:#262440;--ink:#f0eefc;--ink-2:#8d89ad;--glass:rgba(21,20,36,.78)}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--accent:#6d5df0;--accent-ink:#fff;--sheen:#8b7dff;--eye:#6d5df0;--own:#6d5df0;--own-2:#8f4fe8;--own-ink:#fff;--in:#fff;--bg:#f3f1fb;--panel:#fff;--panel-2:#ecebf7;--line:#e2dff2;--ink:#1c1a2e;--ink-2:#7a7794;--glass:rgba(255,255,255,.78)}}
+:root[data-theme=light]{--accent:#6d5df0;--accent-ink:#fff;--sheen:#8b7dff;--eye:#6d5df0;--own:#6d5df0;--own-2:#8f4fe8;--own-ink:#fff;--in:#fff;--bg:#f3f1fb;--panel:#fff;--panel-2:#ecebf7;--line:#e2dff2;--ink:#1c1a2e;--ink-2:#7a7794;--glass:rgba(255,255,255,.78)}
+body,#app,#side,#main{background:var(--bg)!important}
+.av,.av img,.cav{border-radius:34%!important}
+.av .on{border-radius:50%!important}
+.av{background:linear-gradient(150deg,hsl(var(--h) 62% 58%),hsl(calc(var(--h) + 50) 62% 44%))!important;box-shadow:0 4px 12px -4px hsl(var(--h) 60% 40%/.55)!important}
+/* header + tabs */
+.tgbar{background:transparent!important;border:0!important}
+.tgbar h1{font-size:21px!important;font-weight:800!important;letter-spacing:-.2px;background:linear-gradient(90deg,var(--accent),var(--own-2));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.tabs button.on,.chips button.on{color:var(--accent)!important}
+.chips button{border-radius:999px!important}
+.chips button.on{background:color-mix(in oklab,var(--accent) 18%,transparent)!important;border-color:transparent!important}
+/* chat rows as floating cards */
+#list{padding:4px 12px 110px!important}
+#list .row{background:var(--panel)!important;border-radius:22px!important;margin:0 0 8px!important;padding:12px!important;width:100%!important;box-shadow:0 1px 0 var(--line),0 8px 20px -14px rgba(60,40,140,.35)!important;border:0!important}
+#list .row:hover{background:var(--panel-2)!important}
+#list .row.on{background:color-mix(in oklab,var(--accent) 16%,var(--panel))!important}
+#list .row.on::before{display:none!important}
+#list .row .av{width:54px!important;height:54px!important}
+/* unread badge */
+.badge,.nb,.unread{background:linear-gradient(135deg,var(--accent),var(--own-2))!important;color:#fff!important}
+/* floating glass bottom nav */
+#tgNav{background:var(--glass)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line)!important;border-radius:30px!important;box-shadow:0 14px 34px -12px rgba(40,20,120,.45)!important}
+#tgNav button.on{background:linear-gradient(135deg,color-mix(in oklab,var(--accent) 24%,transparent),color-mix(in oklab,var(--own-2) 18%,transparent))!important;color:var(--accent)!important;border-radius:24px!important}
+#fabNew{background:linear-gradient(135deg,var(--accent),var(--own-2))!important;color:#fff!important;border-radius:22px!important;box-shadow:0 12px 26px -8px rgba(109,93,240,.65)!important}
+/* chat screen */
+.chat-h{background:var(--glass)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:0!important;border-bottom:1px solid var(--line)!important}
+#msgs{background:radial-gradient(120% 60% at 100% 0,color-mix(in oklab,var(--accent) 9%,transparent),transparent 60%),radial-gradient(100% 50% at 0 100%,color-mix(in oklab,var(--own-2) 8%,transparent),transparent 60%),var(--bg)!important}
+.m{background:var(--in)!important;border:0!important;border-radius:20px 20px 20px 6px!important;box-shadow:0 1px 1px rgba(30,20,80,.08),0 8px 18px -14px rgba(30,20,80,.5)!important;padding:9px 14px 7px!important}
+.m.mine{background:linear-gradient(135deg,var(--own),var(--own-2))!important;color:#fff!important;border-radius:20px 20px 6px 20px!important;box-shadow:0 10px 22px -12px rgba(109,93,240,.8)!important}
+.m .who{color:var(--accent)!important}
+.composer{margin:8px 10px calc(10px + env(safe-area-inset-bottom,0px))!important;padding:6px!important;border-radius:28px!important;background:var(--panel)!important;border:1px solid var(--line)!important;box-shadow:0 12px 28px -16px rgba(40,20,120,.5)!important}
+.composer textarea{background:transparent!important;border:0!important}
+.composer .ib.send{background:linear-gradient(135deg,var(--accent),var(--own-2))!important;color:#fff!important;border-radius:50%!important}
+/* calls */
+#callui{background:radial-gradient(90% 60% at 50% 0,#4b3bd6,transparent 70%),radial-gradient(80% 50% at 50% 100%,#a23fd0,transparent 70%),#0b0a14!important}
+#callbar{background:rgba(255,255,255,.1)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:34px!important;padding:10px 12px!important;border:1px solid rgba(255,255,255,.14)}
+#callbar .cb{width:54px!important;height:54px!important;border-radius:50%!important;background:rgba(255,255,255,.16)!important;color:#fff!important}
+#callbar .cb.hang{background:linear-gradient(135deg,#ff5a6a,#e0243f)!important}
+#callAv{width:112px!important;height:112px!important;font-size:44px!important;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 0 0 18px rgba(255,255,255,.05)!important}
+#callinfo h2{font-size:24px!important;font-weight:800!important}
+.tabs,.storyrow,.chips,.side-h,.gs,.side-f{background:transparent!important}
 </style>
 </head>
 <body>
@@ -1757,7 +1802,7 @@ html.noavcall .tile .tn{display:block!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۶۲" title="نسخه ۲٫۶۲">۲.۶۲</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۶۳" title="نسخه ۲٫۶۳">۲.۶۳</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2551,7 +2596,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۶۲)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۶۳)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
