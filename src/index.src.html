@@ -1783,6 +1783,12 @@ body,#app,#side,#main{background:var(--bg)!important}
 #tgNav button.on{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05))!important;border:1px solid rgba(255,255,255,.4)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 8px -4px rgba(0,0,0,.35)!important}
 #fabNew{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.02))!important;-webkit-backdrop-filter:blur(3px) saturate(115%) brightness(1.05)!important;backdrop-filter:blur(3px) saturate(115%) brightness(1.05)!important;border:1px solid rgba(255,255,255,.45)!important;border-top-color:rgba(255,255,255,.8)!important;border-bottom-color:rgba(190,230,225,.3)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(160,220,210,.25),0 8px 20px -10px rgba(0,0,0,.5)!important;color:var(--ink)!important}
 :root[data-theme=light] #tgNav,:root[data-theme=light] #fabNew{border-color:rgba(120,150,170,.35)!important;border-top-color:rgba(255,255,255,.95)!important}
+
+/* ===== v2.72: clean bubbles, no detached tail wedge ===== */
+.m::after,.m:not(.gn)::after,.m.mine:not(.gn)::after,.m:not(.mine):not(.gn)::after{display:none!important;content:none!important}
+.m{border-radius:20px 20px 20px 6px!important}
+.m.mine{border-radius:20px 20px 6px 20px!important}
+.m.gn{border-radius:14px!important}
 </style>
 </head>
 <body>
@@ -1864,7 +1870,7 @@ body,#app,#side,#main{background:var(--bg)!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۷۱" title="نسخه ۲٫۷۱">۲.۷۱</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۷۲" title="نسخه ۲٫۷۲">۲.۷۲</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2658,7 +2664,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۷۱)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۷۲)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
