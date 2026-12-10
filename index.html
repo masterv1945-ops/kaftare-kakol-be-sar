@@ -1744,6 +1744,19 @@ body,#app,#side,#main{background:var(--bg)!important}
 .sring.new .av,.sring.seen .av{box-shadow:0 0 0 2.5px var(--bg)!important}
 .sring.new .av:has(>img),.sring.seen .av:has(>img){box-shadow:0 0 0 2.5px var(--bg)!important}
 .splus{border:2px solid var(--bg)!important}
+
+/* ===== v2.66: round avatars, compact nav ===== */
+.av,.av>img,.av img,.cav,.sring{border-radius:50%!important}
+#tgNav{inset-inline:26px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;padding:3px 4px!important;border-radius:26px!important;gap:0!important}
+#tgNav button{padding:4px 0 3px!important;font-size:10px!important;border-radius:20px!important;gap:0!important}
+#tgNav button.on{border-radius:20px!important}
+#tgNav button .ni{height:22px!important}
+#tgNav button .ni svg.i{width:21px!important;height:21px!important}
+#tgNav .av.xs{width:22px!important;height:22px!important;font-size:10px!important}
+#tgNav .nb{min-width:17px!important;height:17px!important;font-size:10px!important;top:0!important}
+#tgNav .nver{font-size:8px!important;top:0!important}
+#fabNew{width:50px!important;height:50px!important;bottom:calc(66px + env(safe-area-inset-bottom,0px))!important}
+#list{padding-bottom:96px!important}
 </style>
 </head>
 <body>
@@ -1825,7 +1838,7 @@ body,#app,#side,#main{background:var(--bg)!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۶۵" title="نسخه ۲٫۶۵">۲.۶۵</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۶۶" title="نسخه ۲٫۶۶">۲.۶۶</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2619,7 +2632,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۶۵)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۶۶)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
