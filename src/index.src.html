@@ -1771,6 +1771,12 @@ body,#app,#side,#main{background:var(--bg)!important}
 #tgNav button .ni svg.i{width:20px!important;height:20px!important}
 #tgNav .av.xs{width:20px!important;height:20px!important}
 #tgNav button .nl{line-height:1.2!important}
+
+/* ===== v2.69: fully transparent liquid glass with light passing through ===== */
+#tgNav{background:linear-gradient(112deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.07) 22%,rgba(255,255,255,.02) 50%,rgba(255,255,255,.08) 78%,rgba(255,255,255,.3) 100%),radial-gradient(120% 140% at 50% -40%,rgba(255,255,255,.38),transparent 55%)!important;-webkit-backdrop-filter:blur(14px) saturate(230%) contrast(1.05) brightness(1.18);backdrop-filter:blur(14px) saturate(230%) contrast(1.05) brightness(1.18);border:1px solid rgba(255,255,255,.42)!important;box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -2px 3px rgba(255,255,255,.28),inset 12px 0 22px -14px rgba(120,190,255,.55),inset -12px 0 22px -14px rgba(255,170,230,.45),0 22px 44px -16px rgba(0,0,0,.55),0 0 28px -6px color-mix(in oklab,var(--accent) 50%,transparent)!important}
+#tgNav button.on{background:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,.08) 60%,rgba(255,255,255,.2))!important;box-shadow:inset 0 2px 2px rgba(255,255,255,.85),inset 0 -6px 10px -6px rgba(255,255,255,.4),0 4px 12px -6px rgba(0,0,0,.35)!important;border:1px solid rgba(255,255,255,.35)!important}
+#fabNew{background:radial-gradient(70% 55% at 30% 18%,rgba(255,255,255,.95),rgba(255,255,255,.25) 45%,transparent 70%),radial-gradient(60% 45% at 75% 88%,rgba(255,255,255,.4),transparent 70%),linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.03))!important;-webkit-backdrop-filter:blur(12px) saturate(240%) brightness(1.2);backdrop-filter:blur(12px) saturate(240%) brightness(1.2);border:1px solid rgba(255,255,255,.55)!important;box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -3px 6px rgba(255,255,255,.35),inset 6px 0 12px -6px rgba(120,190,255,.6),inset -6px 0 12px -6px rgba(255,170,230,.5),0 14px 28px -10px rgba(0,0,0,.6),0 0 22px -4px color-mix(in oklab,var(--accent) 55%,transparent)!important;color:#fff!important}
+:root[data-theme=light] #fabNew,:root[data-theme=light] #tgNav{border-color:rgba(255,255,255,.9)!important}
 </style>
 </head>
 <body>
@@ -1852,7 +1858,7 @@ body,#app,#side,#main{background:var(--bg)!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۶۸" title="نسخه ۲٫۶۸">۲.۶۸</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۶۹" title="نسخه ۲٫۶۹">۲.۶۹</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2646,7 +2652,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۶۸)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۶۹)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
