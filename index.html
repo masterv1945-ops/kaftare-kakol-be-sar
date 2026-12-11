@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-<head><script>try{if(JSON.parse(localStorage.getItem("kaftarUi")||"{}").iran)document.documentElement.dataset.iran="1"}catch(e){}</script>
+<head><script>try{if(JSON.parse(localStorage.getItem("kaftarUi")||"{}").iran&&localStorage.getItem("kaftar_lang")!=="en")document.documentElement.dataset.iran="1"}catch(e){}</script>
 <script>try{if(localStorage.getItem('kaftar_lang')==='en'){var h=document.documentElement;h.lang='en';h.dir='ltr';h.style.visibility='hidden';setTimeout(function(){h.style.visibility=''},2500)}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
@@ -1925,6 +1925,8 @@ html[data-iran] .iranbtn span{gap:6px!important}
 html[data-iran] .iranbtn b{line-height:2.6!important;padding-top:6px!important;padding-bottom:6px!important}
 html[data-iran] .iranbtn small{line-height:2.4!important;padding-top:4px!important}
 html[data-iran] .iranbtn{padding-block:16px!important}
+
+.iranbtn[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -2006,7 +2008,7 @@ html[data-iran] .iranbtn{padding-block:16px!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۸۱" title="نسخه ۲٫۸۱">۲.۸۱</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۸۲" title="نسخه ۲٫۸۲">۲.۸۲</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2413,13 +2415,13 @@ function applyCustom() {
   applyOrder(); SAFE(placeFab);
 }
 const IR_V = [['الا یا ایها الساقی ادر کأسا و ناولها','که عشق آسان نمود اول ولی افتاد مشکل‌ها','حافظ'],['بنی‌آدم اعضای یکدیگرند','که در آفرینش ز یک گوهرند','سعدی'],['توانا بود هر که دانا بود','ز دانش دل پیر برنا بود','فردوسی'],['دوش دیدم که ملایک در میخانه زدند','گل آدم بسرشتند و به پیمانه زدند','حافظ'],['بشنو از نی چون حکایت می‌کند','از جدایی‌ها شکایت می‌کند','مولوی']];
-function irLogos() { SAFE(() => document.querySelectorAll('svg use').forEach(u => { const h = u.getAttribute('href'); if (u.parentNode && u.parentNode.nodeName === 'symbol') return; if (ui.iran && h === '#pigeon') u.setAttribute('href', '#pigeonIr'); else if (!ui.iran && h === '#pigeonIr') u.setAttribute('href', '#pigeon'); })); }
+function irLogos() { SAFE(() => document.querySelectorAll('svg use').forEach(u => { const h = u.getAttribute('href'); if (u.parentNode && u.parentNode.nodeName === 'symbol') return; if ((ui.iran && LANG !== 'en') && h === '#pigeon') u.setAttribute('href', '#pigeonIr'); else if (!ui.iran && h === '#pigeonIr') u.setAttribute('href', '#pigeon'); })); }
 const IR_FLAG = '<svg class="irflag" viewBox="0 0 90 60" aria-hidden="true"><rect width="90" height="20" fill="#239f40"/><rect y="20" width="90" height="20" fill="#fff"/><rect y="40" width="90" height="20" fill="#da0000"/><g transform="translate(45 30)"><g stroke="#e3a21d" stroke-width="1.6" stroke-linecap="round">' + Array.from({ length: 16 }, (_, i) => `<line x1="0" y1="-8.5" x2="0" y2="-12.5" transform="rotate(${i * 22.5})"/>`).join('') + '</g><circle r="7" fill="#e3a21d"/><circle r="4.2" fill="#f3c24a"/></g></svg>';
 function irVerse() { const v = IR_V[Math.floor(Math.random() * IR_V.length)]; return `<div class="irv"><span class="irorn"></span>${IR_FLAG}<span class="irfrieze"></span><div>${v[0]}</div><div>${v[1]}</div><small>— ${v[2]}</small></div>`; }
 function applyUi() {
   const r = document.documentElement; SAFE(applyEls);
-  if (ui.iran) r.dataset.iran = '1'; else delete r.dataset.iran;
-  if (ui.iran && ui.accent) { r.dataset.acc = '1'; r.style.setProperty('--uacc', ui.accent); } else { delete r.dataset.acc; r.style.removeProperty('--uacc'); }
+  if ((ui.iran && LANG !== 'en')) r.dataset.iran = '1'; else delete r.dataset.iran;
+  if (ui.iran && LANG !== 'en' && ui.accent) { r.dataset.acc = '1'; r.style.setProperty('--uacc', ui.accent); } else { delete r.dataset.acc; r.style.removeProperty('--uacc'); }
   SAFE(() => { const ib = document.getElementById('sIran'); if (ib) ib.classList.toggle('on', !!ui.iran); });
   irLogos(); setTimeout(irLogos, 400);
   if (settings.theme === 'light' || settings.theme === 'dark') r.dataset.theme = settings.theme; else delete r.dataset.theme;
@@ -2531,7 +2533,7 @@ let editing = null, filter = 'all', unreadFrom = null, hasOlder = false, readBy 
 const PAGE = 80;
 
 let splashT = 0;
-function splash(ms) { const el = $('#splash'); if (!el) return; if (ui.iran) ms = Math.max(ms, 1500); el.classList.add('show'); clearTimeout(splashT); splashT = setTimeout(() => { el.classList.remove('show'); document.body.classList.add('entering'); setTimeout(() => document.body.classList.remove('entering'), 2200); }, ms); }
+function splash(ms) { const el = $('#splash'); if (!el) return; if ((ui.iran && LANG !== 'en')) ms = Math.max(ms, 1500); el.classList.add('show'); clearTimeout(splashT); splashT = setTimeout(() => { el.classList.remove('show'); document.body.classList.add('entering'); setTimeout(() => document.body.classList.remove('entering'), 2200); }, ms); }
 async function boot(user) {
   if (me) return;
   me = user;
@@ -2788,7 +2790,7 @@ function openSettings() {
       <div class="seg3" id="thSeg">${[['system', 'خودکار'], ['light', 'روشن'], ['dark', 'تاریک']].map(([v, t]) => `<button type="button" data-th="${v}" class="${settings.theme === v ? 'on' : ''}">${t}</button>`).join('')}</div>
       <b style="display:block;margin:10px 0 4px">🌐 Language</b>
       <div class="seg3" id="lgSeg"><button type="button" data-lg="fa" class="${LANG === 'fa' ? 'on' : ''}">فارسی</button><button type="button" data-lg="en" class="${LANG === 'en' ? 'on' : ''}">English</button></div>
-      <button type="button" id="sIran" data-iran="1" class="iranbtn${ui.iran ? ' on' : ''}"><i class="irmark"></i><span><b>حالت ایران</b><small>طرح کاشی و گره، فیروزه‌ای و لاجوردی، زر و شعر پارسی</small></span><em></em></button>
+      <button type="button" id="sIran" data-iran="1"${LANG === 'en' ? ' hidden' : ''} class="iranbtn${ui.iran ? ' on' : ''}"><i class="irmark"></i><span><b>حالت ایران</b><small>طرح کاشی و گره، فیروزه‌ای و لاجوردی، زر و شعر پارسی</small></span><em></em></button>
       <div class="swatches">${ACCENTS.map(c => `<button type="button" data-ac="${c}" style="background:${c}" class="${(ui.accent || ACCENTS[0]) === c ? 'on' : ''}" aria-label="رنگ"></button>`).join('')}</div>
       <button class="btn ghost" type="button" id="sStudio" style="width:100%;margin:8px 0">🎨 طراحی کامل ظاهر پیام‌رسان…</button>
       <button class="btn" type="button" id="sEditor" style="width:100%;margin:0 0 8px">✋ ویرایشگر گرافیکی (با دست، روی خود صفحه)</button>
@@ -2809,7 +2811,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۸۱)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۸۲)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3750,7 +3752,7 @@ const CTX_IC = Object.assign(Object.create(null), {
 });
 function showCtx(x, y, reacts, items) {
   const m = $('#ctx'); m._opener = lastBtn;
-  const ics = items.map(it => { const k = String(it[0]).replace(CTX_LEAD, '').trim(); return (ui.iran && IR_CTX[k]) || CTX_IC[k] || null; }), anyIc = ics.some(Boolean);
+  const ics = items.map(it => { const k = String(it[0]).replace(CTX_LEAD, '').trim(); return ((ui.iran && LANG !== 'en') && IR_CTX[k]) || CTX_IC[k] || null; }), anyIc = ics.some(Boolean);
   m.innerHTML = (reacts ? `<div class="cr">${reacts.map(e => `<button type="button" data-ce="${e}">${e}</button>`).join('')}</div>` : '') +
     items.map((it, i) => { const ic = ics[i]; return `<button type="button" class="ci${ic && ic.d ? ' danger' : ''}" data-ci="${i}">${anyIc ? `<i class="cti">${ic ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic.p}</svg>` : ''}</i>` : ''}<span>${ic ? String(it[0]).replace(CTX_LEAD, '') : it[0]}</span></button>`; }).join('');
   m.hidden = false;
