@@ -1890,6 +1890,21 @@ html[data-iran] #side,html[data-iran] #list,html[data-iran][data-theme=light] #s
 html[data-iran][data-theme=light] #side,html[data-iran][data-theme=light] #list{background:linear-gradient(rgba(244,236,216,.94) 0,rgba(244,236,216,.88) 32%,rgba(244,236,216,.5) 100%),url(bg/persepolis.svg) center bottom/cover no-repeat!important}
 @media (prefers-color-scheme:light){html[data-iran]:not([data-theme=dark]) #side,html[data-iran]:not([data-theme=dark]) #list{background:linear-gradient(rgba(244,236,216,.94) 0,rgba(244,236,216,.88) 32%,rgba(244,236,216,.5) 100%),url(bg/persepolis.svg) center bottom/cover no-repeat!important}}
 html[data-iran] .tgbar,html[data-iran] .tabs,html[data-iran] .stories{background:transparent!important}
+
+/* ===== v2.79: call-button states visible again (mic/speaker/ear), roomier Nastaliq lines, accent works inside Iran mode ===== */
+#callbar .cb.off{background:#fff!important;color:#111!important}
+#callbar .cb.on,#callbar #btnSpk.on,#callbar #btnEar.on{background:var(--accent)!important;color:var(--accent-ink)!important}
+#callbar .cb[aria-pressed=true]{background:#fff!important;color:#111!important}
+html[data-iran][data-acc]{--accent:var(--uacc)!important;--own:var(--uacc)!important;--eye:var(--uacc)!important;--sheen:color-mix(in oklab,var(--uacc),#fff 28%)!important;--own-2:color-mix(in oklab,var(--uacc),#000 26%)!important}
+html[data-iran] :is(p,small,label,summary,h1,h2,h3,h4,b,li,td,.f,.hint,.sec,.strow,.sw,.card,.sheet) :is(span,b,small,div,p){line-height:2.25!important}
+html[data-iran] :is(p,small,label,summary,h2,h3,h4,li,td,.f,.hint,.sec){line-height:2.25!important}
+html[data-iran] .iranbtn span{gap:0!important}
+html[data-iran] .iranbtn b{display:block;line-height:2.1!important;padding-bottom:2px}
+html[data-iran] .iranbtn small{display:block;line-height:2.2!important;font-size:12.5px!important}
+html[data-iran] .row .rp{padding-block:5px!important}
+html[data-iran] .m .body,html[data-iran] .m .t{line-height:2.2!important;padding-block:2px}
+html[data-iran] button,html[data-iran] .btn{line-height:2!important}
+html[data-iran] #list .row,html[data-iran] .row{align-items:center}
 </style>
 </head>
 <body>
@@ -1971,7 +1986,7 @@ html[data-iran] .tgbar,html[data-iran] .tabs,html[data-iran] .stories{background
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۷۸" title="نسخه ۲٫۷۸">۲.۷۸</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۷۹" title="نسخه ۲٫۷۹">۲.۷۹</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2384,6 +2399,8 @@ function irVerse() { const v = IR_V[Math.floor(Math.random() * IR_V.length)]; re
 function applyUi() {
   const r = document.documentElement; SAFE(applyEls);
   if (ui.iran) r.dataset.iran = '1'; else delete r.dataset.iran;
+  if (ui.iran && ui.accent) { r.dataset.acc = '1'; r.style.setProperty('--uacc', ui.accent); } else { delete r.dataset.acc; r.style.removeProperty('--uacc'); }
+  SAFE(() => { const ib = document.getElementById('sIran'); if (ib) ib.classList.toggle('on', !!ui.iran); });
   irLogos(); setTimeout(irLogos, 400);
   if (settings.theme === 'light' || settings.theme === 'dark') r.dataset.theme = settings.theme; else delete r.dataset.theme;
   if (ui.accent) {
@@ -2772,7 +2789,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۷۸)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۷۹)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
