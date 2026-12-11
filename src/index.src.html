@@ -1272,8 +1272,9 @@ button.av,.av,.dot,.nb{aspect-ratio:auto}
 /* ===== v1.90: lighter, cleaner phone UI ===== */
 #cropOv{position:fixed;inset:0;z-index:100001;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;gap:14px;padding:calc(18px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
 #cropOv .cph{text-align:center;display:flex;flex-direction:column;gap:4px}#cropOv .cph small{opacity:.7;font-size:12px}
-#cropOv .cst{position:relative;width:min(88vw,380px);aspect-ratio:1;overflow:hidden;touch-action:none;background:#111;border-radius:6px;flex:none}
+#cropOv .cst{position:relative;width:min(88vw,380px,calc(52vh*var(--cr,1)));aspect-ratio:var(--cr,1);overflow:hidden;touch-action:none;background:#111;border-radius:6px;flex:none}
 #cropOv .cst img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#cropOv .cmk.sq{border-radius:6px}
 #cropOv .cmk{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.62);border:2px solid rgba(255,255,255,.85);pointer-events:none}
 #cropOv .czm{display:flex;align-items:center;gap:12px;width:min(88vw,380px);direction:ltr}
 #cropOv .czm input{flex:1}
@@ -1807,7 +1808,7 @@ html[data-iran][data-theme=light],html[data-iran]:not([data-theme=dark]) .light-
 html[data-iran] #msgs{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23e3b04b' stroke-opacity='.13' stroke-width='1.2'%3E%3Cpath d='M32 4l6 12 13-3-3 13 12 6-12 6 3 13-13-3-6 12-6-12-13 3 3-13-12-6 12-6-3-13 13 3z'/%3E%3Ccircle cx='32' cy='32' r='7'/%3E%3Cpath d='M0 0l8 8M64 0l-8 8M0 64l8-8M64 64l-8-8' /%3E%3C/svg%3E"),radial-gradient(120% 60% at 100% 0,rgba(47,208,192,.1),transparent 60%),radial-gradient(100% 50% at 0 100%,rgba(227,176,75,.09),transparent 60%)!important;background-size:64px 64px,100% 100%,100% 100%!important;background-color:var(--bg)!important}
 html[data-iran][data-theme=light] #msgs{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23b9852a' stroke-opacity='.2' stroke-width='1.2'%3E%3Cpath d='M32 4l6 12 13-3-3 13 12 6-12 6 3 13-13-3-6 12-6-12-13 3 3-13-12-6 12-6-3-13 13 3z'/%3E%3Ccircle cx='32' cy='32' r='7'/%3E%3Cpath d='M0 0l8 8M64 0l-8 8M0 64l8-8M64 64l-8-8' /%3E%3C/svg%3E"),radial-gradient(120% 60% at 100% 0,rgba(14,143,134,.1),transparent 60%),radial-gradient(100% 50% at 0 100%,rgba(185,133,42,.1),transparent 60%)!important}
 html[data-iran] .tgbar h1{background:linear-gradient(90deg,#e3b04b,#2fd0c0)!important;-webkit-background-clip:text!important;background-clip:text!important}
-html[data-iran] .tgbar h1::after{content:"";display:inline-block;width:22px;height:22px;margin-inline-start:6px;vertical-align:-4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e3b04b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2.5c-5 .5-8.500 4.500-8.500 9.500 0 5 3.500 8.500 8 8.500 4 0 6.500-3 6.500-6 0-3-2.500-4.500-4.500-4-1.500.4-2.500-.8-2-2.200.5-1.500 1-3.500.5-5.800z'/%3E%3Ccircle cx='11.500' cy='14.500' r='1.700'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-iran] .tgbar h1::after{content:"";display:inline-block;width:22px;height:22px;margin-inline-start:6px;vertical-align:-4px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 90 60%22%3E%3Crect width=%2290%22 height=%2220%22 fill=%22%23239f40%22/%3E%3Crect y=%2220%22 width=%2290%22 height=%2220%22 fill=%22%23fff%22/%3E%3Crect y=%2240%22 width=%2290%22 height=%2220%22 fill=%22%23da0000%22/%3E%3Cg transform=%22translate(18 5) scale(.3)%22%3E%3Cg id=%22ls%22 fill=%22%23e0a526%22 stroke=%22%238a5a00%22 stroke-width=%222.4%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22translate(94 80)%22%3E%3Cg id=%22rays%22%3E%3Cpath d=%22M0-50 L5-36 L-5-36Z%22/%3E%3C/g%3E%3Cuse href=%22%23rays%22 transform=%22rotate(22.5)%22/%3E%3Cuse href=%22%23rays%22 transform=%22rotate(45)%22/%3E%3Cuse href=%22%23rays%22 transform=%22rotate(67.5)%22/%3E%3Cuse href=%22%23rays%22 transform=%22rotate(90)%22/%3E%3Cuse href=%22%23rays%22 transform=%22rotate(112.5)%22/%3E%3Cuse href=%22%23rays%22 transform=%22rotate(135)%22/%3E%3Cuse href=%22%23rays%22 transform=%22rotate(157.5)%22/%3E%3Cuse href=%22%23rays%22 transform=%22rotate(180)%22/%3E%3Cuse href=%22%23rays%22 transform=%22rotate(202.5)%22/%3E%3Cuse href=%22%23rays%22 transform=%22rotate(225)%22/%3E%3Cuse href=%22%23rays%22 transform=%22rotate(247.5)%22/%3E%3Cuse href=%22%23rays%22 transform=%22rotate(270)%22/%3E%3Cuse href=%22%23rays%22 transform=%22rotate(292.5)%22/%3E%3Cuse href=%22%23rays%22 transform=%22rotate(315)%22/%3E%3Cuse href=%22%23rays%22 transform=%22rotate(337.5)%22/%3E%3Ccircle r=%2234%22 fill=%22%23f2c040%22/%3E%3Ccircle r=%2226%22 fill=%22none%22 stroke-width=%22.8%22/%3E%3Cpath d=%22M-8-10 q4-3 8 0 M-10-4 q2-2 4 0 M4-4 q2-2 4 0 M-3 4 l3 2 l3-2 M-9 14 q9 6 18 0%22 fill=%22none%22 stroke-width=%221.2%22/%3E%3C/g%3E%3Cg transform=%22translate(0 6)%22%3E%3Cpath d=%22M36 128 C14 120 10 96 22 84 C26 80 30 84 26 90 C20 100 26 114 40 120Z%22/%3E%3Ccircle cx=%2224%22 cy=%2282%22 r=%226%22/%3E%3Cpath d=%22M40 112 C44 96 70 92 96 96 C120 98 136 104 140 120 L142 150 L130 150 L124 128 L104 130 L100 150 L88 150 L86 132 L64 134 L60 150 L46 150 L48 130Z%22/%3E%3Cpath d=%22M132 102 C146 92 154 80 156 68 L166 70 C164 86 154 104 142 116Z%22/%3E%3Cpath d=%22M160 70 L158 18 L164 8 L170 18 L168 70Z%22 fill=%22%23e8e8e8%22 stroke=%22%23555%22/%3E%3Crect x=%22152%22 y=%2268%22 width=%2224%22 height=%225%22 rx=%222%22 fill=%22%238a5a00%22/%3E%3Crect x=%22160%22 y=%2273%22 width=%228%22 height=%2214%22 rx=%223%22 fill=%22%236a3a00%22/%3E%3Cg fill=%22%23c98a12%22%3E%3Ccircle cx=%22128%22 cy=%2292%22 r=%2216%22/%3E%3Ccircle cx=%22140%22 cy=%22100%22 r=%2213%22/%3E%3Ccircle cx=%22120%22 cy=%22104%22 r=%2213%22/%3E%3Ccircle cx=%22136%22 cy=%2284%22 r=%2211%22/%3E%3Ccircle cx=%22122%22 cy=%2282%22 r=%2210%22/%3E%3C/g%3E%3Ccircle cx=%22132%22 cy=%2294%22 r=%2212%22 fill=%22%23e0a526%22/%3E%3Cpath d=%22M138 90 q6-3 10 1 q2 5-3 8 q-6 2-10-1Z%22/%3E%3Ccircle cx=%22136%22 cy=%2290%22 r=%221.3%22 fill=%22%233a2000%22 stroke=%22none%22/%3E%3Cpath d=%22M128 80 l4-8 l4 8Z%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 html[data-iran] #list .row{border:1px solid color-mix(in oklab,var(--gold,#e3b04b) 28%,transparent)!important;background-image:linear-gradient(90deg,color-mix(in oklab,var(--gold,#e3b04b) 7%,transparent),transparent 40%)!important}
 html[data-iran] .av{box-shadow:0 0 0 2px color-mix(in oklab,var(--gold,#e3b04b) 70%,transparent)!important}
 html[data-iran] .av:has(>img){box-shadow:0 0 0 2px color-mix(in oklab,var(--gold,#e3b04b) 70%,transparent)!important}
@@ -1927,6 +1928,25 @@ html[data-iran] .iranbtn small{line-height:2.4!important;padding-top:4px!importa
 html[data-iran] .iranbtn{padding-block:16px!important}
 
 .iranbtn[hidden]{display:none!important}
+
+/* v2.84: home wallpaper, Iran wallpapers keep working, preset thumbs */
+html[data-wallh][data-wallh][data-wallh] #side,html[data-wallh][data-wallh][data-wallh] #list{background:linear-gradient(color-mix(in srgb,var(--bg) 84%,transparent) 0,color-mix(in srgb,var(--bg) 70%,transparent) 22%,color-mix(in srgb,var(--bg) 38%,transparent) 100%),var(--wallh) center/cover no-repeat!important}
+html[data-iran][data-wall][data-wall][data-wall] #msgs{background:linear-gradient(color-mix(in srgb,var(--bg) 30%,transparent),color-mix(in srgb,var(--bg) 42%,transparent)),var(--wall) center/cover no-repeat!important;background-color:var(--bg)!important}
+.walls button{position:relative;overflow:hidden}.walls .wl{position:absolute;inset-inline:0;bottom:0;font-size:10px;line-height:1.5;padding:1px 2px;background:rgba(0,0,0,.55);color:#fff}
+.walls button[data-wall^="url"],.walls button[data-wallh^="url"]{width:76px;height:76px}
+
+/* v2.84: big text must not break voice/media bubbles */
+html[data-k-zm] #msgs>.m:has(.vp,video,img,.song,.poll){max-width:calc(94% / var(--zm))!important}
+html[data-k-zm] .vp{min-width:0!important;max-width:100%;flex-wrap:wrap}
+html[data-k-zm] .vp .wave{min-width:0!important;flex:1 1 70px}
+html[data-k-zm] .vp .vpb{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
+html[data-k-zm] .vp .wave{overflow:hidden;gap:1px!important}html[data-k-zm] .vp .wave i{min-width:0!important}
+html[data-k-zm] .m .body,html[data-k-zm] .m .meta{min-width:0;overflow-wrap:anywhere}
+html[data-k-zm] .m img,html[data-k-zm] .m video{max-width:100%;height:auto}
+
+/* v2.84: story media keeps its aspect ratio on wide screens */
+.svm{position:absolute;contain:size}
+.svm img,.svm video{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:contain!important}
 </style>
 </head>
 <body>
@@ -2008,7 +2028,7 @@ html[data-iran] .iranbtn{padding-block:16px!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۸۳" title="نسخه ۲٫۸۳">۲.۸۳</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۸۴" title="نسخه ۲٫۸۴">۲.۸۴</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2340,6 +2360,9 @@ const WALLS = [
   ['linear-gradient(160deg,#1b2b3a,#22394a)', 'شب'],
   ['linear-gradient(160deg,#2b2140,#40304f)', 'بنفش']
 ];
+const IR_WALLS = [['isfahan', 'اصفهان'], ['damavand', 'دماوند'], ['tehran', 'تهران'], ['shiraz', 'شیراز'], ['siosepol', 'سی‌وسه‌پل'], ['pahlavi', 'پرچم شیر و خورشید'], ['faravahar', 'فروهر'], ['persepolis', 'تخت جمشید']].map(([f, t]) => ['url("bg/' + f + '.svg")', t]);
+const irWalls = key => (ui.iran && LANG !== 'en') ? IR_WALLS.map(([v, t]) => `<button type="button" data-${key}="${esc(v)}" style="background:${esc(v)} center/cover" class="${(ui[key === 'wall' ? 'wall' : 'wallH'] || '') === v ? 'on' : ''}"><span class="wl">${t}</span></button>`).join('') : '';
+const wallRatio = el => { const r = el && el.getBoundingClientRect(); let w = r && r.width > 80 ? r.width : innerWidth, h = r && r.height > 80 ? r.height : innerHeight; return Math.min(1.9, Math.max(.45, w / h)); };
 const ACCENTS = ['#2f8fe6', '#1f8a86', '#8e5bd6', '#d6567a', '#e07a2d', '#3a9d4b', '#566573'];
 function saveUi() { SAFE(() => localStorage.setItem('kaftarUi', JSON.stringify(ui))); applyUi(); }
 function syncBars() {
@@ -2416,7 +2439,7 @@ function applyCustom() {
 }
 const IR_V = [['الا یا ایها الساقی ادر کأسا و ناولها','که عشق آسان نمود اول ولی افتاد مشکل‌ها','حافظ'],['بنی‌آدم اعضای یکدیگرند','که در آفرینش ز یک گوهرند','سعدی'],['توانا بود هر که دانا بود','ز دانش دل پیر برنا بود','فردوسی'],['دوش دیدم که ملایک در میخانه زدند','گل آدم بسرشتند و به پیمانه زدند','حافظ'],['بشنو از نی چون حکایت می‌کند','از جدایی‌ها شکایت می‌کند','مولوی']];
 function irLogos() { SAFE(() => document.querySelectorAll('svg use').forEach(u => { const h = u.getAttribute('href'); if (u.parentNode && u.parentNode.nodeName === 'symbol') return; if ((ui.iran && LANG !== 'en') && h === '#pigeon') u.setAttribute('href', '#pigeonIr'); else if (!ui.iran && h === '#pigeonIr') u.setAttribute('href', '#pigeon'); })); }
-const IR_FLAG = '<svg class="irflag" viewBox="0 0 90 60" aria-hidden="true"><rect width="90" height="20" fill="#239f40"/><rect y="20" width="90" height="20" fill="#fff"/><rect y="40" width="90" height="20" fill="#da0000"/><g transform="translate(45 30)"><g stroke="#e3a21d" stroke-width="1.6" stroke-linecap="round">' + Array.from({ length: 16 }, (_, i) => `<line x1="0" y1="-8.5" x2="0" y2="-12.5" transform="rotate(${i * 22.5})"/>`).join('') + '</g><circle r="7" fill="#e3a21d"/><circle r="4.2" fill="#f3c24a"/></g></svg>';
+const IR_FLAG = '<svg class="irflag" viewBox="0 0 90 60" aria-hidden="true"><rect width="90" height="20" fill="#239f40"/><rect y="20" width="90" height="20" fill="#fff"/><rect y="40" width="90" height="20" fill="#da0000"/><g transform="translate(18 5) scale(.3)"><g id="ls" fill="#e0a526" stroke="#8a5a00" stroke-width="2.4" stroke-linejoin="round"><g transform="translate(94 80)"><g id="rays"><path d="M0-50 L5-36 L-5-36Z"/></g><use href="#rays" transform="rotate(22.5)"/><use href="#rays" transform="rotate(45)"/><use href="#rays" transform="rotate(67.5)"/><use href="#rays" transform="rotate(90)"/><use href="#rays" transform="rotate(112.5)"/><use href="#rays" transform="rotate(135)"/><use href="#rays" transform="rotate(157.5)"/><use href="#rays" transform="rotate(180)"/><use href="#rays" transform="rotate(202.5)"/><use href="#rays" transform="rotate(225)"/><use href="#rays" transform="rotate(247.5)"/><use href="#rays" transform="rotate(270)"/><use href="#rays" transform="rotate(292.5)"/><use href="#rays" transform="rotate(315)"/><use href="#rays" transform="rotate(337.5)"/><circle r="34" fill="#f2c040"/><circle r="26" fill="none" stroke-width=".8"/><path d="M-8-10 q4-3 8 0 M-10-4 q2-2 4 0 M4-4 q2-2 4 0 M-3 4 l3 2 l3-2 M-9 14 q9 6 18 0" fill="none" stroke-width="1.2"/></g><g transform="translate(0 6)"><path d="M36 128 C14 120 10 96 22 84 C26 80 30 84 26 90 C20 100 26 114 40 120Z"/><circle cx="24" cy="82" r="6"/><path d="M40 112 C44 96 70 92 96 96 C120 98 136 104 140 120 L142 150 L130 150 L124 128 L104 130 L100 150 L88 150 L86 132 L64 134 L60 150 L46 150 L48 130Z"/><path d="M132 102 C146 92 154 80 156 68 L166 70 C164 86 154 104 142 116Z"/><path d="M160 70 L158 18 L164 8 L170 18 L168 70Z" fill="#e8e8e8" stroke="#555"/><rect x="152" y="68" width="24" height="5" rx="2" fill="#8a5a00"/><rect x="160" y="73" width="8" height="14" rx="3" fill="#6a3a00"/><g fill="#c98a12"><circle cx="128" cy="92" r="16"/><circle cx="140" cy="100" r="13"/><circle cx="120" cy="104" r="13"/><circle cx="136" cy="84" r="11"/><circle cx="122" cy="82" r="10"/></g><circle cx="132" cy="94" r="12" fill="#e0a526"/><path d="M138 90 q6-3 10 1 q2 5-3 8 q-6 2-10-1Z"/><circle cx="136" cy="90" r="1.3" fill="#3a2000" stroke="none"/><path d="M128 80 l4-8 l4 8Z"/></g></g></g></svg>';
 function irVerse() { const v = IR_V[Math.floor(Math.random() * IR_V.length)]; return `<div class="irv"><span class="irorn"></span>${IR_FLAG}<span class="irfrieze"></span><div>${v[0]}</div><div>${v[1]}</div><small>— ${v[2]}</small></div>`; }
 function applyUi() {
   const r = document.documentElement; SAFE(applyEls);
@@ -2435,6 +2458,8 @@ function applyUi() {
   syncBars();
   const w = ui.wall;
   if (w) r.dataset.wall = '1'; else delete r.dataset.wall;
+  const wh = ui.wallH;
+  if (wh) { r.dataset.wallh = '1'; r.style.setProperty('--wallh', wh.startsWith('data:') ? 'url("' + wh + '")' : wh); } else { delete r.dataset.wallh; r.style.removeProperty('--wallh'); }
   if (w) { const dm = ui.t && ui.t.dim ? ui.t.dim / 100 : 0; let wv = w.startsWith('data:') ? 'url("' + w + '")' : w; if (dm) wv = 'linear-gradient(rgba(0,0,0,' + dm + '),rgba(0,0,0,' + dm + ')),' + wv; r.style.setProperty('--wall', wv); r.style.setProperty('--wallsize', 'cover'); } else { r.style.removeProperty('--wall'); r.style.removeProperty('--wallsize'); }
 }
 async function loadSettings() {
@@ -2462,20 +2487,21 @@ async function cropImage(file, size, square) {
     return await new Promise(res => cv.toBlob(res, 'image/jpeg', .85));
   } finally { URL.revokeObjectURL(url); }
 }
-function pickCrop(file) {
+function pickCrop(file, o = {}) {
+  const RT = o.ratio || 1, ROUND = o.round !== false;
   return new Promise(resolve => {
     const url = URL.createObjectURL(file), img = new Image();
     const done = v => { URL.revokeObjectURL(url); const o = $('#cropOv'); if (o) o.remove(); resolve(v); };
     img.onerror = () => { toast('عکس باز نشد'); done(null); };
     img.onload = () => {
       const ov = document.createElement('div'); ov.id = 'cropOv';
-      ov.innerHTML = `<div class="cph"><b>بخش دلخواه عکس را انتخاب کنید</b><small>با انگشت جابه‌جا کنید و با دو انگشت یا نوار پایین بزرگ و کوچک کنید</small></div><div class="cst" id="cSt"><img id="cImg" alt="" draggable="false"><i class="cmk"></i></div><div class="czm"><button type="button" id="cMi" aria-label="کوچک‌تر">−</button><input type="range" id="cR" min="0" max="100" value="0"><button type="button" id="cPl" aria-label="بزرگ‌تر">+</button></div><div class="cbt"><button type="button" id="cNo">انصراف</button><button type="button" id="cOk" class="pri">تأیید</button></div>`;
+      ov.innerHTML = `<div class="cph"><b>${o.title || 'بخش دلخواه عکس را انتخاب کنید'}</b><small>با انگشت جابه‌جا کنید و با دو انگشت یا نوار پایین بزرگ و کوچک کنید</small></div><div class="cst" id="cSt" style="--cr:${RT}"><img id="cImg" alt="" draggable="false"><i class="cmk${ROUND ? '' : ' sq'}"></i></div><div class="czm"><button type="button" id="cMi" aria-label="کوچک‌تر">−</button><input type="range" id="cR" min="0" max="100" value="0"><button type="button" id="cPl" aria-label="بزرگ‌تر">+</button></div><div class="cbt"><button type="button" id="cNo">انصراف</button><button type="button" id="cOk" class="pri">تأیید</button></div>`;
       document.body.appendChild(ov);
       const st = $('#cSt'), im = $('#cImg'); im.src = url;
-      const S = st.getBoundingClientRect().width, iw = img.naturalWidth, ih = img.naturalHeight;
-      const min = S / Math.min(iw, ih), max = min * 5;
-      let sc = min, tx = (S - iw * sc) / 2, ty = (S - ih * sc) / 2;
-      const clamp = () => { tx = Math.min(0, Math.max(S - iw * sc, tx)); ty = Math.min(0, Math.max(S - ih * sc, ty)); };
+      const SR = st.getBoundingClientRect(), S = SR.width, SH = SR.height, iw = img.naturalWidth, ih = img.naturalHeight;
+      const min = Math.max(S / iw, SH / ih), max = min * 5;
+      let sc = min, tx = (S - iw * sc) / 2, ty = (SH - ih * sc) / 2;
+      const clamp = () => { tx = Math.min(0, Math.max(S - iw * sc, tx)); ty = Math.min(0, Math.max(SH - ih * sc, ty)); };
       const R = $('#cR');
       const apply = () => { clamp(); im.style.width = iw * sc + 'px'; im.style.height = ih * sc + 'px'; im.style.transform = `translate(${tx}px,${ty}px)`; R.value = Math.round((sc - min) / (max - min) * 100); };
       const zoomAt = (ns, cx, cy) => { ns = Math.min(max, Math.max(min, ns)); const k = ns / sc; tx = cx - (cx - tx) * k; ty = cy - (cy - ty) * k; sc = ns; apply(); };
@@ -2489,13 +2515,13 @@ function pickCrop(file) {
       const up = e => { pts.delete(e.pointerId); d0 = 0; };
       st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
       st.addEventListener('wheel', e => { e.preventDefault(); const r = st.getBoundingClientRect(); zoomAt(sc * (e.deltaY < 0 ? 1.1 : 1 / 1.1), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
-      R.oninput = () => zoomAt(min + (max - min) * R.value / 100, S / 2, S / 2);
-      $('#cPl').onclick = () => zoomAt(sc * 1.2, S / 2, S / 2); $('#cMi').onclick = () => zoomAt(sc / 1.2, S / 2, S / 2);
+      R.oninput = () => zoomAt(min + (max - min) * R.value / 100, S / 2, SH / 2);
+      $('#cPl').onclick = () => zoomAt(sc * 1.2, S / 2, SH / 2); $('#cMi').onclick = () => zoomAt(sc / 1.2, S / 2, SH / 2);
       $('#cNo').onclick = () => done(null);
       $('#cOk').onclick = () => {
-        const cv = document.createElement('canvas'); cv.width = cv.height = 480;
-        cv.getContext('2d').drawImage(img, -tx / sc, -ty / sc, S / sc, S / sc, 0, 0, 480, 480);
-        cv.toBlob(b => done(b), 'image/jpeg', .88);
+        const cv = document.createElement('canvas'); const OW = o.out || 480; cv.width = OW; cv.height = Math.round(OW / RT);
+        cv.getContext('2d').drawImage(img, -tx / sc, -ty / sc, S / sc, SH / sc, 0, 0, cv.width, cv.height);
+        cv.toBlob(b => done(b), 'image/jpeg', o.q || .88);
       };
       apply();
     };
@@ -2797,7 +2823,10 @@ function openSettings() {
       <label class="f">اندازه متن: <span id="fsv">${ui.font || 15}</span><input type="range" id="fs" min="13" max="20" value="${ui.font || 15}"></label>
     </div>
     <div class="sec"><b>پس‌زمینه چت</b>
-      <div class="walls">${WALLS.map(([v, t]) => `<button type="button" data-wall="${esc(v)}" style="${v ? 'background:' + v : ''}" class="${(ui.wall || '') === v ? 'on' : ''}">${t}</button>`).join('')}<label class="up">عکس من<input type="file" id="wallF" accept="image/*" hidden></label></div>
+      <div class="walls">${WALLS.map(([v, t]) => `<button type="button" data-wall="${esc(v)}" style="${v ? 'background:' + v : ''}" class="${(ui.wall || '') === v ? 'on' : ''}">${t}</button>`).join('')}${irWalls('wall')}<label class="up">عکس من<input type="file" id="wallF" accept="image/*" hidden></label></div>
+    </div>
+    <div class="sec"><b>پس‌زمینه صفحه‌ی اصلی (لیست گفتگوها)</b>
+      <div class="walls"><button type="button" data-wallh="" class="${ui.wallH ? '' : 'on'}">ساده</button>${irWalls('wallh')}<label class="up">عکس من<input type="file" id="wallHF" accept="image/*" hidden></label></div>
     </div>
     <div class="sec"><b>اعلان‌ها</b>
       ${sw('sSound', 'صدای پیام تازه', ui.sound !== false)}
@@ -2811,7 +2840,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۸۳)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۸۴)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2833,10 +2862,11 @@ function openSettings() {
   </div>`);
   const c = $('#setc');
   c.onclick = async e => {
-    const t = e.target.closest('[data-th],[data-ac],[data-wall],[data-iran]'); if (!t) return;
+    const t = e.target.closest('[data-th],[data-ac],[data-wall],[data-wallh],[data-iran]'); if (!t) return;
     if (t.dataset.iran) { ui.iran = !ui.iran; saveUi(); t.classList.toggle('on', !!ui.iran); toast(ui.iran ? 'حالت ایران فعال شد' : 'حالت ایران خاموش شد'); return; }
     if (t.dataset.th) { await saveSettings({ theme: t.dataset.th }); c.querySelectorAll('[data-th]').forEach(b => b.classList.toggle('on', b === t)); }
     if (t.dataset.ac) { ui.accent = t.dataset.ac === ACCENTS[0] ? '' : t.dataset.ac; saveUi(); c.querySelectorAll('[data-ac]').forEach(b => b.classList.toggle('on', b === t)); }
+    if (t.dataset.wallh !== undefined) { ui.wallH = t.dataset.wallh; saveUi(); c.querySelectorAll('[data-wallh]').forEach(b => b.classList.toggle('on', b === t)); }
     if (t.dataset.wall !== undefined) { ui.wall = t.dataset.wall; saveUi(); c.querySelectorAll('[data-wall]').forEach(b => b.classList.toggle('on', b === t)); }
   };
   $('#lgSeg').onclick = e => { const b = e.target.closest('[data-lg]'); if (!b || b.dataset.lg === LANG) return; SAFE(() => localStorage.setItem('kaftar_lang', b.dataset.lg)); location.reload(); };
@@ -2845,8 +2875,15 @@ function openSettings() {
   $('#fs').oninput = e => { ui.font = +e.target.value; $('#fsv').textContent = ui.font; saveUi(); };
   $('#wallF').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
-    const blob = await cropImage(f, 1280, false);
+    const rt = wallRatio($('#msgs') || ($('#main') && innerWidth >= 900 ? $('#main') : null));
+    const blob = await pickCrop(f, { ratio: rt, round: false, out: rt >= 1 ? 1400 : Math.round(1400 * rt), q: .8, title: 'بخش دلخواه عکس را برای پس‌زمینه‌ی پیام‌ها انتخاب کنید' }); if (!blob) return;
     const r = new FileReader(); r.onload = () => { ui.wall = r.result; saveUi(); toast('پس‌زمینه عوض شد'); }; r.readAsDataURL(blob);
+  };
+  $('#wallHF').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rt = wallRatio($('#side'));
+    const blob = await pickCrop(f, { ratio: rt, round: false, out: rt >= 1 ? 1400 : Math.round(1400 * rt), q: .8, title: 'بخش دلخواه عکس را برای صفحه‌ی اصلی انتخاب کنید' }); if (!blob) return;
+    const r = new FileReader(); r.onload = () => { ui.wallH = r.result; saveUi(); toast('پس‌زمینه‌ی صفحه‌ی اصلی عوض شد'); }; r.readAsDataURL(blob);
   };
   $('#sGuide').onclick = () => showGuide(true);
   $('#sSound').onchange = e => { ui.sound = e.target.checked; saveUi(); };
