@@ -2044,6 +2044,52 @@ html[data-glass] .nsh #nsQ::placeholder{color:#fff!important;opacity:.85!importa
 html[data-glass] .nsh #nsQ,html[data-glass] .nsh .nsr b{color:#fff!important}
 html[data-glass] .nsh .nsr small{color:rgba(255,255,255,.8)!important}
 html[data-glass] #modal .card.nsh{background-color:rgba(0,10,25,.28)!important}
+
+/* v2.89 mini-app */
+#gm{position:fixed;inset:0;z-index:44;display:flex;flex-direction:column;background:var(--bg);overflow:auto}#gm[hidden]{display:none}
+html[data-glass][data-glass][data-glass] #gm{background:var(--glbg) center/cover no-repeat!important}
+html[data-wallh]:not([data-glass]) #gm{background:linear-gradient(color-mix(in srgb,var(--bg) 78%,transparent),color-mix(in srgb,var(--bg) 78%,transparent)),var(--wallh) center/cover no-repeat}
+#gm .mkh{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px}#gm .mkh b{font-size:18px;flex:1;color:var(--ink)}
+#gm .mkh button{width:38px;height:38px;border-radius:50%;background:var(--panel-2);color:var(--ink);display:grid;place-items:center;font-size:18px}
+.gmsc{font-weight:800;color:var(--accent);font-size:16px}
+.gmme{display:flex;gap:14px;align-items:center;margin:6px 14px 10px;padding:14px;border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 38%,var(--panel)),var(--panel));border:1px solid var(--line)}
+.gmlv{width:74px;height:74px;border-radius:50%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:conic-gradient(from 200deg,#ffd166,#ef476f,#7b61ff,#2fd1c0,#ffd166);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.gmlv b{font-size:28px;line-height:1;text-shadow:0 2px 4px rgba(0,0,0,.4);font-family:system-ui,sans-serif}.gmlv small{font-size:11px;opacity:.95}
+.gminf{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}.gmtt{font-weight:800;font-size:17px;color:var(--ink)}.gminf small{color:var(--ink-2);font-size:12px}
+.gmbar{height:10px;border-radius:6px;background:rgba(127,127,127,.3);overflow:hidden}.gmbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#2fd1c0,#ffd166);transition:width .5s}
+.gmtabs,.gmseg{display:flex;gap:6px;margin:0 14px 10px;padding:4px;border-radius:20px;background:var(--panel-2)}
+.gmtabs button,.gmseg button{flex:1;padding:10px 6px;border-radius:16px;color:var(--ink);font-weight:700;font-size:13px}.gmtabs button.on,.gmseg button.on{background:var(--accent);color:#fff}
+.gmbody{padding:0 14px 30px}.gmgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gmtile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 10px;border-radius:24px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-align:center}
+.gmtile:active{transform:scale(.96)}.gme{font-size:44px;line-height:1}.gmtile b{font-size:16px}.gmtile small{color:var(--ink-2);font-size:12px}
+.gmpod{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:8px 0 14px}
+.gmpod .pd{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:22px;background:var(--panel);border:1px solid var(--line);text-align:center;min-width:0}
+.gmpod .p1{padding-top:22px;padding-bottom:22px;background:linear-gradient(180deg,rgba(255,209,102,.4),var(--panel))}.gmpod .medal{font-size:26px}
+.gmpod b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}.gmpod small{font-size:11px;color:var(--ink-2)}
+.gmrows{display:flex;flex-direction:column;gap:8px}.gmrow{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:20px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.gmrow.me{outline:2px solid var(--accent)}.gmrow i{font-style:normal;width:22px;text-align:center;font-weight:800;color:var(--ink-2)}
+.gmrow span{flex:1;display:flex;flex-direction:column;min-width:0}.gmrow b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gmrow small{font-size:11px;color:var(--ink-2)}.gmrow em{font-style:normal;font-size:12px;font-weight:700;color:var(--accent)}
+.gmplay{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 14px;gap:10px;touch-action:none}
+.gmhint{color:var(--ink-2);font-size:13px;margin:0}
+.gmmem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:380px}
+.gmmem button{aspect-ratio:1;border-radius:18px;background:var(--panel-2);border:1px solid var(--line);font-size:0;display:grid;place-items:center;transition:transform .25s}
+.gmmem button span{font-size:0}.gmmem button.up,.gmmem button.ok{background:var(--accent);transform:rotateY(180deg)}.gmmem button.up span,.gmmem button.ok span{font-size:30px;transform:rotateY(180deg)}.gmmem button.ok{opacity:.65}
+.gm48{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:360px;padding:10px;border-radius:22px;background:var(--panel-2);touch-action:none}
+.gm48 i{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:22px;background:rgba(127,127,127,.2);color:#222;font-family:system-ui,sans-serif}
+.gm48 .v2{background:#eee4da}.gm48 .v4{background:#ede0c8}.gm48 .v8{background:#f2b179;color:#fff}.gm48 .v16{background:#f59563;color:#fff}.gm48 .v32{background:#f67c5f;color:#fff}.gm48 .v64{background:#f65e3b;color:#fff}.gm48 .v128,.gm48 .v256,.gm48 .v512{background:#edcf72;color:#fff;font-size:19px}.gm48 .v1024,.gm48 .v2048{background:#2fd1c0;color:#fff;font-size:16px}
+.gmend{padding:10px 18px;border-radius:16px;background:var(--panel-2);color:var(--ink);font-weight:700}
+.gmcv{width:100%;max-width:340px;aspect-ratio:1;border-radius:20px;border:2px solid var(--accent);touch-action:none}
+.gmtap{position:relative;width:100%;max-width:380px;height:55vh;border-radius:24px;background:var(--panel-2);overflow:hidden;touch-action:manipulation}
+.gmt{position:absolute;font-size:38px;line-height:1;background:none;animation:gmpop .2s ease-out}@keyframes gmpop{from{transform:scale(.3)}to{transform:scale(1)}}
+.gmres{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);z-index:3}.gmres[hidden]{display:none}
+.gmbox{width:min(320px,86vw);padding:22px;border-radius:28px;background:var(--panel);text-align:center;color:var(--ink);border:1px solid var(--line)}
+.gmbox h3{margin:0 0 6px}.gmbig{font-size:54px;font-weight:800;color:var(--accent);line-height:1.2;font-family:system-ui,sans-serif}.gmbtns{display:flex;gap:8px;margin-top:10px}
+.gmbtns button{flex:1;padding:12px;border-radius:16px;background:var(--panel-2);color:var(--ink);font-weight:700}.gmbtns #gmAgain{background:var(--accent);color:#fff}
+@media(max-width:430px){#tgNav button .nl{font-size:10px!important}}
+.gmrow .av,.gmpod .av{flex:none!important;width:42px!important;height:42px!important;min-width:42px}
+.gmlv{gap:3px}.gmlv small{line-height:1!important;font-size:11px!important;margin:0!important;padding:0!important}.gmlv b{line-height:1!important;margin:0!important}
+.gmhint{color:var(--ink)!important;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.gmrow small,.gmpod small,.gminf small{line-height:1.5!important}
 </style>
 </head>
 <body>
@@ -2125,7 +2171,7 @@ html[data-glass] #modal .card.nsh{background-color:rgba(0,10,25,.28)!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۸۹" title="نسخه ۲٫۸۹">۲.۸۹</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۲٫۸۹" title="نسخه ۲٫۸۹">۲.۸۹</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۹۰" title="نسخه ۲٫۹۰">۲.۹۰</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۲٫۹۰" title="نسخه ۲٫۹۰">۲.۹۰</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2186,7 +2232,7 @@ html[data-glass] #modal .card.nsh{background-color:rgba(0,10,25,.28)!important}
 <div id="ctx" hidden></div>
 <div id="modal" hidden></div>
 <div id="room" hidden></div>
-<div id="mkt" hidden></div><div id="cal" hidden></div>
+<div id="mkt" hidden></div><div id="cal" hidden></div><div id="gm" hidden></div>
 <div id="aiw" hidden></div>
 <div id="roomMini" hidden></div>
 <div id="toast"></div>
@@ -2940,7 +2986,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۸۹)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۹۰)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3278,6 +3324,127 @@ $('#nvSet').onclick = () => $('#setBtn').click();
 $('#nvMkt').onclick = () => openFx();
 $('#nvAi').onclick = () => openAi();
 $('#nvMe').onclick = openMePage;
+/* ===== مینی‌اپ: بازی‌ها + لول ===== */
+const GM = { stats: null, t0: 0, cur: null, tim: null, board: null };
+const gmLv = xp => { const L = Math.floor(Math.sqrt(Math.max(0, xp) / 40)) + 1, a = 40 * (L - 1) * (L - 1), b = 40 * L * L; return { L, p: Math.min(1, (xp - a) / (b - a)), a, b }; };
+const gmTitle = L => L >= 20 ? 'سیمرغ' : L >= 15 ? 'شاهین' : L >= 10 ? 'کفتر طلایی' : L >= 6 ? 'کفتر چابک' : L >= 3 ? 'کفتر نوپا' : 'جوجه کفتر';
+const gmDur = s => { s = Math.floor(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + ' ساعت و ' + m + ' دقیقه' : m ? m + ' دقیقه و ' + (s % 60) + ' ثانیه' : s + ' ثانیه'; };
+const GM_LIST = [['memory', '🧠', 'حافظه', 'جفت‌های یکسان را پیدا کن'], ['g2048', '🔢', '۲۰۴۸', 'عددها را ادغام کن'], ['snake', '🐍', 'مار', 'غذا بخور و بزرگ شو'], ['tap', '🕊️', 'شکار کفتر', '۳۰ ثانیه، به کفترها بزن']];
+async function gmLoad() {
+  try { const { data } = await sb.rpc('game_board'); GM.board = data || []; GM.stats = (GM.board.find(x => x.id === me.id)) || { xp: 0, play_seconds: 0, games: 0 }; } catch (_) { GM.board = GM.board || []; GM.stats = GM.stats || { xp: 0, play_seconds: 0, games: 0 }; }
+}
+async function gmReport(game, score, fin) {
+  const secs = Math.round((Date.now() - GM.t0) / 1000); GM.t0 = Date.now();
+  if (!fin && secs < 4) return null;
+  try {
+    const { data } = await sb.rpc('game_report', { p_game: game, p_score: Math.max(0, Math.round(score || 0)), p_seconds: secs, p_finished: !!fin });
+    if (data && GM.stats) { GM.stats.xp = data.xp; GM.stats.play_seconds = data.play_seconds; GM.stats.games = data.games; }
+    return data;
+  } catch (_) { return null; }
+}
+function closeGm() { gmStop(); const el = $('#gm'); if (el) { el.hidden = true; el.innerHTML = ''; } }
+function gmStop() { clearInterval(GM.tim); GM.tim = null; if (GM.kd) { document.removeEventListener('keydown', GM.kd); GM.kd = null; } }
+function gmCard() {
+  const s = GM.stats || { xp: 0, play_seconds: 0, games: 0 }, l = gmLv(s.xp);
+  return `<div class="gmme"><div class="gmlv"><b>${l.L}</b><small>لول</small></div><div class="gminf"><div class="gmtt">${gmTitle(l.L)}</div><div class="gmbar"><i style="width:${Math.round(l.p * 100)}%"></i></div><small>${Math.round(s.xp - l.a)} / ${l.b - l.a} امتیاز تا لول بعدی</small><small>⏱ ${gmDur(s.play_seconds)} · 🎮 ${s.games} بازی</small></div></div>`;
+}
+function openGames(tab) {
+  const el = $('#gm'); el.hidden = false; gmStop(); tab = tab || 'games';
+  const draw = () => {
+    el.innerHTML = `<div class="mkh"><button type="button" id="gmBack" aria-label="بازگشت">→</button><b>🎮 مینی‌اپ</b></div>${gmCard()}<div class="gmtabs"><button type="button" data-t="games" class="${tab === 'games' ? 'on' : ''}">بازی‌ها</button><button type="button" data-t="lv" class="${tab === 'lv' ? 'on' : ''}">🏆 لول‌ها</button></div><div class="gmbody" id="gmBody"></div>`;
+    $('#gmBack').onclick = closeGm;
+    el.querySelectorAll('.gmtabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
+    const body = $('#gmBody');
+    if (tab === 'games') {
+      body.innerHTML = '<div class="gmgrid">' + GM_LIST.map(g => `<button type="button" class="gmtile" data-g="${g[0]}"><span class="gme">${g[1]}</span><b>${g[2]}</b><small>${g[3]}</small>${GM.stats && GM.stats.best && GM.stats.best[g[0]] ? '' : ''}</button>`).join('') + '</div>';
+      body.querySelectorAll('.gmtile').forEach(b => b.onclick = () => gmPlay(b.dataset.g));
+    } else gmBoard(body);
+  };
+  draw(); gmLoad().then(() => { if (!el.hidden && !$('#gmPlay')) draw(); });
+}
+function gmBoard(body) {
+  let k = GM.bk || 'lv';
+  const draw = () => {
+    GM.bk = k; const rows = (GM.board || []).slice();
+    const key = { lv: r => -r.xp, tm: r => -r.play_seconds, old: r => +new Date(r.joined) }[k];
+    rows.sort((a, b) => key(a) - key(b));
+    const val = r => k === 'lv' ? `لول ${gmLv(r.xp).L}` : k === 'tm' ? gmDur(r.play_seconds) : new Date(r.joined).toLocaleDateString('fa-IR');
+    const sub = r => k === 'lv' ? `${r.xp} امتیاز · ${gmTitle(gmLv(r.xp).L)}` : k === 'tm' ? `${r.games} بازی` : `لول ${gmLv(r.xp).L}`;
+    const av = r => avatar(r.display_name || r.username, false, 'sm', r.avatar_url);
+    const top = rows.slice(0, 3), ord = [top[1], top[0], top[2]].map((r, i) => r && { r, pos: [2, 1, 3][i] }).filter(Boolean);
+    body.innerHTML = `<div class="gmseg"><button type="button" data-k="lv" class="${k === 'lv' ? 'on' : ''}">بیشترین لول</button><button type="button" data-k="tm" class="${k === 'tm' ? 'on' : ''}">بیشترین زمان بازی</button><button type="button" data-k="old" class="${k === 'old' ? 'on' : ''}">قدیمی‌ترین‌ها</button></div>
+    <div class="gmpod">${ord.map(o => `<div class="pd p${o.pos}"><span class="medal">${['', '🥇', '🥈', '🥉'][o.pos]}</span>${av(o.r)}<b>${esc(o.r.display_name || o.r.username)}</b><small>${val(o.r)}</small></div>`).join('')}</div>
+    <div class="gmrows">${rows.slice(3).map((r, i) => `<div class="gmrow${r.id === (me && me.id) ? ' me' : ''}"><i>${i + 4}</i>${av(r)}<span><b>${esc(r.display_name || r.username)}</b><small>${sub(r)}</small></span><em>${val(r)}</em></div>`).join('')}</div>`;
+    body.querySelectorAll('.gmseg button').forEach(b => b.onclick = () => { k = b.dataset.k; draw(); });
+  };
+  draw();
+}
+function gmPlay(g) {
+  const el = $('#gm'); gmStop(); GM.t0 = Date.now(); GM.cur = g;
+  const info = GM_LIST.find(x => x[0] === g);
+  el.innerHTML = `<div class="mkh"><button type="button" id="gmBack" aria-label="بازگشت">→</button><b>${info[1]} ${info[2]}</b><span class="gmsc" id="gmSc">0</span></div><div id="gmPlay" class="gmplay"></div><div id="gmRes" class="gmres" hidden></div>`;
+  const exit = async () => { gmStop(); await gmReport(g, 0, false); openGames('games'); };
+  $('#gmBack').onclick = exit;
+  const P = $('#gmPlay'), setSc = v => $('#gmSc').textContent = v;
+  let done = false;
+  const finish = async (score, msg) => {
+    if (done) return; done = true; gmStop();
+    const bestPrev = (GM.stats && GM.stats.best && GM.stats.best[g]) || 0;
+    const r = await gmReport(g, score, true);
+    const R = $('#gmRes'); R.hidden = false;
+    R.innerHTML = `<div class="gmbox"><h3>${msg || 'پایان بازی'}</h3><div class="gmbig">${score}</div><p>${r ? '+' + r.gain + ' امتیاز تجربه' : 'ذخیره نشد (اینترنت؟)'}</p><div class="gmbtns"><button type="button" id="gmAgain">دوباره</button><button type="button" id="gmHome">مینی‌اپ</button></div></div>`;
+    $('#gmAgain').onclick = () => gmPlay(g); $('#gmHome').onclick = () => openGames('games');
+  };
+  const swipe = (node, fn) => { let x0, y0; node.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true }); node.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return; fn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'r' : 'l') : (dy > 0 ? 'd' : 'u')); }, { passive: true }); node.addEventListener('touchmove', e => e.preventDefault(), { passive: false }); };
+  const keys = fn => { GM.kd = e => { const m = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd' }[e.key]; if (m) { e.preventDefault(); fn(m); } }; document.addEventListener('keydown', GM.kd); };
+  if (g === 'memory') {
+    const E = ['🕊️', '🦁', '🌹', '☀️', '🏺', '🍉', '🦅', '🌙'], cards = [...E, ...E].sort(() => Math.random() - .5);
+    let open = [], moves = 0, found = 0, lock = false;
+    P.innerHTML = '<div class="gmmem">' + cards.map((c, i) => `<button type="button" data-i="${i}"><span>${c}</span></button>`).join('') + '</div><p class="gmhint">جفت‌ها را پیدا کن</p>';
+    P.querySelectorAll('.gmmem button').forEach(b => b.onclick = () => {
+      if (lock || b.classList.contains('up') || b.classList.contains('ok')) return;
+      b.classList.add('up'); open.push(b);
+      if (open.length === 2) {
+        moves++; setSc(moves + ' حرکت'); lock = true;
+        const [a, c] = open;
+        if (cards[a.dataset.i] === cards[c.dataset.i]) { a.classList.add('ok'); c.classList.add('ok'); open = []; lock = false; if (++found === 8) finish(Math.max(100, 1000 - moves * 25 - Math.round((Date.now() - GM.t0) / 1000) * 3), 'آفرین! همه را پیدا کردی'); }
+        else setTimeout(() => { a.classList.remove('up'); c.classList.remove('up'); open = []; lock = false; }, 650);
+      }
+    });
+  } else if (g === 'g2048') {
+    let G = Array.from({ length: 4 }, () => [0, 0, 0, 0]), sc = 0;
+    const add = () => { const f = []; G.forEach((r, i) => r.forEach((v, j) => !v && f.push([i, j]))); if (f.length) { const [i, j] = f[Math.floor(Math.random() * f.length)]; G[i][j] = Math.random() < .9 ? 2 : 4; } };
+    const draw = () => { P.innerHTML = '<div class="gm48" id="gm48">' + G.flat().map(v => `<i class="v${v}">${v || ''}</i>`).join('') + '</div><p class="gmhint">با انگشت یا کلیدهای جهت‌دار حرکت بده</p>'; swipe($('#gm48'), mv); setSc(sc); };
+    const line = a => { const t = a.filter(Boolean); for (let i = 0; i < t.length - 1; i++) if (t[i] === t[i + 1]) { t[i] *= 2; sc += t[i]; t.splice(i + 1, 1); } while (t.length < 4) t.push(0); return t; };
+    const can = () => { for (let i = 0; i < 4; i++)for (let j = 0; j < 4; j++) { if (!G[i][j]) return true; if (j < 3 && G[i][j] === G[i][j + 1]) return true; if (i < 3 && G[i][j] === G[i + 1][j]) return true; } return false; };
+    function mv(d) {
+      if (done) return; const before = JSON.stringify(G);
+      if (d === 'l' || d === 'r') G = G.map(r => d === 'l' ? line(r) : line([...r].reverse()).reverse());
+      else for (let j = 0; j < 4; j++) { let c = [0, 1, 2, 3].map(i => G[i][j]); c = d === 'u' ? line(c) : line(c.reverse()).reverse(); for (let i = 0; i < 4; i++) G[i][j] = c[i]; }
+      if (JSON.stringify(G) !== before) add(); draw(); if (!can()) finish(sc, 'بازی تمام شد');
+    }
+    add(); add(); draw(); keys(mv);
+    P.insertAdjacentHTML('beforeend', '<button type="button" class="gmend" id="gmEnd">پایان و ثبت امتیاز</button>'); $('#gmEnd').onclick = () => finish(sc, 'ثبت شد');
+  } else if (g === 'snake') {
+    const N = 16; P.innerHTML = '<canvas id="gmCv" class="gmcv" width="320" height="320"></canvas><p class="gmhint">با انگشت یا کلیدهای جهت‌دار هدایت کن</p>';
+    const cv = $('#gmCv'), cx = cv.getContext('2d'), S = 320 / N; let sn = [[8, 8], [7, 8], [6, 8]], dir = 'r', nd = 'r', food = [12, 8], sc = 0;
+    const opp = { l: 'r', r: 'l', u: 'd', d: 'u' }, ch = d => { if (d !== opp[dir]) nd = d; };
+    swipe(cv, ch); keys(ch);
+    const rf = () => { do food = [Math.floor(Math.random() * N), Math.floor(Math.random() * N)]; while (sn.some(s => s[0] === food[0] && s[1] === food[1])); };
+    const paint = () => { cx.fillStyle = '#0d1b2a'; cx.fillRect(0, 0, 320, 320); cx.font = S + 'px serif'; cx.textBaseline = 'top'; cx.fillText('🌹', food[0] * S, food[1] * S + 1); sn.forEach((s, i) => { cx.fillStyle = i ? '#2fd1c0' : '#ffd166'; cx.beginPath(); cx.roundRect(s[0] * S + 1, s[1] * S + 1, S - 2, S - 2, 6); cx.fill(); }); };
+    GM.tim = setInterval(() => {
+      dir = nd; const h = [sn[0][0] + (dir === 'r') - (dir === 'l'), sn[0][1] + (dir === 'd') - (dir === 'u')];
+      if (h[0] < 0 || h[1] < 0 || h[0] >= N || h[1] >= N || sn.some(s => s[0] === h[0] && s[1] === h[1])) return finish(sc, 'مار خورد به مانع!');
+      sn.unshift(h); if (h[0] === food[0] && h[1] === food[1]) { sc += 3; setSc(sc); rf(); } else sn.pop(); paint();
+    }, 150); paint();
+  } else if (g === 'tap') {
+    let sc = 0, left = 30; P.innerHTML = '<div class="gmtap" id="gmTap"></div><p class="gmhint" id="gmT">۳۰ ثانیه</p>'; const A = $('#gmTap');
+    const spawn = () => { const b = document.createElement('button'), bomb = Math.random() < .2; b.type = 'button'; b.className = 'gmt'; b.textContent = bomb ? '💣' : '🕊️'; b.style.left = Math.random() * 82 + '%'; b.style.top = Math.random() * 82 + '%'; b.onpointerdown = () => { sc = Math.max(0, sc + (bomb ? -3 : 2)); setSc(sc); b.remove(); }; A.appendChild(b); setTimeout(() => b.remove(), bomb ? 1500 : 1100); };
+    let n = 0; GM.tim = setInterval(() => { n++; if (n % 2 === 0) { left--; $('#gmT').textContent = left + ' ثانیه'; if (left <= 0) return finish(sc, 'زمان تمام شد'); } spawn(); }, 500);
+  }
+}
+
+$('#nvGm').onclick = () => openGames();
 $('#nvCal').onclick = () => openCal();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden || !me || !(window.KKNative && KKNative.pushToken)) return;
@@ -3565,6 +3732,7 @@ function kkBack1() {
   if (selOn) { exitSel(); return true; }
   const ai0 = $('#aiw'); if (ai0 && !ai0.hidden) { const dr = $('#aiD'); if (dr && !dr.hidden) { dr.hidden = true; return true; } closeAi(); return true; }
   const mk0 = $('#mkt'); if (mk0 && !mk0.hidden) { closeMkt(); return true; }
+  const gm0 = $('#gm'); if (gm0 && !gm0.hidden) { if ($('#gmPlay')) { $('#gmBack').click(); } else closeGm(); return true; }
   const cl0 = $('#cal'); if (cl0 && !cl0.hidden) { closeCal(); return true; }
   const lb = $('#lb'); if (lb && !lb.hidden) { closeLb(); return true; }
   const sv0 = $('#stv'); if (sv0 && !sv0.hidden) { if (!$('#svList').hidden) { $('#svList').hidden = true; return true; } closeStory(); return true; }
