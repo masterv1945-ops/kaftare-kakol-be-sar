@@ -43,6 +43,23 @@ Deno.serve(async (req) => {
     return ok({ test: (tk || []).length });
   }
 
+  if (p.type === 'greet') {
+    const { data: all } = await sb.from('push_tokens').select('token,user_id');
+    const { data: off } = await sb.from('user_settings').select('user_id').eq('notifications_enabled', false);
+    const offSet = new Set((off || []).map((x: any) => x.user_id));
+    const targets = (all || []).filter((t: any) => !offSet.has(t.user_id) && (!p.only_user || t.user_id === p.only_user));
+    if (!targets.length) return ok({ greet: 0 });
+    const atg = await accessToken(sa);
+    await Promise.all(targets.map(async (t: any) => {
+      const r = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, {
+        method: 'POST', headers: { Authorization: 'Bearer ' + atg, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: { token: t.token, data: { type: 'msg', title: String(p.title || 'تقویم باستانی'), body: String(p.body || ''), conv: 'greet' }, android: { priority: 'HIGH', ttl: '43200s' } } }),
+      });
+      if (!r.ok) { const e = await r.text(); if (/UNREGISTERED|NOT_FOUND|INVALID_ARGUMENT/.test(e)) await sb.from('push_tokens').delete().eq('token', t.token); }
+    }));
+    return ok({ greet: targets.length });
+  }
+
   const { data: members } = await sb.from('conversation_members').select('user_id,muted_until').eq('conversation_id', p.conversation_id);
   let ids = (members || []).filter((m: any) => m.user_id !== p.sender_id).map((m: any) => m);
   if (p.type === 'msg') ids = ids.filter((m: any) => !m.muted_until || new Date(m.muted_until) < new Date());

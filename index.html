@@ -1949,6 +1949,26 @@ html[data-k-zm] .m img,html[data-k-zm] .m video{max-width:100%;height:auto}
 .svm img,.svm video{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:contain!important}
 
 html[data-iran] .row .rt b{padding-top:16px!important;padding-bottom:4px!important;margin-top:-14px!important;line-height:2.3!important;overflow:hidden}
+
+/* v2.87: ancient calendar */
+#cal{position:fixed;inset:0;z-index:44;background:var(--bg);display:flex;flex-direction:column}#cal[hidden]{display:none}
+html[data-iran] #cal{background:var(--bg) url(bg/persepolis.svg) center/cover}
+#cal .mkh{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px}#cal .mkh b{font-size:18px;flex:1;color:var(--ink)!important}
+#cal .mkh button{width:38px;height:38px;border-radius:50%;background:var(--panel-2);color:var(--ink);display:grid;place-items:center;font-size:18px}
+#cal .calb{flex:1;overflow:auto;padding:4px 12px calc(24px + env(safe-area-inset-bottom));max-width:720px;width:100%;margin:0 auto}
+#cal .calnow{background:linear-gradient(135deg,#1f8f9a,#2a4f9c);color:#fff;border-radius:22px;padding:14px 16px;margin-bottom:10px}
+#cal .calnow small{opacity:.8}#cal .calnow b{display:block;font-size:22px;margin:2px 0 6px}#cal .calnow p{margin:4px 0 0;font-size:14px;line-height:1.9}
+#cal .calnow p.j{background:rgba(255,215,120,.22);border-radius:12px;padding:6px 10px}#cal .calnow p.s{background:rgba(0,0,0,.35);border-radius:12px;padding:6px 10px}
+#cal .calm{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}#cal .calm button{flex:none;padding:7px 14px;border-radius:999px;background:var(--panel-2);color:var(--ink)}
+#cal .calm button.on{background:var(--accent);color:#fff}
+#cal .cev{display:flex;gap:10px;background:var(--panel);border-radius:18px;padding:12px 14px;margin-bottom:8px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+#cal .cev .cdot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:9px;background:#d9a21e;box-shadow:0 0 0 3px rgba(217,162,30,.25)}
+#cal .cev.s .cdot{background:#222;box-shadow:0 0 0 3px rgba(120,120,120,.35)}
+#cal .cev b{display:block;font-size:15.5px}#cal .cev small{display:block;color:var(--ink-2);margin:1px 0 4px}#cal .cev p{margin:0 0 4px;line-height:1.9;font-size:13.5px}#cal .cev em{font-style:normal;font-size:12.5px;color:var(--ink-2)}
+#cal .calnote{color:var(--ink-2);font-size:12px;line-height:1.9;margin:12px 2px 0}
+#calBan{position:fixed;z-index:70;top:calc(10px + env(safe-area-inset-top));inset-inline:12px;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:2px;text-align:start;padding:12px 16px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#c9962b,#7a4b12);box-shadow:0 12px 30px -10px rgba(0,0,0,.6);transform:translateY(-140%);transition:transform .35s}
+#calBan.s{background:linear-gradient(135deg,#3a3d46,#111)}#calBan.on{transform:none}#calBan span{font-size:12.5px;opacity:.9;line-height:1.8}
+#tgNav #nvCal{display:none}html[data-iran] #tgNav #nvCal{display:flex}html[data-iran] #tgNav #nvMe{display:none!important}
 </style>
 </head>
 <body>
@@ -2030,7 +2050,7 @@ html[data-iran] .row .rt b{padding-top:16px!important;padding-bottom:4px!importa
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۸۶" title="نسخه ۲٫۸۶">۲.۸۶</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۸۷" title="نسخه ۲٫۸۷">۲.۸۷</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۲٫۸۷" title="نسخه ۲٫۸۷">۲.۸۷</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2091,7 +2111,7 @@ html[data-iran] .row .rt b{padding-top:16px!important;padding-bottom:4px!importa
 <div id="ctx" hidden></div>
 <div id="modal" hidden></div>
 <div id="room" hidden></div>
-<div id="mkt" hidden></div>
+<div id="mkt" hidden></div><div id="cal" hidden></div>
 <div id="aiw" hidden></div>
 <div id="roomMini" hidden></div>
 <div id="toast"></div>
@@ -2395,7 +2415,7 @@ const TH_PRESETS = [
 ];
 const TC = ['tmo', 'tin2', 'tlk', 'tsnd', 'trow', 'tcl', 'thd', 'tnv', 'tcb', 'tbg', 'twho', 'tbdc'];
 const TR = { tms: 'px', imr: 'px', chh: 'px', crd: 'px', bsr: 'px', rpd: 'px', fsz: 'px', fby: 'px', nis: 'px', ssz: '%', tsz: 'px', br: 'px', mw: '%', tgp: 'px', tbdw: 'px', tcr: 'px', asz: 'px' };
-const ORD_DEF = { ord: [['story', 'استوری‌ها'], ['chips', 'فیلترها (پوشه‌ها)'], ['tabs', 'تب گفتگوها / افراد']], nvo: [['nvChats', 'گفتگوها'], ['nvUsers', 'افراد'], ['nvMkt', 'بازار'], ['nvAi', 'هوش مصنوعی'], ['nvSet', 'تنظیمات'], ['nvMe', 'پروفایل']] };
+const ORD_DEF = { ord: [['story', 'استوری‌ها'], ['chips', 'فیلترها (پوشه‌ها)'], ['tabs', 'تب گفتگوها / افراد']], nvo: [['nvChats', 'گفتگوها'], ['nvUsers', 'افراد'], ['nvMkt', 'بازار'], ['nvAi', 'هوش مصنوعی'], ['nvSet', 'تنظیمات'], ['nvMe', 'پروفایل'], ['nvCal', 'تقویم باستانی']] };
 const ORD_EL = { story: '#storyRow', chips: '#chips', tabs: '#side .tabs' };
 function ordOf(k) { const d = ORD_DEF[k].map(x => x[0]), a = ((ui.t || {})[k] || []).filter(x => d.includes(x)); d.forEach(x => { if (!a.includes(x)) a.push(x); }); return a; }
 function applyOrder() {
@@ -2572,7 +2592,7 @@ async function boot(user) {
   $('#fsBtn').innerHTML = icon('expand'); syncFs();
   $('#starBtn').innerHTML = '⭐';
   $('#tgSearch').innerHTML = icon('search'); $('#tgMore').innerHTML = icon('more');
-  $('#nvChats .ni').innerHTML = icon('chat'); $('#nvUsers .ni').innerHTML = icon('users'); $('#nvSet .ni').innerHTML = icon('gear'); $('#nvMkt .ni').innerHTML = icon('chart'); $('#nvAi .ni').innerHTML = icon('spark');
+  $('#nvChats .ni').innerHTML = icon('chat'); $('#nvUsers .ni').innerHTML = icon('users'); $('#nvSet .ni').innerHTML = icon('gear'); $('#nvMkt .ni').innerHTML = icon('chart'); $('#nvAi .ni').innerHTML = icon('spark'); $('#nvCal .ni').innerHTML = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="12" cy="15" r="2.2"/><path d="M12 11.6v.6M12 17.8v.6M8.6 15h.6M14.8 15h.6"/></svg>';
   $('#newGroup').innerHTML = icon('users') + ' گروه جدید';
   $('#btnMute').innerHTML = icon('mic');
   $('#btnCam').innerHTML = icon('video');
@@ -2589,6 +2609,7 @@ async function boot(user) {
   renderMe();
   await Promise.all([loadConvs(), loadBlocks(), loadStars(), loadStories()]);
   renderMain();
+  setTimeout(calAnnounce, 1800);
   setNet('ok');
   subscribe();
   ensureIce();
@@ -2842,7 +2863,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۸۶)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۸۷)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -2851,6 +2872,7 @@ function openSettings() {
     </div>
     <div class="sec"><b>ابزارها</b><div class="srows">
       ${window.KKNative && KKNative.pushToken ? `<button class="srow" type="button" id="sPush"><i class="si" style="background:#e5a42b">${icon('chat')}</i><span id="sPushT">بررسی اعلان‌ها (برنامه بسته)</span></button>` : ''}
+      ${(ui.iran && LANG !== 'en') ? `<button class="srow" type="button" id="sProf"><i class="si" style="background:#2fb7c4">${icon('user')}</i><span>پروفایل من</span></button><button class="srow" type="button" id="sCal"><i class="si" style="background:#c9962b">${icon('file')}</i><span>تقویم باستانی ایران</span></button>` : ''}
       <button class="srow" type="button" id="sLock"><i class="si" style="background:#3fae5a">${icon('user')}</i><span>قفل برنامه با رمز</span></button>
       <button class="srow" type="button" id="sBots"><i class="si" style="background:#3d8bff">${icon('chat')}</i><span>ربات‌ها (BotFather)</span></button>
       <button class="srow" type="button" id="sFx"><i class="si" style="background:#16a085">${icon('file')}</i><span>بازار (ارز، رمزارز، طلا)</span></button>
@@ -2894,6 +2916,7 @@ function openSettings() {
     saveSettings({ notifications_enabled: e.target.checked });
   };
   $('#sSeen').onchange = e => saveSettings({ last_seen_visibility: e.target.checked ? 'everyone' : 'nobody' });
+  if ($('#sProf')) { $('#sProf').onclick = () => openMePage(); $('#sCal').onclick = () => { closeModal(); openCal(); }; }
   $('#sLock').onclick = setupLock;
   { const sbk = $('#sBack'); if (sbk) sbk.onclick = closeModal; }
   $('#sVoice').onchange = e => SAFE(() => localStorage.setItem('kaftar_voice3', e.target.value));
@@ -3176,6 +3199,7 @@ $('#nvSet').onclick = () => $('#setBtn').click();
 $('#nvMkt').onclick = () => openFx();
 $('#nvAi').onclick = () => openAi();
 $('#nvMe').onclick = openMePage;
+$('#nvCal').onclick = () => openCal();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden || !me || !(window.KKNative && KKNative.pushToken)) return;
   try { const t = KKNative.pushToken(); if (t) sb.rpc('register_push_token', { p_token: t, p_platform: 'android' }); } catch (_) {}
@@ -3462,6 +3486,7 @@ function kkBack1() {
   if (selOn) { exitSel(); return true; }
   const ai0 = $('#aiw'); if (ai0 && !ai0.hidden) { const dr = $('#aiD'); if (dr && !dr.hidden) { dr.hidden = true; return true; } closeAi(); return true; }
   const mk0 = $('#mkt'); if (mk0 && !mk0.hidden) { closeMkt(); return true; }
+  const cl0 = $('#cal'); if (cl0 && !cl0.hidden) { closeCal(); return true; }
   const lb = $('#lb'); if (lb && !lb.hidden) { closeLb(); return true; }
   const sv0 = $('#stv'); if (sv0 && !sv0.hidden) { if (!$('#svList').hidden) { $('#svList').hidden = true; return true; } closeStory(); return true; }
   const bt = document.querySelector('#callui .tile.big'); if (bt) { $('#callui').classList.remove('tilebig'); bt.classList.remove('big'); return true; }
@@ -3656,6 +3681,77 @@ const mkIcon = r => {
   else e = '📦';
   return `<span class="mkem" style="background:${bg}">${e}</span>`;
 };
+const CAL_EV = [{m:1,d:1,k:'j',t:"نوروز",b:"جشن آغاز سال نو و بیداری طبیعت؛ در دربار هخامنشیان و تخت جمشید هر سال با شکوه برگزار می‌شد.",y:"",a:0},
+  {m:1,d:6,k:'j',t:"خردادسال (زادروز زرتشت)",b:"روز بزرگداشت زرتشت و پیام او: پندار نیک، گفتار نیک و کردار نیک (بر پایهٔ سنت زرتشتی).",y:"",a:0},
+  {m:1,d:13,k:'j',t:"سیزده‌بدر",b:"پایان جشن‌های نوروزی و رفتن به دامن طبیعت؛ در گاه‌شماری باستانی «تیشتر» و روز باران.",y:"",a:0},
+  {m:1,d:19,k:'j',t:"فروردینگان",b:"جشن فروردین‌روز از فروردین‌ماه؛ یادبود فروهر درگذشتگان و نیاکان.",y:"",a:0},
+  {m:2,d:3,k:'j',t:"اردیبهشتگان",b:"جشن راستی و پاکی و ستایش آتش.",y:"",a:0},
+  {m:2,d:8,k:'j',t:"پیروزی اردشیر در هرمزدگان؛ آغاز ساسانیان",b:"پیروزی اردشیر بابکان بر اردوان پنجم و بنیان‌گذاری شاهنشاهی ساسانی.",y:"حدود ۲۲۴ میلادی",a:1},
+  {m:3,d:6,k:'j',t:"خردادگان",b:"جشن رسایی، بالندگی و بهروزی.",y:"",a:0},
+  {m:3,d:19,k:'j',t:"پیروزی پارتیان در نبرد کاره",b:"پیروزی سپاه اشکانی به فرماندهی سورنا بر سپاه روم به رهبری کراسوس.",y:"۵۳ پیش از میلاد",a:0},
+  {m:4,d:13,k:'j',t:"تیرگان",b:"جشن آب و باران و یادبود آرش کمانگیر که با تیری مرز ایران را نشان کرد.",y:"",a:0},
+  {m:5,d:7,k:'j',t:"مردادگان",b:"جشن جاودانگی، گیاهان و درختان.",y:"",a:0},
+  {m:6,d:4,k:'j',t:"شهریورگان",b:"جشن شهریور؛ به روایتی زادروز کوروش بزرگ و در ایران باستان روز پدر.",y:"",a:0},
+  {m:7,d:16,k:'j',t:"مهرگان",b:"جشن مهر و پیمان و دوستی؛ به روایت شاهنامه پیروزی فریدون بر ضحاک.",y:"",a:0},
+  {m:8,d:7,k:'j',t:"روز کوروش بزرگ",b:"یادبود ورود کوروش به بابل و منشور او که به «نخستین منشور حقوق بشر» شناخته می‌شود.",y:"۵۳۹ پیش از میلاد",a:0},
+  {m:8,d:10,k:'j',t:"آبانگان",b:"جشن آب و ستایش ناهید، ایزدبانوی آب‌ها.",y:"",a:0},
+  {m:9,d:9,k:'j',t:"آذرگان",b:"جشن آتش، گرما و روشنایی.",y:"",a:0},
+  {m:9,d:30,k:'j',t:"شب یلدا",b:"بلندترین شب سال و پیروزی روشنایی بر تاریکی؛ شبِ بیدار ماندن و حافظ‌خوانی.",y:"",a:0},
+  {m:10,d:1,k:'j',t:"دیگان",b:"جشن دی‌ماه و ستایش آفریدگار یکتا.",y:"",a:0},
+  {m:11,d:2,k:'j',t:"بهمنگان",b:"جشن اندیشهٔ نیک، مهربانی و دوستی با جانوران.",y:"",a:0},
+  {m:11,d:10,k:'j',t:"جشن سده",b:"جشن آتش و پایان سرمای زمستان؛ صد روز و شب مانده به نوروز.",y:"",a:0},
+  {m:12,d:5,k:'j',t:"سپندارمذگان",b:"جشن زمین و مهر و عشق؛ «روز زن» و روز مهرورزی در ایران باستان.",y:"",a:0},
+  {m:7,d:9,k:'s',t:"نبرد گوگمل",b:"شکست سپاه داریوش سوم از اسکندر مقدونی؛ سرآغاز فروپاشی شاهنشاهی هخامنشی.",y:"۱ اکتبر ۳۳۱ پیش از میلاد",a:0},
+  {m:3,d:10,k:'s',t:"آتش‌سوزی تخت جمشید",b:"سوزاندن کاخ‌های تخت جمشید پس از هجوم اسکندر.",y:"حدود ۳۳۰ پیش از میلاد",a:1},
+  {m:4,d:20,k:'s',t:"کشته‌شدن داریوش سوم",b:"پایان زندگی واپسین شاه هخامنشی به دست بسوس.",y:"حدود ۳۳۰ پیش از میلاد",a:1},
+  {m:9,d:13,k:'s',t:"درگذشت کوروش بزرگ",b:"پایان زندگی بنیان‌گذار شاهنشاهی هخامنشی در نبرد با ماساگت‌ها.",y:"حدود ۵۳۰ پیش از میلاد",a:1},
+  {m:8,d:14,k:'s',t:"نبرد قادسیه",b:"شکست سپاه ساسانی و آغاز فروپاشی شاهنشاهی.",y:"حدود ۶۳۶ میلادی",a:1},
+  {m:9,d:20,k:'s',t:"نبرد نهاوند",b:"نبردی سرنوشت‌ساز که راه سقوط ساسانیان را هموار کرد.",y:"حدود ۶۴۲ میلادی",a:1},
+  {m:10,d:22,k:'s',t:"انقراض سلسلهٔ ساسانی",b:"پایان واپسین شاهنشاهی ایران باستان با کشته‌شدن یزدگرد سوم.",y:"حدود ۶۵۱ میلادی",a:1}];
+const CAL_MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+const cf = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const jToday = () => {
+  try { const p = new Intl.DateTimeFormat('en-u-ca-persian-nu-latn', { timeZone: 'Asia/Tehran', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date()); const g = t => +p.find(x => x.type === t).value; const o = { y: g('year'), m: g('month'), d: g('day') }; if (o.m >= 1 && o.m <= 12 && o.d >= 1) return o; } catch (_) {}
+  return { y: 0, m: 1, d: 1 };
+};
+const jDoy = (m, d) => m <= 6 ? (m - 1) * 31 + d : 186 + (m - 7) * 30 + d;
+const calEvsOn = (m, d) => CAL_EV.filter(e => e.m === m && e.d === d);
+const calWish = e => e.k === 'j' ? '🎉 ' + e.t + ' مبارک' : '🖤 ' + e.t + ' — یادآوری و تسلیت';
+function calCard(e) {
+  return `<div class="cev ${e.k}"><i class="cdot"></i><div><b>${esc(e.t)}</b><small>${cf(e.d)} ${CAL_MONTHS[e.m - 1]}${e.y ? ' · ' + e.y : ''}${e.a ? ' · تاریخ تقریبی' : ''}</small><p>${esc(e.b)}</p><em>${e.k === 'j' ? '🎉 تبریک می‌گوییم' : '🖤 تسلیت'}</em></div></div>`;
+}
+function closeCal() { const el = $('#cal'); if (el) { el.hidden = true; el.innerHTML = ''; } }
+function openCal(mo) {
+  const el = $('#cal'); el.hidden = false; const t = jToday(); let m = mo || t.m;
+  const today = calEvsOn(t.m, t.d), doy = jDoy(t.m, t.d);
+  const nxt = CAL_EV.map(e => ({ e, n: (jDoy(e.m, e.d) - doy + 366) % 366 })).filter(x => x.n > 0).sort((a, b) => a.n - b.n)[0];
+  const draw = () => {
+    const evs = CAL_EV.filter(e => e.m === m).sort((a, b) => a.d - b.d);
+    el.innerHTML = `<div class="mkh"><button type="button" id="calBack" aria-label="بازگشت">→</button><b>تقویم باستانی ایران</b></div>
+    <div class="calb"><div class="calnow"><small>امروز</small><b>${cf(t.d)} ${CAL_MONTHS[t.m - 1]}${t.y ? ' ' + cf(t.y) : ''}</b>
+      ${today.length ? today.map(e => `<p class="${e.k}">${esc(calWish(e))}</p>`).join('') : `<p>امروز مناسبتی در تقویم نیست.${nxt ? ` مناسبت بعدی: «${esc(nxt.e.t)}» (${cf(nxt.n)} روز دیگر)` : ''}</p>`}</div>
+      <div class="calm">${CAL_MONTHS.map((n, i) => `<button type="button" data-m="${i + 1}" class="${i + 1 === m ? 'on' : ''}">${n}</button>`).join('')}</div>
+      <div class="calL">${evs.map(calCard).join('') || '<p class="mks">در این ماه مناسبتی ثبت نشده است.</p>'}</div>
+      <p class="calnote">🎉 جشن‌ها تبریک و 🖤 یادروزها تسلیت دارند؛ هر روز ساعت ۸ صبح برای کسانی که اعلان‌شان روشن است اطلاعیه می‌رود. تاریخ‌های «تقریبی» بر پایهٔ روایت‌های رایج‌اند و ممکن است یکی دو روز با منابع دیگر فرق کنند.</p></div>`;
+    $('#calBack').onclick = closeCal;
+    el.querySelectorAll('.calm button').forEach(b => b.onclick = () => { m = +b.dataset.m; draw(); });
+    const on = el.querySelector('.calm .on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+  };
+  draw();
+}
+function calAnnounce() {
+  try {
+    if (settings.notifications_enabled === false) return;
+    const t = jToday(), evs = calEvsOn(t.m, t.d); if (!evs.length) return;
+    const key = t.y + '-' + t.m + '-' + t.d; if (localStorage.getItem('kaftarCal') === key) return;
+    localStorage.setItem('kaftarCal', key);
+    const e = evs[0];
+    let b = $('#calBan'); if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'calBan'; document.body.appendChild(b); }
+    b.className = e.k; b.innerHTML = `<b>${esc(calWish(e))}</b><span>${esc(e.b)}</span>`;
+    b.onclick = () => { b.classList.remove('on'); openCal(e.m); };
+    void b.offsetWidth; b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 9000);
+  } catch (_) {}
+}
 async function openFx() {
   const el = $('#mkt'); el.hidden = false;
   el.innerHTML = `<div class="mkh"><button type="button" id="mkBack" aria-label="بازگشت">→</button><b>بازار</b><button type="button" id="mkRef" aria-label="تازه‌سازی">↻</button></div><div class="mkt2">${MK_TABS.map(t => `<button type="button" data-t="${t[0]}"${mkState.tab === t[0] ? ' class="on"' : ''}>${t[1]}</button>`).join('')}</div><input class="mkq" id="mkQ" placeholder="جستجو (دلار، سکه، BTC…)"><div class="mkl" id="mkL"><p class="mks">در حال دریافت…</p></div><div class="mkf" id="mkF"></div>`;
