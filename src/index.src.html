@@ -2195,6 +2195,16 @@ html[data-iran] .m .who{line-height:1.7!important}
 .hkm{width:100%;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--ink);text-align:center;border-radius:26px;background:rgba(0,0,0,.3);padding:14px;box-sizing:border-box}.hkm p{margin:0;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .hksu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}.hksu button{padding:10px 4px;border-radius:16px;background:#fff;color:#111;font-size:28px;display:flex;flex-direction:column;align-items:center;font-family:system-ui,sans-serif}.hksu button.r{color:#d62839}.hksu small{font-size:11px;line-height:1.4!important}
 .hkm .pri{padding:12px 22px;border-radius:16px;background:var(--accent);color:#fff;font-weight:800}
+.g48{position:relative;width:100%;max-width:min(calc(100vw - 28px),440px);aspect-ratio:1;padding:10px;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);box-shadow:0 12px 40px rgba(0,0,0,.35);box-sizing:border-box;touch-action:none;direction:ltr}
+.g48bg,.g48t{position:absolute;inset:10px}
+.g48bg{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:2.5%}
+.g48bg b{border-radius:12px;background:rgba(127,127,127,.2)}
+.g48c{position:absolute;width:25%;height:25%;padding:1.25%;box-sizing:border-box;transition:left .13s ease-out,top .13s ease-out}
+.g48c i{display:grid;place-items:center;width:100%;height:100%;border-radius:12px;font-style:normal;font-weight:800;font-size:clamp(20px,7vw,34px);font-family:system-ui,sans-serif;background:#eee4da;color:#444;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.g48c.vx i{background:#3c3a32;color:#fff}.g48c.v4 i{background:#ede0c8}.g48c.v8 i{background:#f2b179;color:#fff}.g48c.v16 i{background:#f59563;color:#fff}.g48c.v32 i{background:#f67c5f;color:#fff}.g48c.v64 i{background:#f65e3b;color:#fff}.g48c.v128 i,.g48c.v256 i,.g48c.v512 i{background:#edcf72;color:#fff;font-size:clamp(17px,6vw,28px)}.g48c.v1024 i,.g48c.v2048 i{background:#edc22e;color:#fff;font-size:clamp(14px,5vw,24px)}
+.g48c.nw i{animation:g48in .18s .12s ease-out both}.g48c.mg i{animation:g48mg .2s ease-out}
+@keyframes g48in{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes g48mg{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -2301,7 +2311,7 @@ html[data-iran] .m .who{line-height:1.7!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۳" title="نسخه ۳٫۳">۳.۳</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۳" title="نسخه ۳٫۳">۳.۳</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۴" title="نسخه ۳٫۴">۳.۴</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۴" title="نسخه ۳٫۴">۳.۴</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -3191,7 +3201,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۳.۳)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۳.۴)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3639,18 +3649,41 @@ function gmPlay(g) {
       }
     });
   } else if (g === 'g2048') {
-    let G = Array.from({ length: 4 }, () => [0, 0, 0, 0]), sc = 0;
-    const add = () => { const f = []; G.forEach((r, i) => r.forEach((v, j) => !v && f.push([i, j]))); if (f.length) { const [i, j] = f[Math.floor(Math.random() * f.length)]; G[i][j] = Math.random() < .9 ? 2 : 4; } };
-    const draw = () => { P.innerHTML = '<div class="gm48" id="gm48">' + G.flat().map(v => `<i class="v${v}">${v || ''}</i>`).join('') + '</div><p class="gmhint">از هرجای صفحه بکش تا خانه‌ها حرکت کنند</p>';  setSc(sc); };
-    const line = a => { const t = a.filter(Boolean); for (let i = 0; i < t.length - 1; i++) if (t[i] === t[i + 1]) { t[i] *= 2; sc += t[i]; t.splice(i + 1, 1); } while (t.length < 4) t.push(0); return t; };
-    const can = () => { for (let i = 0; i < 4; i++)for (let j = 0; j < 4; j++) { if (!G[i][j]) return true; if (j < 3 && G[i][j] === G[i][j + 1]) return true; if (i < 3 && G[i][j] === G[i + 1][j]) return true; } return false; };
+    let T = [], uid = 0, sc = 0, busy = false;
+    P.innerHTML = '<div class="g48" id="g48"><div class="g48bg">' + '<b></b>'.repeat(16) + '</div><div class="g48t" id="g48t"></div></div><p class="gmhint">از هرجای صفحه بکش؛ همه‌ی خانه‌ها با انیمیشن حرکت می‌کنند</p>';
+    const box = $('#g48t');
+    const at = (r, c) => T.find(t => !t.dead && t.r === r && t.c === c);
+    const place = t => { t.el.style.left = t.c * 25 + '%'; t.el.style.top = t.r * 25 + '%'; };
+    const paintT = t => { t.el.firstChild.textContent = t.v; t.el.className = 'g48c v' + (t.v > 2048 ? 'x' : t.v); };
+    const spawn = () => { const f = []; for (let r = 0; r < 4; r++)for (let c = 0; c < 4; c++) if (!at(r, c)) f.push([r, c]); if (!f.length) return; const [r, c] = f[Math.floor(Math.random() * f.length)]; const el = document.createElement('div'); el.innerHTML = '<i></i>'; const t = { id: ++uid, v: Math.random() < .9 ? 2 : 4, r, c, el }; T.push(t); box.appendChild(el); place(t); paintT(t); el.classList.add('nw'); };
+    const can = () => { if (T.length < 16) return true; return T.some(t => [[0, 1], [1, 0]].some(([dr, dc]) => { const o = at(t.r + dr, t.c + dc); return o && o.v === t.v; })); };
     function mv(d) {
-      if (done) return; const before = JSON.stringify(G);
-      if (d === 'l' || d === 'r') G = G.map(r => d === 'l' ? line(r) : line([...r].reverse()).reverse());
-      else for (let j = 0; j < 4; j++) { let c = [0, 1, 2, 3].map(i => G[i][j]); c = d === 'u' ? line(c) : line(c.reverse()).reverse(); for (let i = 0; i < 4; i++) G[i][j] = c[i]; }
-      if (JSON.stringify(G) !== before) add(); draw(); if (!can()) finish(sc, 'بازی تمام شد');
+      if (done || busy) return;
+      const vec = { l: [0, -1], r: [0, 1], u: [-1, 0], d: [1, 0] }[d]; let moved = false, gain = 0;
+      const order = [...T].sort((a, b) => (a.r - b.r) * -vec[0] * -1 * 0 + ((vec[0] > 0 ? b.r - a.r : vec[0] < 0 ? a.r - b.r : 0) || (vec[1] > 0 ? b.c - a.c : a.c - b.c)));
+      const merged = new Set();
+      order.forEach(t => {
+        let r = t.r, c = t.c;
+        for (;;) {
+          const nr = r + vec[0], nc = c + vec[1]; if (nr < 0 || nc < 0 || nr > 3 || nc > 3) break;
+          const o = at(nr, nc);
+          if (!o) { r = nr; c = nc; continue; }
+          if (o.v === t.v && !merged.has(o.id) && !o.dead) { merged.add(o.id); t.dead = true; t.into = o; r = nr; c = nc; }
+          break;
+        }
+        if (r !== t.r || c !== t.c) { moved = true; t.r = r; t.c = c; place(t); }
+        if (t.dead) { t.r = r; t.c = c; }
+      });
+      if (!moved) return;
+      busy = true; if (navigator.vibrate) try { navigator.vibrate(6); } catch (_) {}
+      setTimeout(() => {
+        T.filter(t => t.dead).forEach(t => { t.el.remove(); const o = t.into; o.v *= 2; gain += o.v; paintT(o); o.el.classList.add('mg'); setTimeout(() => o.el && o.el.classList.remove('mg'), 220); });
+        T = T.filter(t => !t.dead); sc += gain; setSc(sc);
+        spawn(); busy = false;
+        if (!can()) finish(sc, 'بازی تمام شد');
+      }, 130);
     }
-    add(); add(); draw(); swipe(el, mv); keys(mv);
+    spawn(); spawn(); setSc(0); swipe(el, mv); keys(mv);
     P.insertAdjacentHTML('beforeend', '<button type="button" class="gmend" id="gmEnd">پایان و ثبت امتیاز</button>'); $('#gmEnd').onclick = () => finish(sc, 'ثبت شد');
   } else if (g === 'snake') {
     const N = 16, W = 480, S = W / N; P.innerHTML = '<canvas id="gmCv" class="gmcv" width="480" height="480"></canvas><p class="gmhint">از هرجای صفحه انگشتت را بکش تا مار بچرخد</p>';
@@ -3678,8 +3711,8 @@ function gmPlay(g) {
     const B = Array(9).fill(''), L = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
     const win = (b, p) => L.some(l => l.every(i => b[i] === p)), full = b => b.every(Boolean);
     const mm = (b, p) => { if (win(b, 'O')) return 1; if (win(b, 'X')) return -1; if (full(b)) return 0; let best = p === 'O' ? -2 : 2; for (let i = 0; i < 9; i++) if (!b[i]) { b[i] = p; const v = mm(b, p === 'O' ? 'X' : 'O'); b[i] = ''; best = p === 'O' ? Math.max(best, v) : Math.min(best, v); } return best; };
-    const ai = () => { let bi = -1, bv = -2; const opts = []; for (let i = 0; i < 9; i++) if (!B[i]) { B[i] = 'O'; const v = mm(B, 'X'); B[i] = ''; if (v > bv) { bv = v; opts.length = 0; } if (v === bv) opts.push(i); } bi = opts[Math.floor(Math.random() * opts.length)]; B[bi] = 'O'; };
-    const draw = () => { P.innerHTML = '<div class="gmxo">' + B.map((v, i) => `<button type="button" data-i="${i}" class="${v}">${v === 'X' ? '❌' : v === 'O' ? '⭕' : ''}</button>`).join('') + '</div><p class="gmhint">تو ❌ هستی؛ اول تو شروع کن</p>'; P.querySelectorAll('.gmxo button').forEach(b => b.onclick = () => move(+b.dataset.i)); };
+    const ai = () => { const fr = []; for (let i = 0; i < 9; i++) if (!B[i]) fr.push(i); if (Math.random() > .3) { const w = fr.find(i => { B[i] = 'O'; const k = win(B, 'O'); B[i] = ''; return k; }); B[w !== undefined ? w : fr[Math.floor(Math.random() * fr.length)]] = 'O'; return; } let bi = -1, bv = -2; const opts = []; for (let i = 0; i < 9; i++) if (!B[i]) { B[i] = 'O'; const v = mm(B, 'X'); B[i] = ''; if (v > bv) { bv = v; opts.length = 0; } if (v === bv) opts.push(i); } bi = opts[Math.floor(Math.random() * opts.length)]; B[bi] = 'O'; };
+    const draw = () => { P.innerHTML = '<div class="gmxo">' + B.map((v, i) => `<button type="button" data-i="${i}" class="${v}">${v === 'X' ? '❌' : v === 'O' ? '⭕' : ''}</button>`).join('') + '</div><p class="gmhint">حالت آسان: تو ❌ هستی و اول تو شروع می‌کنی</p>'; P.querySelectorAll('.gmxo button').forEach(b => b.onclick = () => move(+b.dataset.i)); };
     const move = i => { if (done || B[i]) return; B[i] = 'X'; if (win(B, 'X')) { draw(); return finish(100, 'بردی! 🎉'); } if (full(B)) { draw(); return finish(40, 'مساوی'); } ai(); draw(); if (win(B, 'O')) return finish(10, 'باختی'); if (full(B)) return finish(40, 'مساوی'); };
     draw();
   } else if (g === 'simon') {
