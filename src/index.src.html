@@ -2167,6 +2167,7 @@ html[data-iran] .m small,html[data-iran] .m .meta,html[data-iran] .m .tm{line-he
 html[data-iran] .m{padding-top:8px;padding-bottom:6px}
 html[data-iran] .composer textarea,html[data-iran] #msgIn{line-height:2.1!important}
 html[data-iran] .m .who{line-height:1.7!important}
+#irAsk .irrem{display:flex;align-items:center;gap:10px;padding:6px 4px;font-size:13.5px;color:var(--ink);background:none;border:0;cursor:pointer}#irAsk .irrem input{width:20px;height:20px;flex:none}
 </style>
 </head>
 <body>
@@ -2248,7 +2249,7 @@ html[data-iran] .m .who{line-height:1.7!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۹۸" title="نسخه ۲٫۹۸">۲.۹۸</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۲٫۹۸" title="نسخه ۲٫۹۸">۲.۹۸</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۹۹" title="نسخه ۲٫۹۹">۲.۹۹</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۲٫۹۹" title="نسخه ۲٫۹۹">۲.۹۹</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2670,9 +2671,10 @@ function askIranSide() {
     d.innerHTML = `<div class="irbox"><h3>حالت ایران؛ کدام طرف؟</h3><p>طرح پرچم و عکس‌های پس‌زمینه بر اساس انتخابت تنظیم می‌شود.</p>
     <button type="button" data-s="opp"><img src="bg/flag.webp" alt=""><span><b>اپوزیسیون</b><small>پرچم شیر و خورشید</small></span></button>
     <button type="button" data-s="pos"><img src="bg/flagp.webp" alt=""><span><b>پوزیسیون</b><small>پرچم جمهوری اسلامی</small></span></button>
+    <label class="irrem"><input type="checkbox" id="irRem"${ui.irRemember ? ' checked' : ''}> انتخابم را یادت بماند و دیگر نپرس</label>
     <button type="button" class="irc" data-s="">انصراف</button></div>`;
     document.body.appendChild(d);
-    d.onclick = e => { const b = e.target.closest('[data-s]'); if (!b && e.target !== d) return; const v = b ? b.dataset.s : ''; d.remove(); res(v || null); };
+    d.onclick = e => { if (e.target.closest('.irrem')) return; const b = e.target.closest('[data-s]'); if (!b && e.target !== d) return; const v = b ? b.dataset.s : ''; const rem = $('#irRem').checked; d.remove(); if (v) { ui.irRemember = rem; } res(v || null); };
   });
 }
 function applyUi() {
@@ -3055,7 +3057,7 @@ function openSettings() {
       <div class="seg3" id="thSeg">${[['system', 'خودکار'], ['light', 'روشن'], ['dark', 'تاریک']].map(([v, t]) => `<button type="button" data-th="${v}" class="${settings.theme === v ? 'on' : ''}">${t}</button>`).join('')}</div>
       <b style="display:block;margin:10px 0 4px">🌐 Language</b>
       <div class="seg3" id="lgSeg"><button type="button" data-lg="fa" class="${LANG === 'fa' ? 'on' : ''}">فارسی</button><button type="button" data-lg="en" class="${LANG === 'en' ? 'on' : ''}">English</button></div>
-      <button type="button" id="sIran" data-iran="1"${LANG === 'en' ? ' hidden' : ''} class="iranbtn${ui.iran ? ' on' : ''}"><i class="irmark"></i><span><b>حالت ایران</b><small>طرح کاشی و گره، فیروزه‌ای و لاجوردی، زر و شعر پارسی</small></span><em></em></button><button type="button" id="sIranSide" data-irsidebtn="1" class="iranbtn"${(ui.iran && LANG !== 'en') ? '' : ' hidden'}><i class="irmark"></i><span><b>تغییر طرح پرچم</b><small>${ui.irSide === 'pos' ? 'فعلاً: پوزیسیون' : 'فعلاً: اپوزیسیون'}</small></span><em></em></button>
+      <button type="button" id="sIran" data-iran="1"${LANG === 'en' ? ' hidden' : ''} class="iranbtn${ui.iran ? ' on' : ''}"><i class="irmark"></i><span><b>حالت ایران</b><small>طرح کاشی و گره، فیروزه‌ای و لاجوردی، زر و شعر پارسی</small></span><em></em></button><button type="button" id="sIranSide" data-irsidebtn="1" class="iranbtn"${LANG !== 'en' ? '' : ' hidden'}><i class="irmark"></i><span><b>طرح پرچم حالت ایران</b><small>${ui.irSide === 'pos' ? 'فعلاً: پوزیسیون' : 'فعلاً: اپوزیسیون'}${ui.irRemember ? ' · بدون پرسش' : ''}</small></span><em></em></button>
       <button type="button" id="sGlass" data-glassbtn="1" class="iranbtn glbtn${ui.glass ? ' on' : ''}"><i class="irmark"></i><span><b>حالت تمام شیشه‌ای</b><small>همه‌چیز شیشه‌ی براق می‌شود و پس‌زمینه از پشتش پیدا است</small></span><em></em></button>
       <div class="swatches">${ACCENTS.map(c => `<button type="button" data-ac="${c}" style="background:${c}" class="${(ui.accent || ACCENTS[0]) === c ? 'on' : ''}" aria-label="رنگ"></button>`).join('')}</div>
       <button class="btn ghost" type="button" id="sStudio" style="width:100%;margin:8px 0">🎨 طراحی کامل ظاهر پیام‌رسان…</button>
@@ -3084,7 +3086,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۹۸)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۹۹)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3111,10 +3113,11 @@ function openSettings() {
     if (t.dataset.glassbtn) { ui.glass = !ui.glass; saveUi(); t.classList.toggle('on', !!ui.glass); toast(ui.glass ? 'حالت شیشه‌ای فعال شد' : 'حالت شیشه‌ای خاموش شد'); return; }
     if (t.dataset.iran) {
       if (ui.iran) { ui.iran = false; saveUi(); t.classList.remove('on'); toast('حالت ایران خاموش شد'); return; }
-      askIranSide().then(side => { if (!side) return; ui.iran = true; ui.irSide = side; saveUi(); t.classList.add('on'); const sb2 = $('#sIranSide'); if (sb2) sb2.hidden = false; toast('حالت ایران فعال شد'); });
+      if (ui.irRemember && ui.irSide) { ui.iran = true; saveUi(); t.classList.add('on'); toast('حالت ایران فعال شد'); return; }
+      askIranSide().then(side => { if (!side) return; ui.iran = true; ui.irSide = side; saveUi(); t.classList.add('on'); toast('حالت ایران فعال شد'); });
       return;
     }
-    if (t.dataset.irsidebtn) { askIranSide().then(side => { if (!side) return; ui.irSide = side; saveUi(); toast('طرح پرچم عوض شد'); }); return; }
+    if (t.dataset.irsidebtn) { askIranSide().then(side => { if (!side) return; ui.irSide = side; saveUi(); const sm = t.querySelector('small'); if (sm) sm.textContent = (side === 'pos' ? 'فعلاً: پوزیسیون' : 'فعلاً: اپوزیسیون') + (ui.irRemember ? ' · بدون پرسش' : ''); toast('ذخیره شد'); }); return; }
     if (t.dataset.th) { await saveSettings({ theme: t.dataset.th }); c.querySelectorAll('[data-th]').forEach(b => b.classList.toggle('on', b === t)); }
     if (t.dataset.ac) { ui.accent = t.dataset.ac === ACCENTS[0] ? '' : t.dataset.ac; saveUi(); c.querySelectorAll('[data-ac]').forEach(b => b.classList.toggle('on', b === t)); }
     if (t.dataset.spl !== undefined) { ui.splashBg = t.dataset.spl; saveUi(); c.querySelectorAll('[data-spl]').forEach(b => b.classList.toggle('on', b === t)); splash(1600); return; }
