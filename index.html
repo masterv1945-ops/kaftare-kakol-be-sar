@@ -2168,6 +2168,9 @@ html[data-iran] .m{padding-top:8px;padding-bottom:6px}
 html[data-iran] .composer textarea,html[data-iran] #msgIn{line-height:2.1!important}
 html[data-iran] .m .who{line-height:1.7!important}
 #irAsk .irrem{display:flex;align-items:center;gap:10px;padding:6px 4px;font-size:13.5px;color:var(--ink);background:none;border:0;cursor:pointer}#irAsk .irrem input{width:20px;height:20px;flex:none}
+/* v2.100 image stickers */
+.egrid.stki{grid-template-columns:repeat(2,1fr)}.egrid.stki button{height:auto;padding:8px}.egrid.stki img{width:100%;max-height:96px;object-fit:contain;border-radius:10px}
+.m .body.stkimg{background:none!important;padding:0!important}.m .body.stkimg img{display:block;width:170px;max-width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -2249,7 +2252,7 @@ html[data-iran] .m .who{line-height:1.7!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۹۹" title="نسخه ۲٫۹۹">۲.۹۹</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۲٫۹۹" title="نسخه ۲٫۹۹">۲.۹۹</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۱۰۰" title="نسخه ۲٫۱۰۰">۲.۱۰۰</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۲٫۱۰۰" title="نسخه ۲٫۱۰۰">۲.۱۰۰</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -3086,7 +3089,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۹۹)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۱۰۰)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3288,7 +3291,7 @@ function previewOf(c) {
   const pre = m.sender_id === me.id ? 'شما: ' : (c.type === 'group' ? nameOf(m.sender_id) + ': ' : '');
   if (m.deleted_at) return pre + 'پیام حذف شد';
   const t = { image: '📷 تصویر', video: '🎬 ویدیو', voice: '🎤 پیام صوتی', audio: '🎵 صدا', file: '📎 فایل', call: '📞 تماس', poll: '📊 نظرسنجی: ' + (m.body || ''), location: '📍 موقعیت مکانی', contact: '👤 مخاطب' }[m.kind];
-  return pre + (t || (m.body || '').replace(/(\*\*|__|~~|\|\||`)/g, '').slice(0, 80));
+  return pre + (t || (stkTok(m.body) ? '🏳️ استیکر' : (m.body || '').replace(/(\*\*|__|~~|\|\||`)/g, '').slice(0, 80)));
 }
 const isUnread = c => unreadCount(c) > 0;
 function updateTitleBadge() {
@@ -4544,7 +4547,7 @@ addEventListener('mousedown', e => {
     hideCtx();
   }
 }, true);
-addEventListener('scroll', hideCtx, true);
+addEventListener('scroll', e => { const t = e.target; if (t && t.nodeType === 1 && t.closest && t.closest('#ctx')) return; hideCtx(); }, true);
 function bindLongPress(root, sel, fn) {
   let t = null, sx = 0, sy = 0;
   root.addEventListener('touchstart', e => {
@@ -4625,25 +4628,30 @@ const STK_N = '😂 🤣 😍 🥰 😘 😭 😎 🥳 🤩 😴 🤯 😡 🤔 
 const STK_IR = '🇮🇷 🦁 ☀️ 🌹 🕊️ 🏛️ 🍉 🔥 🌅 👑 🐎 🦅 🌿 🫖 🍯 🌱 🧿 🪕 🎶 ⭐'.split(' ');
 let emoTab = 0;
 const irOn = () => !!(ui.iran && LANG !== 'en');
+const STK_IMG = { of: 'bg/stk_of.webp', or: 'bg/stk_or.webp', pf: 'bg/stk_pf.webp', pr: 'bg/stk_pr.webp' };
+const stkTok = b => { const m = /^\[\[st:(of|or|pf|pr)\]\]$/.exec((b || '').trim()); return m ? m[1] : null; };
+const EMO_POS = '🇮🇷 🕌 🌹 🕊️ ✊ 🤲 📿 🌙 ⭐ 💚 🤍 ❤️ 🛡️ 🏔️ 🌅 🌿 🏛️ 🔥 🍉 🫖 🍯 🌱 🧿 🎶'.split(' ');
+const STK_POS = '🇮🇷 🕌 🌹 🕊️ ✊ 🤲 🌙 ⭐ 💚 🛡️ 🏔️ 🌅 🌿 🫖 🍯 🌱 🧿 🎶'.split(' ');
+const STK_OPP_X = '👑 🦁 ☀️ 🔥 🏛️ 🦅 🗡️ 🛡️ 🏺 📜'.split(' ');
 const irNoLion = a => ui.irSide === 'pos' ? a.filter(x => x !== '🦁') : a;
 function toggleEmojis() {
   const b = $('#emojis');
   if (!b.hidden) { b.hidden = true; return; }
   const tabs = () => {
     const t = [...EMO_SETS.map(x => x[0])]; const out = t.map((e, i) => [i, e]);
-    out.push([20, '🎭']); if (irOn()) { out.push([21, '🇮🇷']); out.push([22, ui.irSide === 'pos' ? '🕊️' : '🦁']); }
+    out.push([20, '🎭']); if (irOn()) { out.push([21, '🇮🇷']); out.push([22, ui.irSide === 'pos' ? '🕌' : '🦁']); out.push([23, '🏳️']); }
     return out;
   };
   const draw = () => {
     const T = tabs(); if (!T.some(x => x[0] === emoTab)) emoTab = 0;
-    const stk = emoTab >= 20, list = emoTab === 20 ? STK_N : emoTab === 21 ? irNoLion(EMO_IR) : emoTab === 22 ? irNoLion(STK_IR) : EMO_SETS[emoTab][1].split(' ');
-    b.innerHTML = `<div class="etabs">${T.map(([i, e]) => `<button type="button" data-et="${i}" class="${i === emoTab ? 'on' : ''}">${e}</button>`).join('')}</div><div class="egrid${emoTab === 20 || emoTab === 22 ? ' stk' : ''}">${list.map(e => `<button type="button" data-e="${e}">${e}</button>`).join('')}</div>`;
+    const pos = ui.irSide === 'pos', stk = emoTab >= 20, list = emoTab === 20 ? STK_N : emoTab === 21 ? (pos ? EMO_POS : EMO_IR) : emoTab === 22 ? (pos ? STK_POS : STK_IR.concat(STK_OPP_X)) : emoTab === 23 ? (pos ? ['pf', 'pr'] : ['of', 'or']) : EMO_SETS[emoTab][1].split(' ');
+    b.innerHTML = `<div class="etabs">${T.map(([i, e]) => `<button type="button" data-et="${i}" class="${i === emoTab ? 'on' : ''}">${e}</button>`).join('')}</div><div class="egrid${emoTab === 20 || emoTab === 22 ? ' stk' : ''}${emoTab === 23 ? ' stki' : ''}">${list.map(e => emoTab === 23 ? `<button type="button" data-e="[[st:${e}]]"><img src="${STK_IMG[e]}" alt=""></button>` : `<button type="button" data-e="${e}">${e}</button>`).join('')}</div>`;
   };
   draw(); b.hidden = false;
   b.onclick = e => {
     const tb = e.target.closest('[data-et]'); if (tb) { emoTab = +tb.dataset.et; draw(); return; }
     const t = e.target.closest('[data-e]'); if (!t) return;
-    if (emoTab === 20 || emoTab === 22) { b.hidden = true; insertMsg({ kind: 'text', body: t.dataset.e }); return; }
+    if (emoTab === 20 || emoTab === 22 || emoTab === 23) { b.hidden = true; insertMsg({ kind: 'text', body: t.dataset.e }); return; }
     const x = $('#txt'); x.value += t.dataset.e; x.focus();
   };
 }
@@ -4874,6 +4882,7 @@ function msgInner(m, c) {
       const cid = /#call=([0-9a-f-]{36})/i.exec(m.body)[1], txt = m.body.replace(/\n?پیوستن به تماس:\n?\S+/, '').trim();
       body = `<div class="body callcard">${fmt(txt)}<button type="button" class="btn sm" data-joincall="${cid}">پیوستن به تماس</button></div>`;
     }
+    else if (stkTok(m.body)) body = `<div class="body stkimg"><img src="${STK_IMG[stkTok(m.body)]}" alt="استیکر"></div>`;
     else body = `<div class="body ${m.body && BIG_EMOJI.test(m.body.trim()) ? 'bigemo' : ''}">${fmt(m.body)}</div>`;
     if (m.kind === 'image' && m.body && m.body !== meta.name) body += `<div class="body">${fmt(m.body)}</div>`;
   }
@@ -5088,7 +5097,7 @@ function msgMenu(id, x, y) {
     refreshConvs(); toast('برای همه حذف شد');
   }]);
   const m2 = $('#ctx'); m2._mid = id;
-  showCtx(x, y, m.deleted_at ? null : (irOn() ? irNoLion(['🇮🇷', '🦁', '☀️', '🌹', '🕊️']) : []).concat(['👍', '❤️', '😂', '😮', '😢', '🙏', '🔥', '👏', '🎉', '😍', '🤔', '💯', '👎', '🥳']), items);
+  showCtx(x, y, m.deleted_at ? null : (irOn() ? (ui.irSide === 'pos' ? ['🇮🇷', '🕌', '🌹', '🕊️', '✊'] : ['🇮🇷', '🦁', '☀️', '👑', '🌹', '🕊️']) : []).concat(['👍', '❤️', '😂', '😮', '😢', '🙏', '🔥', '👏', '🎉', '😍', '🤔', '💯', '👎', '🥳']), items);
   m2._mid = id;
 }
 $('#main').addEventListener('click', async e => {
