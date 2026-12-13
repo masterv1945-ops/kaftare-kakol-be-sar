@@ -2205,6 +2205,8 @@ html[data-iran] .m .who{line-height:1.7!important}
 .g48c.nw i{animation:g48in .18s .12s ease-out both}.g48c.mg i{animation:g48mg .2s ease-out}
 @keyframes g48in{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes g48mg{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+.hkon{border-color:rgba(255,209,102,.6)!important}.hkrow{display:flex;gap:8px}.hkrow button{flex:1}
+.hkrooms{display:flex;flex-direction:column;gap:8px}.hkpl{display:flex;flex-direction:column;gap:6px}.hkpl span{padding:10px;border-radius:14px;background:rgba(0,0,0,.35);color:#fff;font-size:15px}.hkpl span.e{opacity:.55}
 </style>
 </head>
 <body>
@@ -2311,7 +2313,7 @@ html[data-iran] .m .who{line-height:1.7!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۴" title="نسخه ۳٫۴">۳.۴</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۴" title="نسخه ۳٫۴">۳.۴</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۵" title="نسخه ۳٫۵">۳.۵</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۵" title="نسخه ۳٫۵">۳.۵</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -3201,7 +3203,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۳.۴)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۳.۵)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3573,7 +3575,7 @@ async function gmReport(game, score, fin) {
   } catch (_) { return null; }
 }
 function closeGm() { gmStop(); const el = $('#gm'); if (el) { el.hidden = true; el.innerHTML = ''; } }
-function gmStop() { clearInterval(GM.tim); GM.tim = null; if (GM.cl) { GM.cl(); GM.cl = null; } if (GM.kd) { document.removeEventListener('keydown', GM.kd); GM.kd = null; } }
+function gmStop() { clearInterval(GM.tim); GM.tim = null; if (GM.off) { const f = GM.off; GM.off = null; f(); } if (GM.cl) { GM.cl(); GM.cl = null; } if (GM.kd) { document.removeEventListener('keydown', GM.kd); GM.kd = null; } }
 function gmCard() {
   const s = GM.stats || { xp: 0, play_seconds: 0, games: 0 }, l = gmLv(s.xp);
   return `<div class="gmme"><div class="gmlv"><b>${l.L}</b><small>لول</small></div><div class="gminf"><div class="gmtt">${gmTitle(l.L)}</div><div class="gmbar"><i style="width:${Math.round(l.p * 100)}%"></i></div><small>${Math.round(s.xp - l.a)} / ${l.b - l.a} امتیاز تا لول بعدی</small><small>⏱ ${gmDur(s.play_seconds)} · 🎮 ${s.games} بازی</small></div></div>`;
@@ -3732,28 +3734,100 @@ function gmPlay(g) {
     draw();
   } else if (g === 'hokm') {
     const SU = ['♣', '♦', '♥', '♠'], SN = ['خاج', 'خشت', 'دل', 'پیک'], RL = { 11: 'J', 12: 'Q', 13: 'K', 14: 'A' }, rl = r => RL[r] || r, red = c => c.s === 1 || c.s === 2;
-    let n = 4, hands = [], rest = [], trump = -1, hakem = 0, leader = 0, turn = 0, trick = [], won = [], pts = [], phase = 'setup', msg = '', lock = false, hn = 0;
-    const sides = () => n === 4 ? 2 : n, sideOf = s => n === 4 ? s % 2 : s, TARGET = 3;
-    const names = () => n === 4 ? ['تو', 'حریف ۱', 'هم‌تیمی', 'حریف ۲'] : n === 3 ? ['تو', 'حریف ۱', 'حریف ۲'] : ['تو', 'حریف'];
-    const posOf = s => (n === 4 ? ['b', 'l', 't', 'r'] : n === 3 ? ['b', 'l', 'r'] : ['b', 't'])[s];
+    let n = 4, hands = [], rest = [], trump = -1, hakem = 0, leader = 0, turn = 0, trick = [], won = [], pts = [], phase = 'setup', msg = '', lock = false, hn = 0, res = null;
+    let mode = 'local', seats = [], nmap = {}, rc = null, lob = null, lobOk = false, lobState = null, hostId = null, overSched = false;
+    const TARGET = 3, sd = (s, nn) => nn === 4 ? s % 2 : s, sides = () => n === 4 ? 2 : n, sideOf = s => sd(s, n);
+    const myName = () => nameOf(me.id);
+    const posOf = (r, nn) => (nn === 4 ? ['b', 'l', 't', 'r'] : nn === 3 ? ['b', 'l', 'r'] : ['b', 't'])[r];
     const sortH = h => h.sort((a, b) => a.s - b.s || b.r - a.r);
     const live = () => !!$('#gmPlay') && !done;
     const later = (f, t) => setTimeout(() => { if (live()) f(); }, t);
+    const mkCh = (name, cfg) => { const c = sb.channel(name, { config: cfg }); (GM.chs = GM.chs || []).push(c); return c; };
+    GM.off = () => { (GM.chs || []).forEach(c => { try { sb.removeChannel(c); } catch (_) {} }); GM.chs = []; };
+    const send = (ev, payload) => { try { rc && rc.send({ type: 'broadcast', event: ev, payload }); } catch (_) {} };
+    const members = () => { if (!rc) return []; const st = rc.presenceState(); return Object.entries(st).map(([uid, a]) => ({ uid, name: a[0].name || '؟', t: a[0].t || 0, host: !!a[0].host })).sort((x, y) => x.t - y.t); };
+    const seatNames = () => { let k = 0; return Array.from({ length: n }, (_, s) => seats[s] ? (s === 0 ? myName() : (nmap[seats[s]] || nameOf(seats[s]))) : 'کامپیوتر ' + (++k)); };
+    /* ---- menus ---- */
     const setup = () => {
-      phase = 'setup'; setSc('');
+      phase = 'setup'; mode = 'local'; setSc('');
       P.innerHTML = `<div class="hkset"><h3>🃏 حکم</h3><p>چند نفره بازی می‌کنی؟ (جای خالی را کامپیوتر پر می‌کند)</p>
       <button type="button" data-n="4"><b>👥 ۴ نفره</b><small>دو تیم؛ هم‌تیمی‌ات کامپیوتر است</small></button>
       <button type="button" data-n="3"><b>🧑‍🤝‍🧑 ۳ نفره</b><small>هرکس برای خودش</small></button>
       <button type="button" data-n="2"><b>⚔️ ۲ نفره</b><small>رودررو با یک حریف</small></button>
+      <button type="button" id="hkOn" class="hkon"><b>🌐 آنلاین با دوستان</b><small>اتاق بساز یا به اتاق دوستت بپیوند</small></button>
       <p class="gmhint">هر دست: حاکم حکم را بعد از دیدن ۵ کارت اول انتخاب می‌کند. باید خال بازی‌شده را دنبال کنی، وگرنه هرچه خواستی. اول به ${TARGET} دست برنده‌ی بازی است.</p></div>`;
-      P.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { n = +b.dataset.n; pts = Array(sides()).fill(0); hakem = Math.floor(Math.random() * n); hn = 0; newHand(); });
+      P.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { n = +b.dataset.n; seats = Array(n).fill(null); seats[0] = me.id; pts = Array(sides()).fill(0); hakem = Math.floor(Math.random() * n); hn = 0; newHand(); });
+      $('#hkOn').onclick = onlineMenu;
     };
+    const lobSync = () => { if (lob && lobOk && lobState) { try { lob.track(lobState); } catch (_) {} } };
+    const roomsDraw = () => {
+      const box = $('#hkRooms'); if (!box || !lob) return;
+      const st = lob.presenceState(), list = [];
+      Object.entries(st).forEach(([uid, a]) => { const m = a[0]; if (m && m.room && m.open && m.cnt < m.n && uid !== me.id) list.push({ uid, ...m }); });
+      box.innerHTML = list.length ? list.map(r => `<button type="button" data-rm="${r.room}" data-rn="${r.n}" data-ru="${r.uid}"><b>👑 ${esc(r.host)}</b><small>${r.n} نفره · ${r.cnt} نفر داخل است — بزن تا وارد شوی</small></button>`).join('') : '<p class="gmhint">فعلاً اتاق بازی نیست. خودت یکی بساز و به دوستانت بگو بیایند!</p>';
+      box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => joinRoom(b.dataset.rm, +b.dataset.rn, b.dataset.ru));
+    };
+    const onlineMenu = () => {
+      phase = 'menu'; setSc('');
+      P.innerHTML = `<div class="hkset"><h3>🌐 حکم آنلاین</h3><p>اتاق بساز و دوستانت را صدا کن</p>
+      <div class="hkrow"><button type="button" data-mk="4"><b>۴ نفره</b></button><button type="button" data-mk="3"><b>۳ نفره</b></button><button type="button" data-mk="2"><b>۲ نفره</b></button></div>
+      <p>اتاق‌های باز دوستانت:</p><div id="hkRooms" class="hkrooms"></div><button type="button" id="hkBk">بازگشت</button></div>`;
+      $('#hkBk').onclick = () => gmPlay('hokm');
+      P.querySelectorAll('[data-mk]').forEach(b => b.onclick = () => hostRoom(+b.dataset.mk));
+      if (!lob) {
+        lob = mkCh('hokm-lobby', { presence: { key: me.id } });
+        lob.on('presence', { event: 'sync' }, roomsDraw).subscribe(st => { if (st === 'SUBSCRIBED') { lobOk = true; lobSync(); roomsDraw(); } });
+      } else roomsDraw();
+    };
+    const waitDraw = () => {
+      if (phase !== 'wait') return; const ms = members();
+      P.innerHTML = `<div class="hkset"><h3>🃏 اتاق حکم ${n} نفره</h3><p>${mode === 'host' ? 'منتظر دوستانت هستیم؛ جای خالی را کامپیوتر پر می‌کند' : 'منتظر شروع بازی توسط میزبان…'}</p>
+      <div class="hkpl">${ms.slice(0, n).map(m => `<span>${m.host ? '👑' : '🧑'} ${esc(m.name)}</span>`).join('')}${'<span class="e">🤖 کامپیوتر</span>'.repeat(Math.max(0, n - ms.length))}</div>
+      ${mode === 'host' ? '<button type="button" id="hkGo" class="pri">شروع بازی</button>' : ''}<button type="button" id="hkLv">خروج از اتاق</button></div>`;
+      $('#hkLv').onclick = () => gmPlay('hokm');
+      if ($('#hkGo')) $('#hkGo').onclick = startOnline;
+    };
+    const hostRoom = nn => {
+      mode = 'host'; n = nn; phase = 'wait'; const code = Math.random().toString(36).slice(2, 6);
+      rc = mkCh('hokm-' + code, { presence: { key: me.id }, broadcast: { self: false } });
+      rc.on('presence', { event: 'sync' }, () => {
+        if (phase !== 'wait') return; const ms = members(); waitDraw();
+        ms.filter(m => !m.host).slice(n - 1).forEach(m => send('full', { to: m.uid }));
+        lobState = { room: code, host: myName(), n, cnt: Math.min(n, ms.length), open: true }; lobSync();
+      }).on('presence', { event: 'leave' }, ({ key }) => {
+        if (phase === 'wait' || phase === 'setup' || phase === 'menu') return;
+        const s = seats.indexOf(key); if (s > 0) { seats[s] = null; takeover(s); }
+      }).on('broadcast', { event: 'act' }, ({ payload }) => {
+        const s = seats.indexOf(payload && payload.uid); if (s < 1) return;
+        if (payload.a === 't') doTrump(s, +payload.v); else if (payload.a === 'p') doPlay(s, +payload.v);
+      }).subscribe(st => { if (st === 'SUBSCRIBED') rc.track({ name: myName(), host: true, t: Date.now() }); });
+      lobState = { room: code, host: myName(), n, cnt: 1, open: true }; lobSync(); waitDraw();
+    };
+    const joinRoom = (code, nn, hid) => {
+      mode = 'guest'; n = nn; hostId = hid; phase = 'wait'; overSched = false;
+      rc = mkCh('hokm-' + code, { presence: { key: me.id }, broadcast: { self: false } });
+      rc.on('presence', { event: 'sync' }, () => { if (phase === 'wait') waitDraw(); })
+        .on('presence', { event: 'leave' }, ({ key }) => { if (key === hostId && live()) { toast('میزبان بازی را ترک کرد'); exit(); } })
+        .on('broadcast', { event: 'full' }, ({ payload }) => { if (payload && payload.to === me.id) { toast('اتاق پر است'); gmPlay('hokm'); } })
+        .on('broadcast', { event: 'st' }, ({ payload }) => {
+          if (!payload || payload.to !== me.id) return; const v = payload.view; phase = v.phase; n = v.n; render(v);
+          if (v.phase === 'over' && !overSched) { overSched = true; later(() => finishV(v), 1500); }
+        }).subscribe(st => { if (st === 'SUBSCRIBED') rc.track({ name: myName(), t: Date.now() }); });
+      waitDraw();
+    };
+    const startOnline = () => {
+      const gs = members().filter(m => !m.host).slice(0, n - 1), order = n === 4 ? [2, 1, 3] : [1, 2];
+      seats = Array(n).fill(null); seats[0] = me.id; nmap = {}; gs.forEach((m, i) => { seats[order[i]] = m.uid; nmap[m.uid] = m.name; });
+      lobState = null; try { lob && lob.untrack(); } catch (_) {}
+      pts = Array(sides()).fill(0); hakem = Math.floor(Math.random() * n); hn = 0; newHand();
+    };
+    /* ---- engine (runs on this device for local and host games) ---- */
     const newHand = () => {
       let deck = []; for (let s = 0; s < 4; s++)for (let r = 2; r <= 14; r++) { if (n === 3 && s === 0 && r === 2) continue; deck.push({ s, r, id: s * 20 + r }); }
       deck.sort(() => Math.random() - .5); const per = n === 3 ? 17 : 13;
       hands = []; rest = []; for (let i = 0; i < n; i++) { const h = deck.splice(0, per); hands.push(sortH(h.slice(0, 5))); rest.push(h.slice(5)); }
-      won = Array(n).fill(0); trump = -1; trick = []; phase = 'trump'; hn++; msg = '';
-      if (hakem === 0) draw(); else { draw(); later(() => { pickTrump(aiTrump(hakem)); }, 1200); }
+      won = Array(n).fill(0); trump = -1; trick = []; phase = 'trump'; hn++; msg = ''; res = null; lock = false;
+      draw(); if (!seats[hakem]) later(() => { if (phase === 'trump' && !seats[hakem]) pickTrump(aiTrump(hakem)); }, 1200);
     };
     const aiTrump = s => { const sc = [0, 0, 0, 0]; hands[s].forEach(c => { sc[c.s] += 2 + (c.r >= 11 ? c.r - 9 : 0); }); return sc.indexOf(Math.max(...sc)); };
     const pickTrump = t => { trump = t; for (let i = 0; i < n; i++) { hands[i] = sortH(hands[i].concat(rest[i])); } phase = 'play'; leader = turn = hakem; msg = ''; step(); };
@@ -3770,11 +3844,19 @@ function gmPlay(g) {
       if (pw) return low(nt.length ? nt : L);
       const bt = tr.filter(c => beats(c, cb.card)); if (bt.length) return low(bt); return low(nt.length ? nt : L);
     };
-    const step = () => { draw(); if (turn !== 0) later(() => { const c = aiPick(turn); play(turn, c); }, 750); };
+    const step = () => { draw(); if (!seats[turn]) { const t0 = turn, h0 = hn; later(() => { if (turn === t0 && hn === h0 && phase === 'play' && !lock && !seats[turn]) play(turn, aiPick(turn)); }, 750); } };
+    const takeover = s => {
+      draw();
+      if (phase === 'trump' && hakem === s) later(() => { if (phase === 'trump' && !seats[hakem]) pickTrump(aiTrump(hakem)); }, 900);
+      else if (phase === 'play' && turn === s && !lock) step();
+    };
+    const doTrump = (s, t) => { if (phase !== 'trump' || hakem !== s || !(t >= 0 && t < 4)) return; pickTrump(t); };
+    const doPlay = (s, id) => { if (phase !== 'play' || turn !== s || lock) return; const c = hands[s].find(x => x.id === id); if (!c || !legal(s).includes(c)) return; play(s, c); };
     const play = (s, c) => {
       if (lock) return; hands[s] = hands[s].filter(x => x.id !== c.id); trick.push({ seat: s, card: c }); turn = (turn + 1) % n;
       if (trick.length < n) return step();
-      lock = true; draw(); later(() => {
+      lock = true; draw(); const h0 = hn; later(() => {
+        if (h0 !== hn) return;
         const w = curBest().seat; won[w]++; trick = []; leader = turn = w; lock = false;
         if (!hands[0].length) endHand(); else step();
       }, 1100);
@@ -3785,29 +3867,50 @@ function gmPlay(g) {
       if (n === 3) { if (sc.filter(x => x === mx).length === 1) win = sc.indexOf(mx); } else win = sc[0] > sc[1] ? 0 : sc[1] > sc[0] ? 1 : -1;
       let add = 1; if (win >= 0 && mx === total && n !== 3) add = 2;
       if (win >= 0) pts[win] += add;
-      msg = (win < 0 ? 'این دست مساوی شد' : win === 0 ? `✅ این دست را بردی${add === 2 ? ' (کوت! ۲ امتیاز)' : ''}` : `این دست را ${n === 4 ? 'تیم حریف' : n === 3 ? 'حریف ' + win : 'حریف'} برد`) + ` — ${sc.join(' به ')}`;
+      res = { sc, win, add };
       if (win >= 0 && sideOf(hakem) !== win) hakem = (hakem + 1) % n;
       phase = 'sum';
       const fin = pts.findIndex(p => p >= TARGET);
-      if (fin >= 0) { phase = 'over'; draw(); const mine = pts[0], other = Math.max(...pts.slice(1)); const scr = fin === 0 ? Math.min(300, 120 + (mine - other) * 30) : Math.max(10, 30 + mine * 20); return later(() => finish(scr, (fin === 0 ? '🎉 بردی! ' : 'باختی؛ ') + pts.join(' - ')), 1500); }
+      if (fin >= 0) { phase = 'over'; draw(); return later(() => finishV(viewFor(0)), 1500); }
       draw();
     };
-    const slot = (s) => {
-      const t = trick.find(x => x.seat === s), cnt = hands[s] ? hands[s].length : 0;
-      return `<div class="hks hp-${posOf(s)}${turn === s && phase === 'play' ? ' on' : ''}"><small>${names()[s]}${hakem === s ? ' 👑' : ''}${s ? ' · ' + cnt + ' کارت' : ''}</small>${t ? `<span class="pc sm${red(t.card) ? ' r' : ''}">${rl(t.card.r)}${SU[t.card.s]}</span>` : '<span class="pc sm ph"></span>'}</div>`;
+    const finishV = v => {
+      const ms = sd(v.me, v.n), mine = v.pts[ms], other = Math.max(...v.pts.filter((_, i) => i !== ms)), winMe = v.fin === ms;
+      const scr = winMe ? Math.min(300, 120 + (mine - other) * 30) : Math.max(10, 30 + mine * 20);
+      finish(scr, (winMe ? '🎉 بردی! ' : 'باختی؛ ') + [mine, ...v.pts.filter((_, i) => i !== ms)].join(' - '));
     };
+    /* ---- views: each player only gets his own cards ---- */
+    const viewFor = s => ({
+      n, me: s, names: seatNames(), hakem, turn, trump, phase, trick, counts: hands.map(h => h.length), hand: hands[s] || [],
+      legal: phase === 'play' && turn === s && !lock ? legal(s).map(c => c.id) : [], pts, won, res, lock, hn,
+      fin: phase === 'over' ? pts.findIndex(p => p >= TARGET) : -1
+    });
     const draw = () => {
-      if (phase === 'setup') return setup();
-      const mine = hands[0] || [], L = phase === 'play' && turn === 0 && !lock ? legal(0) : [];
-      const top = `<div class="hkb"><span>${trump >= 0 ? 'حکم: <b class="' + (trump === 1 || trump === 2 ? 'r' : '') + '">' + SU[trump] + ' ' + SN[trump] + '</b>' : 'حکم هنوز انتخاب نشده'}</span><span>امتیاز: ${pts.join(' - ')}</span><span>دست‌ها: ${won.length ? sideOf(0) === 0 && n === 4 ? won[0] + won[2] : won[0] : 0}</span></div>`;
+      if (phase === 'setup' || phase === 'menu' || phase === 'wait') return;
+      render(viewFor(0));
+      if (mode === 'host') seats.forEach((u, s) => { if (u && s > 0) send('st', { to: u, view: viewFor(s) }); });
+    };
+    const act = (a, v) => { if (mode === 'guest') send('act', { uid: me.id, a, v }); else if (a === 't') doTrump(0, v); else doPlay(0, v); };
+    const render = v => {
+      const nn = v.n, ms = sd(v.me, nn), others = [...Array(nn === 4 ? 2 : nn).keys()].filter(i => i !== ms), ord = [ms, ...others];
+      const nm = s => s === v.me ? 'تو' : v.names[s] + (nn === 4 && s === (v.me + 2) % 4 ? ' (هم‌تیمی)' : '');
+      const rr = s => (s - v.me + nn) % nn;
+      const resMsg = () => { const r = v.res; if (!r) return ''; const tail = ' — ' + ord.map(i => r.sc[i]).join(' به '); if (r.win < 0) return 'این دست مساوی شد' + tail; if (r.win === ms) return '✅ این دست را بردی' + (r.add === 2 ? ' (کوت! ۲ امتیاز)' : '') + tail; return 'این دست را ' + (nn === 4 ? 'تیم حریف' : 'حریف') + ' برد' + tail; };
+      const myTurn = v.phase === 'play' && v.turn === v.me && !v.lock;
+      const slot = s => {
+        const t = v.trick.find(x => x.seat === s), cnt = v.counts[s];
+        return `<div class="hks hp-${posOf(rr(s), nn)}${v.turn === s && v.phase === 'play' ? ' on' : ''}"><small>${esc(nm(s))}${v.hakem === s ? ' 👑' : ''}${s !== v.me ? ' · ' + cnt + ' کارت' : ''}</small>${t ? `<span class="pc sm${red(t.card) ? ' r' : ''}">${rl(t.card.r)}${SU[t.card.s]}</span>` : '<span class="pc sm ph"></span>'}</div>`;
+      };
+      const myWon = v.won.length ? (nn === 4 ? v.won[v.me] + v.won[(v.me + 2) % 4] : v.won[v.me]) : 0;
+      const top = `<div class="hkb"><span>${v.trump >= 0 ? 'حکم: <b class="' + (v.trump === 1 || v.trump === 2 ? 'r' : '') + '">' + SU[v.trump] + ' ' + SN[v.trump] + '</b>' : 'حکم هنوز انتخاب نشده'}</span><span>امتیاز: ${ord.map(i => v.pts[i]).join(' - ')}</span><span>دست‌ها: ${myWon}</span></div>`;
       let mid = '';
-      if (phase === 'trump') mid = hakem === 0 ? `<div class="hkm"><p>تو حاکمی 👑 — حکم را انتخاب کن:</p><div class="hksu">${SU.map((s, i) => `<button type="button" data-hsu="${i}" class="${i === 1 || i === 2 ? 'r' : ''}">${s}<small>${SN[i]}</small></button>`).join('')}</div></div>` : `<div class="hkm"><p>${names()[hakem]} حاکم است و حکم را انتخاب می‌کند…</p></div>`;
-      else if (phase === 'sum' || phase === 'over') mid = `<div class="hkm"><p>${msg}</p>${phase === 'sum' ? '<button type="button" id="hkNext" class="pri">دست بعدی ▶</button>' : ''}</div>`;
-      else mid = `<div class="hkt">${[...Array(n).keys()].map(slot).join('')}</div>`;
-      P.innerHTML = `<div class="hk">${top}${mid}<div class="psh hkh">${mine.map(c => `<button type="button" class="pc${red(c) ? ' r' : ''}${phase === 'play' && turn === 0 && !lock && !L.includes(c) ? ' dim' : ''}${c.s === trump ? ' tr' : ''}" data-c="${c.id}">${rl(c.r)}${SU[c.s]}</button>`).join('')}</div><p class="gmhint">${phase === 'play' ? (turn === 0 && !lock ? 'نوبت توست — یک کارت بزن' : 'نوبت ' + names()[turn] + '…') : ''}</p></div>`;
-      setSc((hands[0] ? hands[0].length : 0) + ' کارت');
-      P.querySelectorAll('[data-hsu]').forEach(b => b.onclick = () => pickTrump(+b.dataset.hsu));
-      P.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { if (phase !== 'play' || turn !== 0 || lock) return; const c = hands[0].find(x => x.id === +b.dataset.c); if (!legal(0).includes(c)) return toast('باید خال بازی‌شده را دنبال کنی'); play(0, c); });
+      if (v.phase === 'trump') mid = v.hakem === v.me ? `<div class="hkm"><p>تو حاکمی 👑 — حکم را انتخاب کن:</p><div class="hksu">${SU.map((s, i) => `<button type="button" data-hsu="${i}" class="${i === 1 || i === 2 ? 'r' : ''}">${s}<small>${SN[i]}</small></button>`).join('')}</div></div>` : `<div class="hkm"><p>${esc(nm(v.hakem))} حاکم است و حکم را انتخاب می‌کند…</p></div>`;
+      else if (v.phase === 'sum' || v.phase === 'over') mid = `<div class="hkm"><p>${resMsg()}</p>${v.phase === 'sum' ? (mode === 'guest' ? '<p class="gmhint">منتظر میزبان برای دست بعدی…</p>' : '<button type="button" id="hkNext" class="pri">دست بعدی ▶</button>') : ''}</div>`;
+      else mid = `<div class="hkt">${[...Array(nn).keys()].map(slot).join('')}</div>`;
+      P.innerHTML = `<div class="hk">${top}${mid}<div class="psh hkh">${v.hand.map(c => `<button type="button" class="pc${red(c) ? ' r' : ''}${myTurn && !v.legal.includes(c.id) ? ' dim' : ''}${c.s === v.trump ? ' tr' : ''}" data-c="${c.id}">${rl(c.r)}${SU[c.s]}</button>`).join('')}</div><p class="gmhint">${v.phase === 'play' ? (myTurn ? 'نوبت توست — یک کارت بزن' : 'نوبت ' + esc(nm(v.turn)) + '…') : ''}</p></div>`;
+      setSc(v.hand.length + ' کارت');
+      P.querySelectorAll('[data-hsu]').forEach(b => b.onclick = () => act('t', +b.dataset.hsu));
+      P.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { if (!myTurn) return; const id = +b.dataset.c; if (!v.legal.includes(id)) return toast('باید خال بازی‌شده را دنبال کنی'); act('p', id); });
       if ($('#hkNext')) $('#hkNext').onclick = newHand;
     };
     setup();
