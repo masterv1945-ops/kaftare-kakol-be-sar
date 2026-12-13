@@ -2138,6 +2138,13 @@ html[data-iran] .chat-h .t{padding-top:2px}
 .ugr{align-items:stretch}.ugr input{height:48px}.ugr .uge{width:64px!important;flex:none}
 .ugb button{min-height:46px;text-align:center}
 .ugpv iframe{height:auto}
+.ugtop h3{margin:0 0 10px;font-size:16px}.ugtop .gmrow{margin-bottom:6px}.ugtop .gmrow i{font-size:18px}
+#gm .mkh #ugRk{width:38px;height:38px;border-radius:50%;background:var(--panel-2);font-size:18px}
+.ugf select{padding:12px 14px;border-radius:16px!important;background:var(--panel-2);color:var(--ink);border:1px solid var(--line);width:100%}
+.ugdoc{border-radius:16px;background:var(--panel-2);padding:10px 14px;color:var(--ink);font-size:13px;line-height:1.8}.ugdoc summary{font-weight:700;cursor:pointer}.ugdoc code{direction:ltr;display:inline-block;background:rgba(127,127,127,.25);padding:0 6px;border-radius:6px;font-size:12px}.ugdoc ul{padding-inline-start:18px;margin:8px 0}
+.qzq{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:18px;background:var(--panel-2)}.qzo{display:flex;align-items:center;gap:8px}.qzo input[type=radio]{width:22px;height:22px;flex:none}.qzo input:not([type=radio]){flex:1}.qzrm{align-self:flex-start;color:#ef476f;padding:4px 8px}
+.ugpb{display:flex;align-items:center;justify-content:space-between;background:#222;color:#fff;padding:8px 14px;font-weight:700}.ugpb button{padding:8px 14px;background:#444;border-radius:12px}
+.qzo{flex-direction:row!important}.qzo input[type=radio]{width:24px!important;height:24px!important;flex:none!important;display:inline-block!important;padding:0!important}.qzo input:not([type=radio]){flex:1!important;width:auto!important}
 </style>
 </head>
 <body>
@@ -2219,7 +2226,7 @@ html[data-iran] .chat-h .t{padding-top:2px}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۹۵" title="نسخه ۲٫۹۵">۲.۹۵</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۲٫۹۵" title="نسخه ۲٫۹۵">۲.۹۵</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۹۶" title="نسخه ۲٫۹۶">۲.۹۶</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۲٫۹۶" title="نسخه ۲٫۹۶">۲.۹۶</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -3039,7 +3046,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۹۵)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۹۶)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3545,37 +3552,171 @@ const UG_TPL = `<style>
   };
 <\/script>`;
 const UG_PROMPT = `برای من یک بازی موبایلی ساده بساز. خروجی فقط یک تکه‌ی HTML کامل (با تگ style و script داخلش، بدون هیچ فایل یا لینک بیرونی و بدون اینترنت) باشد. صفحه موبایلی و تمام‌صفحه باشد و با لمس کار کند. برای ارتباط با برنامه از این دو تابع آماده استفاده کن: Kaftar.score(عدد) برای نمایش امتیاز لحظه‌ای، و Kaftar.end(عدد) وقتی بازی تمام شد (عدد = امتیاز نهایی، بین ۰ تا ۳۰۰). متن‌ها فارسی باشد. ایده‌ی بازی: `;
-function ugDoc(code) {
-  const csp = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:";
-  return '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><meta http-equiv="Content-Security-Policy" content="' + csp + '"><script>window.Kaftar={score:function(v){parent.postMessage({k:"score",v:+v||0},"*")},end:function(v){parent.postMessage({k:"end",v:+v||0},"*")}};<\/script></head><body>' + code + '</body></html>';
-}
 async function ugLoad() { try { const { data } = await sb.from('user_games').select('*').order('created_at', { ascending: false }); GM.ug = data || []; } catch (_) { GM.ug = GM.ug || []; } return GM.ug; }
+const UG_TPLS = {
+  tap: ['🕊️ کلیک‌شمار (نمونه)', UG_TPL],
+  catch: ['🧺 بگیر (سبد و میوه)', `<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#10263a,#1b3b5a);font-family:system-ui,sans-serif;color:#fff;touch-action:none}
+  canvas{display:block;width:100%;height:100%}
+<\/style>
+<canvas id="c"></canvas>
+<script>
+  const c = document.getElementById('c'), x = c.getContext('2d');
+  function fit(){ c.width = innerWidth; c.height = innerHeight; } fit(); onresize = fit;
+  let px = c.width / 2, items = [], score = 0, lives = 3, t = 0, over = false;
+  const move = e => { px = (e.touches ? e.touches[0].clientX : e.clientX); };
+  addEventListener('touchmove', move, {passive:true}); addEventListener('touchstart', move, {passive:true}); addEventListener('mousemove', move);
+  function loop(){
+    if (over) return; t++;
+    if (t % 40 === 0) items.push({x: 30 + Math.random() * (c.width - 60), y: -20, bad: Math.random() < .25, v: 2.5 + score / 40});
+    x.clearRect(0, 0, c.width, c.height); x.font = '34px serif'; x.textAlign = 'center';
+    x.fillText('🧺', px, c.height - 40);
+    items.forEach(i => { i.y += i.v; x.fillText(i.bad ? '💣' : '🍉', i.x, i.y); });
+    items = items.filter(i => {
+      if (i.y > c.height - 70 && Math.abs(i.x - px) < 40) { if (i.bad) lives--; else { score++; Kaftar.score(score); Kaftar.vibrate(15); } return false; }
+      if (i.y > c.height) { if (!i.bad) lives--; return false; } return true;
+    });
+    x.font = '20px sans-serif'; x.fillText('❤️'.repeat(Math.max(lives, 0)), c.width / 2, 30);
+    if (lives <= 0) { over = true; Kaftar.end(score * 10); x.font = '28px sans-serif'; x.fillText('تمام شد!', c.width / 2, c.height / 2); return; }
+    requestAnimationFrame(loop);
+  } loop();
+<\/script>`],
+  flap: ['🐦 پرش (بال‌زدن)', `<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#7ec8ff;touch-action:manipulation}canvas{display:block;width:100%;height:100%}
+<\/style>
+<canvas id="c"></canvas>
+<script>
+  const c = document.getElementById('c'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  let y = c.height / 2, v = 0, pipes = [], t = 0, score = 0, over = false, started = false;
+  const flap = () => { if (over) return; started = true; v = -7; Kaftar.vibrate(10); };
+  addEventListener('touchstart', e => { e.preventDefault(); flap(); }, {passive:false}); addEventListener('mousedown', flap);
+  function loop(){
+    if (over) return; x.clearRect(0, 0, c.width, c.height);
+    if (started) { t++; v += .45; y += v; if (t % 90 === 0) pipes.push({x: c.width, gap: 120 + Math.random() * (c.height - 340), done: false}); }
+    pipes.forEach(p => { p.x -= 2.6;
+      x.fillStyle = '#2e9d4f'; x.fillRect(p.x, 0, 56, p.gap); x.fillRect(p.x, p.gap + 150, 56, c.height);
+      if (!p.done && p.x + 56 < c.width * .25) { p.done = true; score++; Kaftar.score(score); }
+      if (c.width * .25 + 14 > p.x && c.width * .25 - 14 < p.x + 56 && (y - 14 < p.gap || y + 14 > p.gap + 150)) over = true; });
+    if (y > c.height || y < 0) over = true;
+    x.font = '34px serif'; x.textAlign = 'center'; x.fillText('🕊️', c.width * .25, y + 12);
+    if (!started) { x.font = '22px sans-serif'; x.fillText('برای پرش لمس کن', c.width / 2, c.height / 2); }
+    if (over) { Kaftar.end(score * 10); x.font = '28px sans-serif'; x.fillText('تمام شد!', c.width / 2, c.height / 2); return; }
+    requestAnimationFrame(loop);
+  } loop();
+<\/script>`],
+  guess: ['🔢 حدس عدد', `<style>
+  body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#1b2a41;color:#fff;font-family:system-ui,sans-serif;text-align:center}
+  input{font-size:28px;width:140px;text-align:center;border-radius:14px;border:0;padding:10px}button{font-size:20px;padding:10px 24px;border-radius:14px;border:0;background:#2fd1c0}
+<\/style>
+<h2>عددی بین ۱ تا ۱۰۰ را حدس بزن</h2>
+<input id="i" type="number" inputmode="numeric">
+<button id="g">حدس</button>
+<div id="m" style="min-height:30px"></div>
+<script>
+  const target = 1 + Math.floor(Math.random() * 100); let tries = 0;
+  g.onclick = () => { const v = +i.value; if (!v) return; tries++; Kaftar.score(tries);
+    if (v === target) { m.textContent = '🎉 درست بود در ' + tries + ' حدس'; Kaftar.end(Math.max(10, 120 - tries * 15)); }
+    else m.textContent = v < target ? '⬆️ بیشتر' : '⬇️ کمتر'; i.value = ''; };
+<\/script>`]
+};
+function ugQuizCode(title, qs) {
+  const data = JSON.stringify(qs).replace(/</g, '\\u003c');
+  return `<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;box-sizing:border-box;background:linear-gradient(160deg,#10263a,#1b3b5a);color:#fff;font-family:system-ui,sans-serif;text-align:center}
+  .o{display:block;width:100%;max-width:420px;padding:14px;margin:6px 0;border:0;border-radius:16px;font-size:17px;background:rgba(255,255,255,.14);color:#fff}
+  .ok{background:#2e9d4f}.no{background:#c0392b}
+<\/style>
+<h3>${String(title).replace(/</g, '&lt;')}</h3>
+<div id="q" style="font-size:20px;font-weight:700;max-width:420px"></div><div id="o" style="width:100%;max-width:420px"></div><div id="s"></div>
+<script>
+  const Q = ${data}; let i = 0, ok = 0, lock = false;
+  function show(){ if (i >= Q.length) { q.textContent = '🏁 تمام شد! ' + ok + ' از ' + Q.length; o.innerHTML = ''; Kaftar.end(Math.round(ok / Q.length * 100)); return; }
+    q.textContent = (i + 1) + '/' + Q.length + ' — ' + Q[i].q; o.innerHTML = ''; lock = false;
+    Q[i].a.forEach((t, k) => { const b = document.createElement('button'); b.className = 'o'; b.textContent = t;
+      b.onclick = () => { if (lock) return; lock = true; if (k === Q[i].c) { ok++; b.classList.add('ok'); Kaftar.vibrate(15); } else { b.classList.add('no'); o.children[Q[i].c].classList.add('ok'); } Kaftar.score(ok); setTimeout(() => { i++; show(); }, 900); };
+      o.appendChild(b); }); }
+  show();
+<\/script>`;
+}
+function ugDoc(code, ctx) {
+  ctx = ctx || {}; const csp = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:";
+  const shim = 'var __d=' + JSON.stringify(ctx.data || {}).replace(/</g, '\\u003c') + ';window.Kaftar={user:' + JSON.stringify(ctx.user || '').replace(/</g, '\\u003c') + ',score:function(v){parent.postMessage({k:"score",v:+v||0},"*")},end:function(v){parent.postMessage({k:"end",v:+v||0},"*")},vibrate:function(m){parent.postMessage({k:"vib",v:+m||20},"*")},save:function(key,val){__d[key]=val;parent.postMessage({k:"save",key:String(key),v:val},"*")},load:function(key,def){return key in __d?__d[key]:def}};';
+  return '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><meta http-equiv="Content-Security-Policy" content="' + csp + '"><script>' + shim + '<\/script></head><body>' + code + '</body></html>';
+}
+const ugStoreKey = id => 'kaftarUG_' + id;
+function ugCtx(id) { let d = {}; try { d = JSON.parse(localStorage.getItem(ugStoreKey(id)) || '{}'); } catch (_) {} return { data: d, user: (me && (me.display_name || me.username)) || '' }; }
+async function ugTop(game, body) {
+  const { data } = await sb.rpc('ug_top', { gid: game.id }); const l = data || [];
+  const medals = ['🥇', '🥈', '🥉'];
+  return `<div class="ugtop"><h3>🏆 رتبه‌های ${esc(game.title)}</h3>${l.length ? l.map((r, i) => `<div class="gmrow${me && r.user_id === me.id ? ' me' : ''}"><i>${medals[i] || i + 1}</i>${avatar(r.display_name || r.username, false, 'sm', r.avatar_url)}<span><b>${esc(r.display_name || r.username)}</b></span><em>${r.best}</em></div>`).join('') : '<p class="gmhint">هنوز کسی امتیاز نگرفته.</p>'}</div>`;
+}
 function ugPlay(game) {
-  const el = $('#gm'); gmStop(); GM.t0 = Date.now(); let best = 0, done = false;
-  el.innerHTML = `<div class="mkh"><button type="button" id="gmBack" aria-label="بازگشت">→</button><b>${esc(game.emoji)} ${esc(game.title)}</b><span class="gmsc" id="gmSc">0</span></div><iframe id="ugFr" class="ugfr" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>`;
-  $('#ugFr').srcdoc = ugDoc(game.code);
-  try { sb.rpc('game_played', { gid: game.id }); } catch (_) {}
+  const el = $('#gm'); gmStop(); GM.t0 = Date.now(); let done = false;
+  el.innerHTML = `<div class="mkh"><button type="button" id="gmBack" aria-label="بازگشت">→</button><b>${esc(game.emoji)} ${esc(game.title)}</b><button type="button" id="ugRk" aria-label="رتبه‌ها">🏆</button><span class="gmsc" id="gmSc">0</span></div><iframe id="ugFr" class="ugfr" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe><div id="gmRes" class="gmres" hidden></div>`;
+  const load = () => { done = false; $('#gmRes').hidden = true; $('#gmSc').textContent = '0'; GM.t0 = Date.now(); $('#ugFr').srcdoc = ugDoc(game.code, ugCtx(game.id)); };
+  load(); try { sb.rpc('game_played', { gid: game.id }); } catch (_) {}
+  const showTop = async () => { const R = $('#gmRes'); R.hidden = false; R.innerHTML = '<div class="gmbox">…</div>'; const h = await ugTop(game); R.innerHTML = `<div class="gmbox">${h}<div class="gmbtns"><button type="button" id="ugAg">دوباره</button><button type="button" id="ugX">بستن</button></div></div>`; $('#ugAg').onclick = load; $('#ugX').onclick = () => R.hidden = true; };
+  $('#ugRk').onclick = showTop;
   const onMsg = async e => {
-    const fr = $('#ugFr'); if (!fr || e.source !== fr.contentWindow || !e.data) return;
-    if (e.data.k === 'score') { best = e.data.v; $('#gmSc').textContent = best; }
-    if (e.data.k === 'end' && !done) { done = true; const v = Math.max(0, Math.min(300, Math.round(e.data.v))); $('#gmSc').textContent = v; const r = await gmReport('custom', v, true); toast(r ? 'بازی تمام شد · +' + r.gain + ' امتیاز تجربه' : 'بازی تمام شد'); }
+    const fr = $('#ugFr'); if (!fr || e.source !== fr.contentWindow || !e.data) return; const m = e.data;
+    if (m.k === 'score') $('#gmSc').textContent = m.v;
+    else if (m.k === 'vib') { try { navigator.vibrate && navigator.vibrate(Math.min(m.v, 200)); } catch (_) {} }
+    else if (m.k === 'save') { try { const d = ugCtx(game.id).data; d[m.key] = m.v; const j = JSON.stringify(d); if (j.length < 20000) localStorage.setItem(ugStoreKey(game.id), j); } catch (_) {} }
+    else if (m.k === 'end' && !done) {
+      done = true; const v = Math.max(0, Math.min(100000, Math.round(+m.v || 0))); $('#gmSc').textContent = v;
+      const r = await gmReport('custom', Math.min(v, 300), true); try { await sb.rpc('ug_submit', { gid: game.id, sc: v }); } catch (_) {}
+      toast(r ? 'بازی تمام شد · +' + r.gain + ' امتیاز تجربه' : 'بازی تمام شد'); showTop();
+    }
   };
   window.addEventListener('message', onMsg); GM.cl = () => window.removeEventListener('message', onMsg);
-  $('#gmBack').onclick = async () => { gmStop(); if (!done) await gmReport('custom', 0, false); openGames('make'); };
+  $('#gmBack').onclick = async () => { gmStop(); if (!done) await gmReport('custom', 0, false); openGames('games'); };
 }
-function ugEditor(body, game) {
-  const g = game || { title: '', emoji: '🎮', descr: '', code: UG_TPL };
+function ugQuizForm(body) {
+  let qs = [{ q: '', a: ['', '', '', ''], c: 0 }];
+  const draw = () => {
+    body.innerHTML = `<div class="ugf"><h4 class="ugh">📝 ساخت کوییز (بدون کدنویسی)</h4><input id="qzT" maxlength="40" placeholder="عنوان کوییز" value="${esc(draw.t || '')}">
+    ${qs.map((x, i) => `<div class="qzq"><b>سؤال ${i + 1}</b><input data-q="${i}" placeholder="متن سؤال" value="${esc(x.q)}">${x.a.map((o, k) => `<div class="qzo"><input type="radio" name="c${i}" data-c="${i}" value="${k}" ${x.c === k ? 'checked' : ''}><input data-a="${i}:${k}" placeholder="گزینه‌ی ${k + 1}" value="${esc(o)}"></div>`).join('')}${qs.length > 1 ? `<button type="button" data-rm="${i}" class="qzrm">حذف سؤال</button>` : ''}</div>`).join('')}
+    <div class="ugb"><button type="button" id="qzAdd">➕ سؤال جدید</button></div><p class="gmhint">گزینه‌ی درست را با دایره‌ی کنارش مشخص کن.</p>
+    <div class="ugb"><button type="button" id="qzOk" class="pri">ادامه ← بررسی و انتشار</button><button type="button" id="qzCan">انصراف</button></div></div>`;
+    const sync = () => { draw.t = $('#qzT').value; body.querySelectorAll('[data-q]').forEach(n => qs[+n.dataset.q].q = n.value); body.querySelectorAll('[data-a]').forEach(n => { const [i, k] = n.dataset.a.split(':'); qs[+i].a[+k] = n.value; }); body.querySelectorAll('[data-c]:checked').forEach(n => qs[+n.dataset.c].c = +n.value); };
+    $('#qzAdd').onclick = () => { sync(); if (qs.length < 20) qs.push({ q: '', a: ['', '', '', ''], c: 0 }); draw(); };
+    body.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { sync(); qs.splice(+b.dataset.rm, 1); draw(); });
+    $('#qzCan').onclick = () => openGames('make');
+    $('#qzOk').onclick = () => {
+      sync(); const t = (draw.t || '').trim(); if (!t) return toast('برای کوییز یک عنوان بنویس');
+      const ok = qs.filter(x => x.q.trim() && x.a.filter(o => o.trim()).length >= 2 && x.a[x.c].trim());
+      if (!ok.length) return toast('حداقل یک سؤال کامل با ۲ گزینه بنویس');
+      const clean = ok.map(x => { const keep = x.a.map((o, k) => [o.trim(), k]).filter(o => o[0]); return { q: x.q.trim(), a: keep.map(o => o[0]), c: keep.findIndex(o => o[1] === x.c) }; });
+      ugEditor(body, null, { title: t, emoji: '❓', descr: 'کوییز با ' + clean.length + ' سؤال', code: ugQuizCode(t, clean) });
+    };
+  };
+  draw();
+}
+function ugEditor(body, game, preset) {
+  const g = game || preset || { title: '', emoji: '🎮', descr: '', code: UG_TPL };
   body.innerHTML = `<div class="ugf"><div class="ugr"><input id="ugE" maxlength="4" value="${esc(g.emoji)}" class="uge"><input id="ugT" maxlength="40" placeholder="نام بازی" value="${esc(g.title)}"></div>
   <input id="ugD" maxlength="120" placeholder="توضیح کوتاه بازی" value="${esc(g.descr)}">
+  ${game ? '' : `<select id="ugTp"><option value="">— شروع از قالب آماده —</option>${Object.entries(UG_TPLS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select>`}
   <textarea id="ugC" spellcheck="false" dir="ltr" placeholder="کد HTML بازی…">${esc(g.code)}</textarea>
   <div class="ugb"><button type="button" id="ugRun">▶ اجرای آزمایشی</button><button type="button" id="ugAi">📋 کپی دستور برای هوش مصنوعی</button></div>
-  <div id="ugPv" class="ugpv" hidden><iframe id="ugPf" sandbox="allow-scripts"></iframe><button type="button" id="ugPx">✕ بستن</button></div>
-  <p class="gmhint">کد را خودت بنویس یا از هوش مصنوعی بگیر و بچسبان. فقط HTML/CSS/JS ساده؛ اینترنت و فایل بیرونی داخل بازی کار نمی‌کند.</p>
+  <div id="ugPv" class="ugpv" hidden><div class="ugpb"><span id="ugPs">0</span><button type="button" id="ugPx">✕ بستن</button></div><iframe id="ugPf" sandbox="allow-scripts"></iframe></div>
+  <details class="ugdoc"><summary>📖 راهنمای دستورها</summary><ul>
+  <li><code>Kaftar.score(عدد)</code> — نمایش امتیاز لحظه‌ای بالای صفحه</li>
+  <li><code>Kaftar.end(عدد)</code> — پایان بازی؛ امتیاز در رتبه‌ها ثبت می‌شود و امتیاز تجربه می‌گیری</li>
+  <li><code>Kaftar.user</code> — نام بازیکن</li>
+  <li><code>Kaftar.save('کلید', مقدار)</code> و <code>Kaftar.load('کلید', پیش‌فرض)</code> — ذخیره و بازیابی اطلاعات بازیکن (مثلاً رکورد)</li>
+  <li><code>Kaftar.vibrate(میلی‌ثانیه)</code> — لرزش گوشی</li></ul>
+  <p>همه‌چیز باید داخل همین کد باشد (بدون لینک و اینترنت). عکس را به‌صورت data: می‌توانی بگذاری.</p></details>
+  ${game ? '' : '<div class="ugb"><button type="button" id="ugQz">📝 ساخت کوییز بدون کد</button></div>'}
   <div class="ugb"><button type="button" id="ugPub" class="pri">🚀 ${game ? 'ذخیره‌ی تغییرات' : 'انتشار بازی'}</button><button type="button" id="ugCan">انصراف</button></div></div>`;
-  $('#ugRun').onclick = () => { $('#ugPv').hidden = false; $('#ugPf').srcdoc = ugDoc($('#ugC').value); };
+  if ($('#ugTp')) $('#ugTp').onchange = e => { const t = UG_TPLS[e.target.value]; if (!t) return; if (!$('#ugT').value.trim()) $('#ugT').value = t[0].replace(/^\S+\s/, ''); $('#ugE').value = [...t[0]][0] === '🕊' ? '🕊️' : t[0].split(' ')[0]; $('#ugC').value = t[1]; };
+  if ($('#ugQz')) $('#ugQz').onclick = () => ugQuizForm(body);
+  window.__ugPrev = e => { const f = $('#ugPf'); if (f && e.source === f.contentWindow && e.data && e.data.k === 'score') $('#ugPs').textContent = e.data.v; if (f && e.source === f.contentWindow && e.data && e.data.k === 'end') $('#ugPs').textContent = '🏁 ' + e.data.v; };
+  window.addEventListener('message', window.__ugPrev);
+  $('#ugRun').onclick = () => { $('#ugPv').hidden = false; $('#ugPs').textContent = '0'; $('#ugPf').srcdoc = ugDoc($('#ugC').value, { data: {}, user: (me && (me.display_name || me.username)) || '' }); };
   $('#ugPx').onclick = () => { $('#ugPv').hidden = true; $('#ugPf').srcdoc = ''; };
   $('#ugAi').onclick = async () => { try { await navigator.clipboard.writeText(UG_PROMPT); toast('کپی شد؛ ایده‌ی بازی را آخرش بنویس و به هوش مصنوعی بده'); } catch (_) { toast('کپی نشد'); } };
-  $('#ugCan').onclick = () => openGames('make');
+  $('#ugCan').onclick = () => { window.removeEventListener('message', window.__ugPrev); openGames('make'); };
   $('#ugPub').onclick = async () => {
     const row = { title: $('#ugT').value.trim(), emoji: ($('#ugE').value.trim() || '🎮'), descr: $('#ugD').value.trim(), code: $('#ugC').value };
     if (!row.title) return toast('برای بازی یک نام بنویس');
@@ -3585,9 +3726,11 @@ function ugEditor(body, game) {
     const q = game ? sb.from('user_games').update({ ...row, updated_at: new Date().toISOString() }).eq('id', game.id) : sb.from('user_games').insert(row);
     const { error } = await q; $('#ugPub').disabled = false;
     if (error) return toast('ذخیره نشد: ' + (error.message || ''));
+    window.removeEventListener('message', window.__ugPrev);
     toast(game ? 'ذخیره شد' : 'بازی منتشر شد 🎉'); await ugLoad(); openGames(game ? 'make' : 'games');
   };
 }
+
 function ugCard(g, mine) {
   const a = (typeof prof === 'function' && prof(g.author_id)) || {};
   return `<div class="ugcard"><button type="button" class="ugplay" data-id="${g.id}"><span class="gme">${esc(g.emoji)}</span><span class="ugi"><b>${esc(g.title)}</b><small>${esc(g.descr || '')}</small><small>👤 ${esc(a.display_name || a.username || 'کاربر')} · ▶ ${g.plays || 0}</small></span></button>${mine ? `<span class="ugact"><button type="button" data-ed="${g.id}">✏️</button><button type="button" data-del="${g.id}">🗑</button></span>` : ''}</div>`;
