@@ -2327,7 +2327,7 @@ html[data-iran] .ugr .uge{line-height:1.4!important;padding:12px 0!important;tex
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۱۱" title="نسخه ۳٫۱۱">۳.۱۱</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۱۱" title="نسخه ۳٫۱۱">۳.۱۱</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۱۲" title="نسخه ۳٫۱۲">۳.۱۲</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۱۲" title="نسخه ۳٫۱۲">۳.۱۲</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -3217,7 +3217,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۳.۱۱)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۳.۱۲)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -4036,7 +4036,7 @@ function gmPlay(g) {
     const key = {}, kd = e => { key[e.key.toLowerCase()] = 1; }, ku = e => { key[e.key.toLowerCase()] = 0; };
     document.addEventListener('keydown', kd); document.addEventListener('keyup', ku);
     const ptr = {};
-    cv.onpointerdown = e => { try { cv.setPointerCapture(e.pointerId); } catch (_) {} const r = cv.getBoundingClientRect(); ptr[e.pointerId] = { s: e.clientX - r.left < r.width / 2 ? 'L' : 'R', x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, lx: e.clientX }; };
+    cv.onpointerdown = e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) {} const r = cv.getBoundingClientRect(); ptr[e.pointerId] = { s: e.clientX - r.left < r.width / 2 ? 'L' : 'R', x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, lx: e.clientX }; };
     cv.onpointermove = e => { const p = ptr[e.pointerId]; if (!p) return; if (p.s === 'R') turnD += e.clientX - p.lx; p.lx = e.clientX; p.x = e.clientX; p.y = e.clientY; };
     cv.onpointerup = cv.onpointercancel = e => { delete ptr[e.pointerId]; };
     const free = (x, y) => map[Math.floor(y)] && map[Math.floor(y)][Math.floor(x)] === 0;
@@ -4065,8 +4065,8 @@ function gmPlay(g) {
       if (!live()) return; GM.hz = requestAnimationFrame(frame);
       const dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts; tAcc += dt; const now = performance.now();
       if (started && !over) {
-        a += turnD * .0075; turnD = 0; if (key.arrowleft || key.q) a -= 2.2 * dt; if (key.arrowright || key.e) a += 2.2 * dt;
-        let f = 0, s = 0; Object.values(ptr).forEach(p => { if (p.s === 'L') { s = Math.max(-1, Math.min(1, (p.x - p.x0) / 40)); f = Math.max(-1, Math.min(1, -(p.y - p.y0) / 40)); } });
+        a += turnD * .011; turnD = 0; if (key.arrowleft || key.q) a -= 2.2 * dt; if (key.arrowright || key.e) a += 2.2 * dt;
+        let f = 0, s = 0; Object.values(ptr).forEach(p => { if (p.s === 'L') { const jx = p.x - p.x0, jy = p.y - p.y0; s = Math.abs(jx) < 6 ? 0 : Math.max(-1, Math.min(1, jx / 40)); f = Math.abs(jy) < 6 ? 0 : Math.max(-1, Math.min(1, -jy / 40)); } });
         if (key.w || key.arrowup) f = 1; if (key.s || key.arrowdown) f = -1; if (key.d) s = 1; if (key.a) s = -1;
         const sp = 2.1 * dt, mx = (Math.cos(a) * f - Math.sin(a) * s) * sp, my = (Math.sin(a) * f + Math.cos(a) * s) * sp;
         if (can(px + mx, py, .2)) px += mx; if (can(px, py + my, .2)) py += my;
@@ -4107,6 +4107,11 @@ function gmPlay(g) {
       cx.restore();
       cx.fillStyle = vig; cx.fillRect(0, 0, W, H);
       if (started && md2 < 5) { cx.fillStyle = 'rgba(160,0,0,' + (.25 * (5 - md2) / 5 * (.6 + .4 * Math.sin(now / 120))) + ')'; cx.fillRect(0, 0, W, H); for (let i = 0; i < 160 * (5 - md2) / 5; i++) { cx.fillStyle = 'rgba(255,255,255,' + Math.random() * .08 + ')'; cx.fillRect(Math.random() * W, Math.random() * H, 2, 1); } }
+      if (started && !over) {
+        const rc = cv.getBoundingClientRect(), kx = W / rc.width, ky = H / rc.height, ps = Object.values(ptr);
+        if (!ps.length && now - t0 < 12000) { cx.globalAlpha = .35; cx.strokeStyle = '#fff'; cx.lineWidth = 3; cx.beginPath(); cx.arc(W * .2, H - 90, 46, 0, 7); cx.stroke(); cx.beginPath(); cx.arc(W * .2, H - 90, 18, 0, 7); cx.fill(); cx.font = '15px sans-serif'; cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.fillText('راه رفتن', W * .2, H - 28); cx.fillText('چرخش', W * .8, H - 28); cx.beginPath(); cx.arc(W * .8, H - 90, 46, 0, 7); cx.stroke(); cx.globalAlpha = 1; }
+        ps.forEach(p => { const bx = (p.x0 - rc.left) * kx, by = (p.y0 - rc.top) * ky; cx.globalAlpha = .5; cx.strokeStyle = '#fff'; cx.lineWidth = 3; cx.beginPath(); cx.arc(bx, by, 46, 0, 7); cx.stroke(); let tx = (p.x - p.x0) * kx, ty = (p.y - p.y0) * ky; const m = Math.hypot(tx, ty); if (m > 46) { tx *= 46 / m; ty *= 46 / m; } cx.fillStyle = p.s === 'L' ? '#7fd1ff' : '#ffd36a'; cx.beginPath(); cx.arc(bx + (p.s === 'L' ? tx : 0), by + (p.s === 'L' ? ty : 0), 20, 0, 7); cx.fill(); cx.globalAlpha = 1; });
+      }
       if (flash > 0) { cx.fillStyle = 'rgba(255,200,120,' + flash * .35 + ')'; cx.fillRect(0, 0, W, H); flash = Math.max(0, flash - dt * 2.5); }
       if (over && caught) { const age = (now - caught) / 1000, k = Math.min(1, age / .35); cx.fillStyle = 'rgba(0,0,0,' + (.55 * k) + ')'; cx.fillRect(0, 0, W, H); drawMon(W / 2 + (Math.random() - .5) * 20, H * (1.2 + age * 1.1), 0, W, 0.5, true); cx.fillStyle = 'rgba(255,0,0,' + (Math.random() * .35 * (1 - Math.min(1, age / 1.2))) + ')'; cx.fillRect(0, 0, W, H); }
     };
