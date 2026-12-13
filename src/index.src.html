@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-<head><script>try{var U=JSON.parse(localStorage.getItem("kaftarUi")||"{}");if(U.iran&&localStorage.getItem("kaftar_lang")!=="en")document.documentElement.dataset.iran="1";if(U.glass)document.documentElement.dataset.glass="1";if(U.splashBg){document.documentElement.dataset.spl="1";document.documentElement.style.setProperty("--spl",U.splashBg.indexOf("data:")==0?"url(\""+U.splashBg+"\")":U.splashBg)}}catch(e){}</script>
+<head><script>try{var U=JSON.parse(localStorage.getItem("kaftarUi")||"{}");if(U.iran&&localStorage.getItem("kaftar_lang")!=="en")document.documentElement.dataset.iran="1";if(U.irSide==="pos")document.documentElement.dataset.irside="pos";if(U.glass)document.documentElement.dataset.glass="1";if(U.splashBg){document.documentElement.dataset.spl="1";document.documentElement.style.setProperty("--spl",U.splashBg.indexOf("data:")==0?"url(\""+U.splashBg+"\")":U.splashBg)}}catch(e){}</script>
 <script>try{if(localStorage.getItem('kaftar_lang')==='en'){var h=document.documentElement;h.lang='en';h.dir='ltr';h.style.visibility='hidden';setTimeout(function(){h.style.visibility=''},2500)}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
@@ -1857,7 +1857,7 @@ html[data-iran] body,html[data-iran] button,html[data-iran] input,html[data-iran
 html[data-iran] .m .body,html[data-iran] .row .nm,html[data-iran] .row .lm,html[data-iran] p,html[data-iran] .nl{line-height:2.1!important}
 html[data-iran] #tgNav button{font-size:10.5px!important}
 html[data-iran] .tgbar h1{overflow:visible!important;padding:10px 22px 16px 14px!important;margin:-10px -14px -14px -8px!important;white-space:nowrap}
-html[data-iran] .tgbar h1::after{width:30px!important;height:20px!important;border-radius:3px;background:url(bg/flag.webp) center/100% 100% no-repeat!important;box-shadow:0 0 0 1px rgba(227,176,75,.7);vertical-align:2px!important}
+html[data-iran] .tgbar h1::after{width:30px!important;height:20px!important;border-radius:3px;background:var(--irflag) center/100% 100% no-repeat!important;box-shadow:0 0 0 1px rgba(227,176,75,.7);vertical-align:2px!important}
 html[data-iran] #side,html[data-iran] #list,html[data-iran] .sheet,html[data-iran] #setc,html[data-iran] .card{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23e3b04b' stroke-opacity='.13' stroke-width='1.2'%3E%3Cpath d='M32 4l6 12 13-3-3 13 12 6-12 6 3 13-13-3-6 12-6-12-13 3 3-13-12-6 12-6-3-13 13 3z'/%3E%3Ccircle cx='32' cy='32' r='7'/%3E%3Cpath d='M0 0l8 8M64 0l-8 8M0 64l8-8M64 64l-8-8'/%3E%3C/svg%3E")!important;background-size:64px 64px!important}
 html[data-iran][data-theme=light] #side,html[data-iran][data-theme=light] #list{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23b9852a' stroke-opacity='.2' stroke-width='1.2'%3E%3Cpath d='M32 4l6 12 13-3-3 13 12 6-12 6 3 13-13-3-6 12-6-12-13 3 3-13-12-6 12-6-3-13 13 3z'/%3E%3Ccircle cx='32' cy='32' r='7'/%3E%3Cpath d='M0 0l8 8M64 0l-8 8M0 64l8-8M64 64l-8-8'/%3E%3C/svg%3E")!important}
 
@@ -1981,7 +1981,7 @@ html[data-iran] #cal{background:var(--bg) url(bg/persepolis.svg) center/cover}
 .nsh .nsl{overflow:auto;flex:1}.nsh .nsr{display:flex;align-items:center;gap:10px;width:100%;padding:8px 6px;border-radius:14px;text-align:start;color:var(--ink)}.nsh .nsr:hover{background:var(--panel-2)}
 .nsh .nsr span{display:flex;flex-direction:column}.nsh .nsr small{color:var(--ink-2)}
 .irfl{display:none}html[data-iran] .irfl{display:block;width:84px;height:auto;margin:6px auto 0;border-radius:7px;box-shadow:0 0 0 1.5px rgba(227,176,75,.7)}
-html[data-iran] .iranbtn .irmark{background:url(bg/flag.webp) center/cover no-repeat!important;border-radius:8px;width:44px;height:30px}
+html[data-iran] .iranbtn .irmark{background:var(--irflag) center/cover no-repeat!important;border-radius:8px;width:44px;height:30px}
 .glbtn .irmark{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(160,210,255,.45)) !important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 4px 10px -4px rgba(0,60,120,.5)}
 
 /* ===== v2.88: full glass mode ===== */
@@ -1991,7 +1991,9 @@ html[data-glass]{--glbg:radial-gradient(70% 45% at 12% 8%,rgba(120,200,255,.95),
 html[data-glass]{--glt:rgba(255,255,255,.3);--glv:rgba(255,255,255,.22);--glm:rgba(255,255,255,.78)}
 @media (prefers-color-scheme:dark){html[data-glass]:not([data-theme=light]){--glt:rgba(10,20,44,.5);--glv:rgba(0,0,0,.42);--glm:rgba(14,24,48,.78)}}
 :root[data-theme=dark][data-glass]{--glt:rgba(10,20,44,.5);--glv:rgba(0,0,0,.42);--glm:rgba(14,24,48,.78)}
+html{--irflag:url(bg/flag.webp)}html[data-irside=pos]{--irflag:url(bg/flagp.webp)}
 html[data-glass][data-iran]{--glbg:linear-gradient(var(--glv),var(--glv)),url(bg/ir4.jpg)}
+html[data-glass][data-iran][data-irside=pos]{--glbg:linear-gradient(var(--glv),var(--glv)),url(bg/ip3.jpg)}
 html[data-glass][data-wallh]{--glbg:linear-gradient(var(--glv),var(--glv)),var(--wallh)}
 html[data-glass][data-glass][data-glass] body,html[data-glass][data-glass][data-glass] #app{background:var(--glbg) center/cover fixed no-repeat!important}
 html[data-glass][data-glass][data-glass] #side,html[data-glass][data-glass][data-glass] #main,html[data-glass][data-glass][data-glass] #list,html[data-glass][data-glass][data-glass] #msgs,html[data-glass][data-glass][data-glass] .side-f,html[data-glass][data-glass][data-glass] #mkt,html[data-glass][data-glass][data-glass] #cal,html[data-glass][data-glass][data-glass] #aiw{background:transparent!important}
@@ -2145,6 +2147,15 @@ html[data-iran] .chat-h .t{padding-top:2px}
 .qzq{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:18px;background:var(--panel-2)}.qzo{display:flex;align-items:center;gap:8px}.qzo input[type=radio]{width:22px;height:22px;flex:none}.qzo input:not([type=radio]){flex:1}.qzrm{align-self:flex-start;color:#ef476f;padding:4px 8px}
 .ugpb{display:flex;align-items:center;justify-content:space-between;background:#222;color:#fff;padding:8px 14px;font-weight:700}.ugpb button{padding:8px 14px;background:#444;border-radius:12px}
 .qzo{flex-direction:row!important}.qzo input[type=radio]{width:24px!important;height:24px!important;flex:none!important;display:inline-block!important;padding:0!important}.qzo input:not([type=radio]){flex:1!important;width:auto!important}
+
+/* v2.97 iran side chooser */
+#irAsk{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(4,10,20,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:20px}
+#irAsk .irbox{width:min(360px,100%);padding:20px;border-radius:28px;background:var(--panel);border:1px solid var(--line);color:var(--ink);display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#irAsk h3{margin:0;font-size:18px}#irAsk p{margin:0 0 4px;color:var(--ink-2);font-size:13px}
+#irAsk button{display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;background:var(--panel-2);color:var(--ink);text-align:start;border:1px solid var(--line)}
+#irAsk button img{width:64px;height:auto;border-radius:8px;box-shadow:0 0 0 1.5px rgba(227,176,75,.7)}#irAsk button span{display:flex;flex-direction:column}#irAsk button b{font-size:16px}#irAsk button small{color:var(--ink-2);line-height:1.5!important}
+#irAsk .irc{justify-content:center;background:transparent}
+#sIranSide[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -2226,7 +2237,7 @@ html[data-iran] .chat-h .t{padding-top:2px}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۹۶" title="نسخه ۲٫۹۶">۲.۹۶</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۲٫۹۶" title="نسخه ۲٫۹۶">۲.۹۶</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۲٫۹۷" title="نسخه ۲٫۹۷">۲.۹۷</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۲٫۹۷" title="نسخه ۲٫۹۷">۲.۹۷</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2559,7 +2570,10 @@ const WALLS = [
   ['linear-gradient(160deg,#2b2140,#40304f)', 'بنفش']
 ];
 const IR_WALLS = [['url("bg/ir1.jpg")', 'کلاژ ایران'], ['url("bg/ir2.jpg")', 'برج میلاد و تخت جمشید'], ['url("bg/ir3.jpg")', 'تخت جمشید'], ['url("bg/ir4.jpg")', 'میدان نقش جهان'], ['url("bg/ir5.jpg")', 'سی‌وسه‌پل'], ['url("bg/ir6.jpg")', 'یزد'], ['url("bg/ir7.jpg")', 'آرامگاه حافظ'], ['url("bg/ir8.jpg")', 'تهران و پارسه'], ['url("bg/ir9.jpg")', 'گلستان ایران']];
-const irWalls = key => (ui.iran && LANG !== 'en') ? IR_WALLS.map(([v, t]) => `<button type="button" data-${key}="${esc(v)}" style="background:${esc(v)} center/cover" class="${(ui[key === 'wall' ? 'wall' : 'wallH'] || '') === v ? 'on' : ''}"><span class="wl">${t}</span></button>`).join('') : '';
+const IR_WALLS_P = [['url("bg/ip7.jpg")', 'کلاژ ایران'], ['url("bg/ip8.jpg")', 'کلاژ ایران ۲'], ['url("bg/ip1.jpg")', 'تخت جمشید'], ['url("bg/ip2.jpg")', 'میلاد و آزادی'], ['url("bg/ip3.jpg")', 'میدان نقش جهان'], ['url("bg/ip4.jpg")', 'سی‌وسه‌پل'], ['url("bg/ip5.jpg")', 'یزد'], ['url("bg/ip6.jpg")', 'آرامگاه حافظ']];
+const irWallList = () => ui.irSide === 'pos' ? IR_WALLS_P : IR_WALLS;
+const irFlagSrc = () => ui.irSide === 'pos' ? 'bg/flagp.webp' : 'bg/flag.webp';
+const irWalls = key => (ui.iran && LANG !== 'en') ? irWallList().map(([v, t]) => `<button type="button" data-${key}="${esc(v)}" style="background:${esc(v)} center/cover" class="${(ui[key === 'wall' ? 'wall' : 'wallH'] || '') === v ? 'on' : ''}"><span class="wl">${t}</span></button>`).join('') : '';
 const wallRatio = el => { const r = el && el.getBoundingClientRect(); let w = r && r.width > 80 ? r.width : innerWidth, h = r && r.height > 80 ? r.height : innerHeight; return Math.min(1.9, Math.max(.45, w / h)); };
 const ACCENTS = ['#2f8fe6', '#1f8a86', '#8e5bd6', '#d6567a', '#e07a2d', '#3a9d4b', '#566573'];
 function saveUi() { SAFE(() => localStorage.setItem('kaftarUi', JSON.stringify(ui))); applyUi(); }
@@ -2637,11 +2651,24 @@ function applyCustom() {
 }
 const IR_V = [['الا یا ایها الساقی ادر کأسا و ناولها','که عشق آسان نمود اول ولی افتاد مشکل‌ها','حافظ'],['بنی‌آدم اعضای یکدیگرند','که در آفرینش ز یک گوهرند','سعدی'],['توانا بود هر که دانا بود','ز دانش دل پیر برنا بود','فردوسی'],['دوش دیدم که ملایک در میخانه زدند','گل آدم بسرشتند و به پیمانه زدند','حافظ'],['بشنو از نی چون حکایت می‌کند','از جدایی‌ها شکایت می‌کند','مولوی']];
 function irLogos() { SAFE(() => document.querySelectorAll('svg use').forEach(u => { const h = u.getAttribute('href'); if (u.parentNode && u.parentNode.nodeName === 'symbol') return; if ((ui.iran && LANG !== 'en') && h === '#pigeon') u.setAttribute('href', '#pigeonIr'); else if (!ui.iran && h === '#pigeonIr') u.setAttribute('href', '#pigeon'); })); }
-const IR_FLAG = '<img class="irflag" src="bg/flag.webp" alt="" aria-hidden="true">';
-function irVerse() { const v = IR_V[Math.floor(Math.random() * IR_V.length)]; return `<div class="irv"><span class="irorn"></span>${IR_FLAG}<span class="irfrieze"></span><div>${v[0]}</div><div>${v[1]}</div><small>— ${v[2]}</small></div>`; }
+const irFlagImg = () => `<img class="irflag" src="${irFlagSrc()}" alt="" aria-hidden="true">`;
+function irVerse() { const v = IR_V[Math.floor(Math.random() * IR_V.length)]; return `<div class="irv"><span class="irorn"></span>${irFlagImg()}<span class="irfrieze"></span><div>${v[0]}</div><div>${v[1]}</div><small>— ${v[2]}</small></div>`; }
+function askIranSide() {
+  return new Promise(res => {
+    const d = document.createElement('div'); d.id = 'irAsk';
+    d.innerHTML = `<div class="irbox"><h3>حالت ایران؛ کدام طرف؟</h3><p>طرح پرچم و عکس‌های پس‌زمینه بر اساس انتخابت تنظیم می‌شود.</p>
+    <button type="button" data-s="opp"><img src="bg/flag.webp" alt=""><span><b>اپوزیسیون</b><small>پرچم شیر و خورشید</small></span></button>
+    <button type="button" data-s="pos"><img src="bg/flagp.webp" alt=""><span><b>پوزیسیون</b><small>پرچم جمهوری اسلامی</small></span></button>
+    <button type="button" class="irc" data-s="">انصراف</button></div>`;
+    document.body.appendChild(d);
+    d.onclick = e => { const b = e.target.closest('[data-s]'); if (!b && e.target !== d) return; const v = b ? b.dataset.s : ''; d.remove(); res(v || null); };
+  });
+}
 function applyUi() {
   const r = document.documentElement; SAFE(applyEls);
   if ((ui.iran && LANG !== 'en')) r.dataset.iran = '1'; else delete r.dataset.iran;
+  if (ui.irSide === 'pos') r.dataset.irside = 'pos'; else delete r.dataset.irside;
+  SAFE(() => document.querySelectorAll('img.irfl,img.irflag').forEach(i => { const u = irFlagSrc(); if (i.getAttribute('src') !== u) i.setAttribute('src', u); }));
   if (ui.glass) r.dataset.glass = '1'; else delete r.dataset.glass;
   if (ui.iran && LANG !== 'en' && ui.accent) { r.dataset.acc = '1'; r.style.setProperty('--uacc', ui.accent); } else { delete r.dataset.acc; r.style.removeProperty('--uacc'); }
   SAFE(() => { const ib = document.getElementById('sIran'); if (ib) ib.classList.toggle('on', !!ui.iran); });
@@ -3017,7 +3044,7 @@ function openSettings() {
       <div class="seg3" id="thSeg">${[['system', 'خودکار'], ['light', 'روشن'], ['dark', 'تاریک']].map(([v, t]) => `<button type="button" data-th="${v}" class="${settings.theme === v ? 'on' : ''}">${t}</button>`).join('')}</div>
       <b style="display:block;margin:10px 0 4px">🌐 Language</b>
       <div class="seg3" id="lgSeg"><button type="button" data-lg="fa" class="${LANG === 'fa' ? 'on' : ''}">فارسی</button><button type="button" data-lg="en" class="${LANG === 'en' ? 'on' : ''}">English</button></div>
-      <button type="button" id="sIran" data-iran="1"${LANG === 'en' ? ' hidden' : ''} class="iranbtn${ui.iran ? ' on' : ''}"><i class="irmark"></i><span><b>حالت ایران</b><small>طرح کاشی و گره، فیروزه‌ای و لاجوردی، زر و شعر پارسی</small></span><em></em></button>
+      <button type="button" id="sIran" data-iran="1"${LANG === 'en' ? ' hidden' : ''} class="iranbtn${ui.iran ? ' on' : ''}"><i class="irmark"></i><span><b>حالت ایران</b><small>طرح کاشی و گره، فیروزه‌ای و لاجوردی، زر و شعر پارسی</small></span><em></em></button><button type="button" id="sIranSide" data-irsidebtn="1" class="iranbtn"${(ui.iran && LANG !== 'en') ? '' : ' hidden'}><i class="irmark"></i><span><b>تغییر طرح پرچم</b><small>${ui.irSide === 'pos' ? 'فعلاً: پوزیسیون' : 'فعلاً: اپوزیسیون'}</small></span><em></em></button>
       <button type="button" id="sGlass" data-glassbtn="1" class="iranbtn glbtn${ui.glass ? ' on' : ''}"><i class="irmark"></i><span><b>حالت تمام شیشه‌ای</b><small>همه‌چیز شیشه‌ی براق می‌شود و پس‌زمینه از پشتش پیدا است</small></span><em></em></button>
       <div class="swatches">${ACCENTS.map(c => `<button type="button" data-ac="${c}" style="background:${c}" class="${(ui.accent || ACCENTS[0]) === c ? 'on' : ''}" aria-label="رنگ"></button>`).join('')}</div>
       <button class="btn ghost" type="button" id="sStudio" style="width:100%;margin:8px 0">🎨 طراحی کامل ظاهر پیام‌رسان…</button>
@@ -3031,7 +3058,7 @@ function openSettings() {
       <div class="walls"><button type="button" data-wallh="" class="${ui.wallH ? '' : 'on'}">ساده</button>${irWalls('wallh')}<label class="up">عکس من<input type="file" id="wallHF" accept="image/*" hidden></label></div>
     </div>
     <div class="sec"><b>پس‌زمینه‌ی صفحه‌ی ورود (لودینگ کفتر)</b>
-      <div class="walls"><button type="button" data-spl="" class="${ui.splashBg ? '' : 'on'}">پیش‌فرض</button>${IR_WALLS.map(([v, t]) => `<button type="button" data-spl="${esc(v)}" style="background:${esc(v)} center/cover" class="${(ui.splashBg || '') === v ? 'on' : ''}"><span class="wl">${t}</span></button>`).join('')}<label class="up">عکس من<input type="file" id="splF" accept="image/*" hidden></label></div>
+      <div class="walls"><button type="button" data-spl="" class="${ui.splashBg ? '' : 'on'}">پیش‌فرض</button>${irWallList().map(([v, t]) => `<button type="button" data-spl="${esc(v)}" style="background:${esc(v)} center/cover" class="${(ui.splashBg || '') === v ? 'on' : ''}"><span class="wl">${t}</span></button>`).join('')}<label class="up">عکس من<input type="file" id="splF" accept="image/*" hidden></label></div>
       <button type="button" id="splPrev" class="btn" style="margin-top:10px;width:100%">پیش‌نمایش</button>
     </div>
     <div class="sec"><b>اعلان‌ها</b>
@@ -3046,7 +3073,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۲.۹۶)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۲.۹۷)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3069,9 +3096,14 @@ function openSettings() {
   </div>`);
   const c = $('#setc');
   c.onclick = async e => {
-    const t = e.target.closest('[data-th],[data-ac],[data-wall],[data-wallh],[data-spl],[data-iran],[data-glassbtn]'); if (!t || !c.contains(t)) return;
+    const t = e.target.closest('[data-th],[data-ac],[data-wall],[data-wallh],[data-spl],[data-iran],[data-irsidebtn],[data-glassbtn]'); if (!t || !c.contains(t)) return;
     if (t.dataset.glassbtn) { ui.glass = !ui.glass; saveUi(); t.classList.toggle('on', !!ui.glass); toast(ui.glass ? 'حالت شیشه‌ای فعال شد' : 'حالت شیشه‌ای خاموش شد'); return; }
-    if (t.dataset.iran) { ui.iran = !ui.iran; saveUi(); t.classList.toggle('on', !!ui.iran); toast(ui.iran ? 'حالت ایران فعال شد' : 'حالت ایران خاموش شد'); return; }
+    if (t.dataset.iran) {
+      if (ui.iran) { ui.iran = false; saveUi(); t.classList.remove('on'); toast('حالت ایران خاموش شد'); return; }
+      askIranSide().then(side => { if (!side) return; ui.iran = true; ui.irSide = side; saveUi(); t.classList.add('on'); const sb2 = $('#sIranSide'); if (sb2) sb2.hidden = false; toast('حالت ایران فعال شد'); });
+      return;
+    }
+    if (t.dataset.irsidebtn) { askIranSide().then(side => { if (!side) return; ui.irSide = side; saveUi(); toast('طرح پرچم عوض شد'); }); return; }
     if (t.dataset.th) { await saveSettings({ theme: t.dataset.th }); c.querySelectorAll('[data-th]').forEach(b => b.classList.toggle('on', b === t)); }
     if (t.dataset.ac) { ui.accent = t.dataset.ac === ACCENTS[0] ? '' : t.dataset.ac; saveUi(); c.querySelectorAll('[data-ac]').forEach(b => b.classList.toggle('on', b === t)); }
     if (t.dataset.spl !== undefined) { ui.splashBg = t.dataset.spl; saveUi(); c.querySelectorAll('[data-spl]').forEach(b => b.classList.toggle('on', b === t)); splash(1600); return; }
@@ -4579,17 +4611,18 @@ const STK_N = '😂 🤣 😍 🥰 😘 😭 😎 🥳 🤩 😴 🤯 😡 🤔 
 const STK_IR = '🇮🇷 🦁 ☀️ 🌹 🕊️ 🏛️ 🍉 🔥 🌅 👑 🐎 🦅 🌿 🫖 🍯 🌱 🧿 🪕 🎶 ⭐'.split(' ');
 let emoTab = 0;
 const irOn = () => !!(ui.iran && LANG !== 'en');
+const irNoLion = a => ui.irSide === 'pos' ? a.filter(x => x !== '🦁') : a;
 function toggleEmojis() {
   const b = $('#emojis');
   if (!b.hidden) { b.hidden = true; return; }
   const tabs = () => {
     const t = [...EMO_SETS.map(x => x[0])]; const out = t.map((e, i) => [i, e]);
-    out.push([20, '🎭']); if (irOn()) { out.push([21, '🇮🇷']); out.push([22, '🦁']); }
+    out.push([20, '🎭']); if (irOn()) { out.push([21, '🇮🇷']); out.push([22, ui.irSide === 'pos' ? '🕊️' : '🦁']); }
     return out;
   };
   const draw = () => {
     const T = tabs(); if (!T.some(x => x[0] === emoTab)) emoTab = 0;
-    const stk = emoTab >= 20, list = emoTab === 20 ? STK_N : emoTab === 21 ? EMO_IR : emoTab === 22 ? STK_IR : EMO_SETS[emoTab][1].split(' ');
+    const stk = emoTab >= 20, list = emoTab === 20 ? STK_N : emoTab === 21 ? irNoLion(EMO_IR) : emoTab === 22 ? irNoLion(STK_IR) : EMO_SETS[emoTab][1].split(' ');
     b.innerHTML = `<div class="etabs">${T.map(([i, e]) => `<button type="button" data-et="${i}" class="${i === emoTab ? 'on' : ''}">${e}</button>`).join('')}</div><div class="egrid${emoTab === 20 || emoTab === 22 ? ' stk' : ''}">${list.map(e => `<button type="button" data-e="${e}">${e}</button>`).join('')}</div>`;
   };
   draw(); b.hidden = false;
@@ -5041,7 +5074,7 @@ function msgMenu(id, x, y) {
     refreshConvs(); toast('برای همه حذف شد');
   }]);
   const m2 = $('#ctx'); m2._mid = id;
-  showCtx(x, y, m.deleted_at ? null : (irOn() ? ['🇮🇷', '🦁', '☀️', '🌹', '🕊️'] : []).concat(['👍', '❤️', '😂', '😮', '😢', '🙏', '🔥', '👏', '🎉', '😍', '🤔', '💯', '👎', '🥳']), items);
+  showCtx(x, y, m.deleted_at ? null : (irOn() ? irNoLion(['🇮🇷', '🦁', '☀️', '🌹', '🕊️']) : []).concat(['👍', '❤️', '😂', '😮', '😢', '🙏', '🔥', '👏', '🎉', '😍', '🤔', '💯', '👎', '🥳']), items);
   m2._mid = id;
 }
 $('#main').addEventListener('click', async e => {
