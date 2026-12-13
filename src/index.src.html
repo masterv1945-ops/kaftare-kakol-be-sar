@@ -763,7 +763,7 @@ h1,h2,h3{font-weight:800;line-height:1.35}
 #authBtn:disabled,#otpBtn:disabled{opacity:.85;cursor:progress}
 #authBtn:disabled::before,#otpBtn:disabled::before{content:'';width:16px;height:16px;border:2.5px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
 #authErr:not(:empty),#otpErr:not(:empty){animation:riseIn .3s var(--ease) both}
-#authForm,#otpForm{animation:fadeIn .35s ease both}
+#authForm,#otpForm,#rsForm{animation:fadeIn .35s ease both}
 .seg button.on{transition:all .25s var(--spring)}
 body.entering .side-h{animation:slideDown .6s var(--ease) both}
 body.entering .gs,body.entering .chips,body.entering .tabs{animation:slideDown .6s var(--ease) .12s both}
@@ -2239,6 +2239,31 @@ html[data-iran] .m .who{line-height:1.7!important}
       </label>
       <div class="err" id="authErr" role="alert"></div>
       <button class="btn block" id="authBtn" type="submit">ورود</button>
+      <button class="btn ghost block" id="forgotBtn" type="button" style="margin-top:10px">رمزم را فراموش کردم</button>
+    </form>
+    <form id="rsForm" hidden autocomplete="off" novalidate>
+      <p class="sub" id="rsInfo">ایمیل و نام کاربری حسابتان را بنویسید تا کد بازیابی به ایمیل بیاید.</p>
+      <label class="f" id="rsEmailF">ایمیل
+        <input id="rsEmail" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" autocomplete="email" placeholder="you@example.com">
+      </label>
+      <label class="f" id="rsUserF">نام کاربری
+        <input id="rsUser" dir="ltr" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="32" placeholder="sajad_1">
+      </label>
+      <label class="f" id="rsCodeF" hidden>کد بازیابی
+        <input id="rsCode" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="32" placeholder="------" style="letter-spacing:.35em;text-align:center;font-size:22px;font-weight:700">
+      </label>
+      <label class="f" id="rsP1F" hidden>رمز جدید
+        <input id="rsP1" type="password" dir="ltr" autocomplete="new-password" autocapitalize="none">
+      </label>
+      <label class="f" id="rsP2F" hidden>تکرار رمز جدید
+        <input id="rsP2" type="password" dir="ltr" autocomplete="new-password" autocapitalize="none">
+      </label>
+      <div class="err" id="rsErr" role="alert"></div>
+      <button class="btn block" id="rsBtn" type="submit">ارسال کد</button>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn ghost" style="flex:1" type="button" id="rsResend" hidden>ارسال دوباره کد</button>
+        <button class="btn ghost" style="flex:1" type="button" id="rsBack">بازگشت به ورود</button>
+      </div>
     </form>
     <form id="otpForm" hidden autocomplete="off">
       <p class="sub" id="otpInfo"></p>
@@ -2276,7 +2301,7 @@ html[data-iran] .m .who{line-height:1.7!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۲" title="نسخه ۳٫۲">۳.۲</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۲" title="نسخه ۳٫۲">۳.۲</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۳" title="نسخه ۳٫۳">۳.۳</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۳" title="نسخه ۳٫۳">۳.۳</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2469,6 +2494,7 @@ function setMode(m) {
   $('#authBtn').textContent = m === 'in' ? 'ورود' : 'ساخت حساب';
   $('#inPass').autocomplete = m === 'in' ? 'current-password' : 'new-password';
   $('#authErr').textContent = '';
+  $('#forgotBtn').hidden = m !== 'in';
 }
 $('#tabIn').onclick = () => setMode('in');
 $('#tabUp').onclick = () => setMode('up');
@@ -2487,7 +2513,7 @@ const FN_ERR = {
   bad_email: 'ایمیل درست نیست.', exists: 'این ایمیل قبلاً ثبت شده است. وارد شوید.',
   full: 'ظرفیت کاربران (۱۰ نفر) پر است.', too_soon: 'هنوز یک دقیقه نگذشته. کمی صبر کنید.',
   smtp_not_configured: 'سرویس ایمیل هنوز تنظیم نشده است.', send_failed: 'ارسال ایمیل ناموفق بود. چند دقیقه بعد دوباره امتحان کنید.',
-  bad_code: 'کد اشتباه است.', expired: 'کد منقضی شده یا هنوز ارسال نشده. کد تازه بگیرید.',
+  no_match: 'ایمیل و نام کاربری با هم یک حساب را نشان نمی‌دهند.', update_failed: 'تغییر رمز ممکن نشد.', bad_code: 'کد اشتباه است.', expired: 'کد منقضی شده یا هنوز ارسال نشده. کد تازه بگیرید.',
   locked: 'تعداد تلاش‌ها زیاد بود. کد تازه بگیرید.', bad_password: 'رمز باید حداقل ۶ حرف باشد.',
   bad_username: 'نام کاربری باید انگلیسی و ۳ تا ۳۲ حرف باشد.', username_taken: 'این نام کاربری قبلاً گرفته شده است. برگردید و نام دیگری بنویسید.',
   create_failed: 'ساخت حساب ممکن نشد.', db_error: 'خطای دیتابیس.', server_error: 'خطای سرور.', network: 'اتصال به سرور برقرار نشد.'
@@ -2580,6 +2606,58 @@ $('#otpForm').addEventListener('submit', async e => {
   if (!r.ok) { er.textContent = failMsg(r); b.disabled = false; return; }
   const { error } = await sb.auth.signInWithPassword({ email: pending.email, password: pending.password });
   if (error) { er.textContent = authMsg(error.message); b.disabled = false; }
+});
+
+/* ---------- forgot password ---------- */
+let rsStep = 1, rsTimer = null;
+function rsShow(step) {
+  rsStep = step;
+  $('#rsEmailF').hidden = $('#rsUserF').hidden = step !== 1;
+  $('#rsCodeF').hidden = $('#rsP1F').hidden = $('#rsP2F').hidden = step !== 2;
+  $('#rsResend').hidden = step !== 2;
+  $('#rsBtn').textContent = step === 1 ? 'ارسال کد' : 'تغییر رمز';
+  $('#rsInfo').textContent = step === 1 ? 'ایمیل و نام کاربری حسابتان را بنویسید تا کد بازیابی به ایمیل بیاید.' : 'کدی که به ' + $('#rsEmail').value.trim() + ' آمد را با رمز جدید وارد کنید.';
+  $('#rsBtn').disabled = false;
+}
+function rsCool() {
+  let n = 60; clearInterval(rsTimer); const b = $('#rsResend'); b.disabled = true; b.textContent = 'ارسال دوباره (60)';
+  rsTimer = setInterval(() => { n--; if (n <= 0) { clearInterval(rsTimer); b.disabled = false; b.textContent = 'ارسال دوباره کد'; } else b.textContent = 'ارسال دوباره (' + n + ')'; }, 1000);
+}
+$('#forgotBtn').onclick = () => {
+  $('#rsEmail').value = $('#inEmail').value.trim(); $('#rsUser').value = ''; $('#rsCode').value = ''; $('#rsP1').value = $('#rsP2').value = '';
+  $('#rsErr').textContent = ''; $('#authForm').hidden = true; $('.seg').hidden = true; $('#rsForm').hidden = false; rsShow(1);
+};
+$('#rsBack').onclick = () => { clearInterval(rsTimer); $('#rsForm').hidden = true; $('#authForm').hidden = false; $('.seg').hidden = false; $('#authBtn').disabled = false; };
+async function rsSend(resend) {
+  const er = $('#rsErr'), btn = $('#rsBtn'); er.style.color = ''; er.textContent = '';
+  const email = $('#rsEmail').value.trim().toLowerCase(), username = $('#rsUser').value.trim();
+  if (!email || !username) { er.textContent = 'ایمیل و نام کاربری را بنویسید.'; return; }
+  btn.disabled = true;
+  const r = await callAuth({ action: 'reset_send', email, username });
+  btn.disabled = false;
+  if (!r.ok) { er.textContent = failMsg(r); if (resend) rsCool(); return; }
+  rsShow(2); rsCool();
+  er.style.color = 'var(--ok)'; er.textContent = 'کد ارسال شد. ایمیل و پوشه‌ی Spam را ببینید.';
+  $('#rsCode').focus();
+}
+$('#rsResend').onclick = () => rsSend(true);
+$('#rsForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (rsStep === 1) return rsSend(false);
+  const er = $('#rsErr'), btn = $('#rsBtn'); er.style.color = ''; er.textContent = '';
+  const code = enDigits($('#rsCode').value).replace(/\s/g, ''), p1 = $('#rsP1').value, p2 = $('#rsP2').value;
+  if (!/^\d{4,10}$/.test(code)) { er.textContent = 'کد را وارد کنید.'; return; }
+  if (p1.length < 6) { er.textContent = 'رمز باید حداقل ۶ حرف باشد.'; return; }
+  if (p1 !== p2) { er.textContent = 'رمزها یکسان نیستند.'; return; }
+  btn.disabled = true;
+  const email = $('#rsEmail').value.trim().toLowerCase();
+  const r = await callAuth({ action: 'reset_confirm', email, username: $('#rsUser').value.trim(), code, password: p1 });
+  if (!r.ok) { er.textContent = failMsg(r); btn.disabled = false; return; }
+  clearInterval(rsTimer);
+  $('#rsForm').hidden = true; $('#authForm').hidden = false; $('.seg').hidden = false; $('#authBtn').disabled = false;
+  $('#inEmail').value = email; $('#inPass').value = '';
+  $('#authErr').style.color = 'var(--ok)'; $('#authErr').textContent = 'رمز عوض شد. با رمز جدید وارد شوید.';
+  setTimeout(() => { $('#authErr').style.color = ''; }, 8000);
 });
 
 sb.auth.getSession().then(({ data }) => { authTok = (data.session && data.session.access_token) || ''; data.session ? boot(data.session.user) : showAuth(); });
@@ -3113,7 +3191,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۳.۲)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۳.۳)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
