@@ -2171,6 +2171,18 @@ html[data-iran] .m .who{line-height:1.7!important}
 /* v2.100 image stickers */
 .egrid.stki{grid-template-columns:repeat(2,1fr)}.egrid.stki button{height:auto;padding:8px}.egrid.stki img{width:100%;max-height:96px;object-fit:contain;border-radius:10px}
 .m .body.stkimg{background:none!important;padding:0!important}.m .body.stkimg img{display:block;width:170px;max-width:100%;height:auto}
+/* v3.1 more games */
+.gmxo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:340px}.gmxo button{aspect-ratio:1;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.25);font-size:44px;display:grid;place-items:center}
+.gmsim{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:340px}.gmsim button{aspect-ratio:1;border-radius:28px;background:var(--c);opacity:.45;border:0;transition:.12s}.gmsim button.on{opacity:1;transform:scale(1.04);box-shadow:0 0 30px var(--c)}
+.gmmn{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;width:100%;max-width:380px}.gmmn button{aspect-ratio:1;border-radius:10px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.2);font-size:16px;font-weight:800;color:#fff;display:grid;place-items:center;font-family:system-ui,sans-serif;padding:0}.gmmn button.o{background:rgba(0,0,0,.35)}.gmmn .n1{color:#4895ef}.gmmn .n2{color:#2fd1c0}.gmmn .n3{color:#ef476f}.gmmn .n4,.gmmn .n5{color:#ffd166}
+.gmps{display:flex;flex-direction:column;gap:10px;width:100%;max-width:440px;align-items:center}.psi{font-size:13px;color:var(--ink);text-shadow:0 1px 6px rgba(0,0,0,.6);text-align:center}
+.pst,.psh{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:74px;padding:10px;border-radius:20px;background:rgba(0,0,0,.28);width:100%;box-sizing:border-box;align-items:center}
+.pc{width:50px;height:72px;border-radius:10px;background:#fff;color:#111;font-weight:800;font-size:17px;font-family:system-ui,sans-serif!important;box-shadow:0 4px 10px rgba(0,0,0,.4);border:2px solid transparent;padding:0;line-height:1!important}.pc.r{color:#d62839}.pc.s{border-color:#2fd1c0;transform:translateY(-6px)}.pc.a{border-color:#ffd166;transform:translateY(-8px)}
+#psGo[disabled]{opacity:.4}
+.ugai{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:20px;background:linear-gradient(145deg,rgba(123,97,255,.28),rgba(47,209,192,.18));border:1px solid rgba(255,255,255,.2)}
+.ugai>button{padding:14px;border-radius:16px;background:var(--accent);color:#fff;font-weight:800}.ugai #ugAiP{display:flex;flex-direction:column;gap:8px}.ugai #ugAiP[hidden]{display:none}
+.ugai .ugait{height:auto!important;min-height:90px!important;font:14px/1.6 inherit!important;text-align:start!important;white-space:pre-wrap!important}
+.ugai #ugAiGo{padding:12px;border-radius:16px;background:var(--accent);color:#fff;font-weight:800}.ugai #ugAiGo[disabled]{opacity:.6}
 </style>
 </head>
 <body>
@@ -2252,7 +2264,7 @@ html[data-iran] .m .who{line-height:1.7!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۰" title="نسخه ۳٫۰">۳.۰</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۰" title="نسخه ۳٫۰">۳.۰</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۱" title="نسخه ۳٫۱">۳.۱</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۱" title="نسخه ۳٫۱">۳.۱</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -3089,7 +3101,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۳.۰)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۳.۱)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3447,7 +3459,7 @@ const GM = { stats: null, t0: 0, cur: null, tim: null, board: null };
 const gmLv = xp => { const L = Math.floor(Math.sqrt(Math.max(0, xp) / 40)) + 1, a = 40 * (L - 1) * (L - 1), b = 40 * L * L; return { L, p: Math.min(1, (xp - a) / (b - a)), a, b }; };
 const gmTitle = L => L >= 20 ? 'سیمرغ' : L >= 15 ? 'شاهین' : L >= 10 ? 'کفتر طلایی' : L >= 6 ? 'کفتر چابک' : L >= 3 ? 'کفتر نوپا' : 'جوجه کفتر';
 const gmDur = s => { s = Math.floor(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + ' ساعت و ' + m + ' دقیقه' : m ? m + ' دقیقه و ' + (s % 60) + ' ثانیه' : s + ' ثانیه'; };
-const GM_LIST = [['memory', '🧠', 'حافظه', 'جفت‌های یکسان را پیدا کن'], ['g2048', '🔢', '۲۰۴۸', 'عددها را ادغام کن'], ['snake', '🐍', 'مار', 'غذا بخور و بزرگ شو'], ['tap', '🕊️', 'شکار کفتر', '۳۰ ثانیه، به کفترها بزن']];
+const GM_LIST = [['memory', '🧠', 'حافظه', 'جفت‌های یکسان را پیدا کن'], ['g2048', '🔢', '۲۰۴۸', 'عددها را ادغام کن'], ['snake', '🐍', 'مار', 'غذا بخور و بزرگ شو'], ['tap', '🕊️', 'شکار کفتر', '۳۰ ثانیه، به کفترها بزن'], ['pasur', '🃏', 'پاسور', 'مقابل کامپیوتر؛ جمع ۱۱ و سور'], ['xo', '⭕', 'دوز', 'مقابل هوش مصنوعی'], ['simon', '🎨', 'سایمون', 'ترتیب رنگ‌ها را تکرار کن'], ['mines', '💣', 'مین‌یاب', 'مین‌ها را پیدا نکن، خانه‌های سالم را باز کن']];
 async function gmLoad() {
   try { const { data } = await sb.rpc('game_board'); GM.board = data || []; GM.stats = (GM.board.find(x => x.id === me.id)) || { xp: 0, play_seconds: 0, games: 0 }; } catch (_) { GM.board = GM.board || []; GM.stats = GM.stats || { xp: 0, play_seconds: 0, games: 0 }; }
 }
@@ -3572,6 +3584,77 @@ function gmPlay(g) {
       sn.unshift(h); if (eat) { sc += 3; setSc(sc); rf(); if (spd > 80) { spd -= 4; clearInterval(GM.tim); GM.tim = setInterval(tick, spd); } } else sn.pop(); paint();
     };
     GM.tim = setInterval(tick, spd); paint();
+  } else if (g === 'xo') {
+    const B = Array(9).fill(''), L = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+    const win = (b, p) => L.some(l => l.every(i => b[i] === p)), full = b => b.every(Boolean);
+    const mm = (b, p) => { if (win(b, 'O')) return 1; if (win(b, 'X')) return -1; if (full(b)) return 0; let best = p === 'O' ? -2 : 2; for (let i = 0; i < 9; i++) if (!b[i]) { b[i] = p; const v = mm(b, p === 'O' ? 'X' : 'O'); b[i] = ''; best = p === 'O' ? Math.max(best, v) : Math.min(best, v); } return best; };
+    const ai = () => { let bi = -1, bv = -2; const opts = []; for (let i = 0; i < 9; i++) if (!B[i]) { B[i] = 'O'; const v = mm(B, 'X'); B[i] = ''; if (v > bv) { bv = v; opts.length = 0; } if (v === bv) opts.push(i); } bi = opts[Math.floor(Math.random() * opts.length)]; B[bi] = 'O'; };
+    const draw = () => { P.innerHTML = '<div class="gmxo">' + B.map((v, i) => `<button type="button" data-i="${i}" class="${v}">${v === 'X' ? '❌' : v === 'O' ? '⭕' : ''}</button>`).join('') + '</div><p class="gmhint">تو ❌ هستی؛ اول تو شروع کن</p>'; P.querySelectorAll('.gmxo button').forEach(b => b.onclick = () => move(+b.dataset.i)); };
+    const move = i => { if (done || B[i]) return; B[i] = 'X'; if (win(B, 'X')) { draw(); return finish(100, 'بردی! 🎉'); } if (full(B)) { draw(); return finish(40, 'مساوی'); } ai(); draw(); if (win(B, 'O')) return finish(10, 'باختی'); if (full(B)) return finish(40, 'مساوی'); };
+    draw();
+  } else if (g === 'simon') {
+    const C = ['#ef476f', '#ffd166', '#2fd1c0', '#4895ef']; let seq = [], idx = 0, busy = true, lv = 0;
+    P.innerHTML = '<div class="gmsim">' + C.map((c, i) => `<button type="button" data-i="${i}" style="--c:${c}"></button>`).join('') + '</div><p class="gmhint" id="smT">به ترتیب نگاه کن…</p>';
+    const pads = [...P.querySelectorAll('.gmsim button')], flash = i => { pads[i].classList.add('on'); setTimeout(() => pads[i].classList.remove('on'), 320); };
+    const round = () => { if (done || !$('#smT')) return; seq.push(Math.floor(Math.random() * 4)); lv = seq.length - 1; setSc('لول ' + seq.length); busy = true; idx = 0; $('#smT').textContent = 'نگاه کن…'; seq.forEach((s, k) => setTimeout(() => flash(s), 700 + k * 520)); setTimeout(() => { busy = false; if ($('#smT')) $('#smT').textContent = 'نوبت توست'; }, 700 + seq.length * 520); };
+    pads.forEach(b => b.onclick = () => { if (busy || done) return; const i = +b.dataset.i; flash(i); if (seq[idx] !== i) { busy = true; return finish(lv * 10, 'اشتباه شد! به لول ' + seq.length + ' رسیدی'); } idx++; if (idx === seq.length) { busy = true; setTimeout(round, 700); } });
+    GM.tim = null; setTimeout(round, 400);
+  } else if (g === 'mines') {
+    const N = 8, M = 10; let cells = null, flagMode = false, open = 0, over = false;
+    const nb = (i) => { const x = i % N, y = Math.floor(i / N), r = []; for (let dy = -1; dy <= 1; dy++)for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const a = x + dx, b = y + dy; if (a >= 0 && b >= 0 && a < N && b < N) r.push(b * N + a); } return r; };
+    const init = safe => { cells = Array.from({ length: N * N }, () => ({ m: 0, o: 0, f: 0, n: 0 })); let k = 0; while (k < M) { const i = Math.floor(Math.random() * N * N); if (i === safe || nb(safe).includes(i) || cells[i].m) continue; cells[i].m = 1; k++; } cells.forEach((c, i) => c.n = nb(i).filter(j => cells[j].m).length); };
+    const draw = () => { P.innerHTML = `<div class="gmmn">${Array.from({ length: N * N }, (_, i) => { const c = cells ? cells[i] : { o: 0, f: 0 }; return `<button type="button" data-i="${i}" class="${c.o ? 'o' : ''} n${c.o ? c.n : ''}">${c.o ? (c.m ? '💣' : c.n || '') : c.f ? '🚩' : ''}</button>`; }).join('')}</div><div class="ugb" style="max-width:380px;width:100%"><button type="button" id="mnF">${flagMode ? '🚩 حالت پرچم (روشن)' : '👆 حالت باز کردن'}</button></div><p class="gmhint">۱۰ مین پنهان است؛ همه‌ی خانه‌های سالم را باز کن</p>`; P.querySelectorAll('.gmmn button').forEach(b => b.onclick = () => tap(+b.dataset.i)); $('#mnF').onclick = () => { flagMode = !flagMode; draw(); }; };
+    const flood = i => { const st = [i]; while (st.length) { const j = st.pop(), c = cells[j]; if (c.o || c.f) continue; c.o = 1; open++; if (!c.n) nb(j).forEach(k => { if (!cells[k].o) st.push(k); }); } };
+    const tap = i => { if (over || done) return; if (!cells) init(i); const c = cells[i]; if (flagMode) { if (!c.o) c.f = !c.f; draw(); return; } if (c.f || c.o) return; if (c.m) { over = true; cells.forEach(x => { if (x.m) x.o = 1; }); draw(); return finish(open * 2, 'روی مین رفتی 💥'); } flood(i); draw(); setSc(open + '/' + (N * N - M)); if (open >= N * N - M) { over = true; finish(Math.max(80, 300 - Math.round((Date.now() - GM.t0) / 1000) * 2), 'همه را پیدا کردی! 🎉'); } };
+    draw();
+  } else if (g === 'pasur') {
+    const SU = ['♣', '♦', '♥', '♠'], RK = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+    let deck = []; for (let s = 0; s < 4; s++)for (let r = 1; r <= 13; r++) deck.push({ s, r, id: s * 13 + r });
+    deck.sort(() => Math.random() - .5);
+    let table = []; while (table.length < 4) { const c = deck.pop(); if (c.r === 11) { deck.unshift(c); continue; } table.push(c); }
+    const hand = [[], []], caps = [[], []], sur = [0, 0]; let turn = 0, last = 0, sel = [], armed = null, over = false;
+    const deal = () => { for (let k = 0; k < 4; k++) { hand[0].push(deck.pop()); hand[1].push(deck.pop()); } };
+    deal();
+    const lab = c => RK[c.r - 1] + SU[c.s], red = c => c.s === 1 || c.s === 2;
+    const pts = c => (c.s === 1 && c.r === 10 ? 4 : c.s === 0 && c.r === 2 ? 2 : c.r === 1 || c.r === 11 ? 2 : c.s === 0 ? 1.2 : 1);
+    const part = (cs, t) => { if (!cs.length) return true; const [f, ...rest] = cs; const n = rest.length; for (let m = 0; m < (1 << n); m++) { let sum = f.r, grp = []; const rem = []; for (let i = 0; i < n; i++) { if (m & (1 << i)) { sum += rest[i].r; grp.push(i); } else rem.push(rest[i]); } if (sum === t && part(rem, t)) return true; } return false; };
+    const valid = (card, cs) => {
+      if (card.r === 11) return cs.length > 0 && cs.every(c => c.r < 12) && cs.length === table.filter(c => c.r < 12).length;
+      if (card.r >= 12) return cs.length === 1 && cs[0].r === card.r;
+      return cs.length > 0 && cs.every(c => c.r <= 10) && part(cs, 11 - card.r);
+    };
+    const best = (card) => { // AI: best capture set
+      if (card.r === 11) { const t = table.filter(c => c.r < 12); return t.length ? t : null; }
+      if (card.r >= 12) { const t = table.filter(c => c.r === card.r); return t.length ? [t[0]] : null; }
+      const nums = table.filter(c => c.r <= 10); let bs = null, bv = 0; const n = nums.length;
+      for (let m = 1; m < (1 << n); m++) { const cs = nums.filter((_, i) => m & (1 << i)); const v = cs.reduce((a, c) => a + pts(c), 0); if (v > bv && part(cs, 11 - card.r)) { bv = v; bs = cs; } }
+      return bs;
+    };
+    const take = (who, card, cs) => {
+      hand[who] = hand[who].filter(c => c.id !== card.id);
+      if (cs && cs.length) { const ids = cs.map(c => c.id); table = table.filter(c => !ids.includes(c.id)); caps[who].push(card, ...cs); last = who; if (!table.length && card.r !== 11) sur[who]++; }
+      else table.push(card);
+    };
+    const finishGame = () => {
+      over = true; caps[last].push(...table); table = [];
+      const pt = [0, 0]; for (let w = 0; w < 2; w++) { caps[w].forEach(c => { if (c.s === 1 && c.r === 10) pt[w] += 3; if (c.s === 0 && c.r === 2) pt[w] += 2; if (c.r === 1 || c.r === 11) pt[w] += 1; }); pt[w] += sur[w] * 5; if (caps[w].filter(c => c.s === 0).length >= 7) pt[w] += 7; }
+      if (caps[0].length > caps[1].length) pt[0] += 3; else if (caps[1].length > caps[0].length) pt[1] += 3;
+      draw(); const sc = Math.max(10, Math.min(300, 100 + (pt[0] - pt[1]) * 8));
+      finish(sc, (pt[0] > pt[1] ? '🎉 بردی! ' : pt[0] < pt[1] ? 'باختی؛ ' : 'مساوی؛ ') + pt[0] + ' به ' + pt[1]);
+    };
+    const next = () => { if (!hand[0].length && !hand[1].length) { if (deck.length) deal(); else return finishGame(); } draw(); if (turn === 1) setTimeout(aiMove, 800); };
+    const aiMove = () => { if (over || done || !$('#gmPlay')) return; let bc = null, bs = null, bv = -1; hand[1].forEach(c => { const s = best(c); const v = s ? s.reduce((a, x) => a + pts(x), 0) + pts(c) + (s.length === table.length && c.r !== 11 ? 6 : 0) - (c.r === 11 && s.length < 2 ? 3 : 0) : -1; if (v > bv) { bv = v; bc = c; bs = s; } }); if (!bs) { bc = hand[1].slice().sort((a, b) => pts(a) - pts(b))[0]; } take(1, bc, bs); turn = 0; sel = []; armed = null; next(); };
+    const draw = () => {
+      P.innerHTML = `<div class="gmps"><div class="psi">🤖 حریف: ${hand[1].length} کارت در دست · ${caps[1].length} کارت گرفته</div><div class="pst">${table.map(c => `<button type="button" class="pc${red(c) ? ' r' : ''}${sel.includes(c.id) ? ' s' : ''}" data-t="${c.id}">${lab(c)}</button>`).join('') || '<small>میز خالی</small>'}</div>
+      <div class="psi">${turn === 0 ? (armed ? 'کارت‌های روی میز را انتخاب کن و «بگیر» را بزن، یا بینداز' : 'یک کارت از دستت بزن') : 'نوبت حریف…'} · تو: ${caps[0].length} کارت${sur[0] ? ' · سور ' + sur[0] : ''}</div>
+      <div class="psh">${hand[0].map(c => `<button type="button" class="pc${red(c) ? ' r' : ''}${armed && armed.id === c.id ? ' a' : ''}" data-h="${c.id}">${lab(c)}</button>`).join('')}</div>
+      <div class="ugb"><button type="button" id="psGo" class="pri"${armed && turn === 0 ? '' : ' disabled'}>${sel.length ? 'بگیر' : 'بینداز روی میز'}</button></div><p class="gmhint">J همه را می‌گیرد (به‌جز Q و K) · Q و K هم‌خودشان را · عددها مجموع ۱۱ (A=۱)</p></div>`;
+      setSc((hand[0].length + deck.length / 2 | 0) + ' کارت مانده');
+      P.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { if (turn || over) return; armed = hand[0].find(c => c.id === +b.dataset.h); sel = armed.r === 11 ? table.filter(c => c.r < 12).map(c => c.id) : []; draw(); });
+      P.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { if (turn || !armed || armed.r === 11) return; const id = +b.dataset.t; sel = sel.includes(id) ? sel.filter(x => x !== id) : sel.concat(id); draw(); });
+      $('#psGo').onclick = () => { if (!armed || turn || over) return; const cs = table.filter(c => sel.includes(c.id)); if (cs.length) { if (!valid(armed, cs)) return toast('این ترکیب درست نیست'); take(0, armed, cs); } else take(0, armed, null); armed = null; sel = []; turn = 1; next(); };
+    };
+    draw();
   } else if (g === 'tap') {
     let sc = 0, left = 30; P.innerHTML = '<div class="gmtap" id="gmTap"></div><p class="gmhint" id="gmT">۳۰ ثانیه</p>'; const A = $('#gmTap');
     const spawn = () => { const b = document.createElement('button'), bomb = Math.random() < .2; b.type = 'button'; b.className = 'gmt'; b.textContent = bomb ? '💣' : '🕊️'; b.style.left = Math.random() * 82 + '%'; b.style.top = Math.random() * 82 + '%'; b.onpointerdown = () => { sc = Math.max(0, sc + (bomb ? -3 : 2)); setSc(sc); b.remove(); }; A.appendChild(b); setTimeout(() => b.remove(), bomb ? 1500 : 1100); };
@@ -3687,6 +3770,20 @@ function ugQuizCode(title, qs) {
   show();
 <\/script>`;
 }
+const UG_SYS = `تو یک برنامه‌نویس بازی‌های موبایلی هستی. یک بازی کامل با HTML+CSS+JavaScript بنویس. قوانین سخت:
+- خروجی فقط یک بلوک کد \`\`\`html باشد و بیرونش هیچ توضیحی ننویس.
+- همه‌چیز در یک تکه‌کد باشد (تگ style و script داخلش)؛ هیچ فایل، لینک، فونت، کتابخانه یا درخواست اینترنتی نداشته باش.
+- صفحه موبایلی، تمام‌صفحه و ریسپانسیو باشد (height:100vh، بدون اسکرول)، با لمس (touchstart/click) کار کند، دکمه‌ها بزرگ باشند.
+- متن‌ها فارسی و راست‌به‌چپ باشد. ظاهر زیبا با رنگ‌های تیره و شیشه‌ای.
+- برای ارتباط با برنامه این توابع از قبل وجود دارند: Kaftar.score(عدد) برای نمایش امتیاز لحظه‌ای؛ Kaftar.end(عدد) وقتی بازی تمام شد (امتیاز نهایی بین ۰ تا ۳۰۰)؛ Kaftar.user نام بازیکن؛ Kaftar.save('کلید', مقدار) و Kaftar.load('کلید', پیش‌فرض) برای ذخیره‌ی رکورد؛ Kaftar.vibrate(میلی‌ثانیه).
+- حتماً در پایان بازی Kaftar.end را صدا بزن. کد زیر ۲۰ کیلوبایت و بدون خطا باشد.`;
+async function ugAskAi(model, idea, code) {
+  const content = UG_SYS + (code && code.trim().length > 60 ? '\n\nاین کد فعلی بازی است:\n```html\n' + code + '\n```\n\nتغییر یا بهبود خواسته‌شده (کد کامل اصلاح‌شده را برگردان): ' : '\n\nایده‌ی بازی: ') + idea;
+  const r = await sb.functions.invoke('ai-chat', { body: { messages: [{ role: 'user', content }], model } });
+  const d = r && r.data; if (r.error || !d || d.error || !d.text) throw new Error((d && d.error) || (r.error && r.error.message) || 'خالی');
+  const m = /```(?:html)?\s*\n([\s\S]*?)```/i.exec(d.text) || /```(?:html)?\s*\n([\s\S]*)$/i.exec(d.text);
+  return (m ? m[1] : d.text).trim();
+}
 function ugDoc(code, ctx) {
   ctx = ctx || {}; const csp = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:";
   const shim = 'var __d=' + JSON.stringify(ctx.data || {}).replace(/</g, '\\u003c') + ';window.Kaftar={user:' + JSON.stringify(ctx.user || '').replace(/</g, '\\u003c') + ',score:function(v){parent.postMessage({k:"score",v:+v||0},"*")},end:function(v){parent.postMessage({k:"end",v:+v||0},"*")},vibrate:function(m){parent.postMessage({k:"vib",v:+m||20},"*")},save:function(key,val){__d[key]=val;parent.postMessage({k:"save",key:String(key),v:val},"*")},load:function(key,def){return key in __d?__d[key]:def}};';
@@ -3747,6 +3844,10 @@ function ugEditor(body, game, preset) {
   <input id="ugD" maxlength="120" placeholder="توضیح کوتاه بازی" value="${esc(g.descr)}">
   ${game ? '' : `<select id="ugTp"><option value="">— شروع از قالب آماده —</option>${Object.entries(UG_TPLS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select>`}
   <textarea id="ugC" spellcheck="false" dir="ltr" placeholder="کد HTML بازی…">${esc(g.code)}</textarea>
+  <div class="ugai"><button type="button" id="ugAiOn" class="pri">🤖 بساز با هوش مصنوعی کفتر</button>
+  <div id="ugAiP" hidden><select id="ugAiM"><option value="luna">ChatGPT Luna (پیش‌فرض)</option><option value="gemini">Gemini 3.5 Flash</option><option value="oss120">GPT-OSS 120B (کدنویسی)</option><option value="qwen">Qwen 3.8 27B</option></select>
+  <textarea id="ugAiT" class="ugait" rows="3" placeholder="ایده‌ات را بنویس؛ مثلاً: یک بازی که کفتر از بین لوله‌ها رد می‌شود… اگر کدی داری، تغییر دلخواهت را بنویس: مثلاً «سرعت را کمتر کن و رنگ‌ها را آبی کن»"></textarea>
+  <button type="button" id="ugAiGo" class="pri">✨ ساخت / اعمال تغییر</button><p class="gmhint">هوش مصنوعی کد بازی را می‌نویسد و داخل کادر زیر می‌گذارد. بعد «اجرای آزمایشی» را بزن؛ اگر خوب نبود دوباره تغییر بخواه. حدود ۳۰ تا ۶۰ ثانیه طول می‌کشد.</p></div></div>
   <div class="ugb"><button type="button" id="ugRun">▶ اجرای آزمایشی</button><button type="button" id="ugAi">📋 کپی دستور برای هوش مصنوعی</button></div>
   <div id="ugPv" class="ugpv" hidden><div class="ugpb"><span id="ugPs">0</span><button type="button" id="ugPx">✕ بستن</button></div><iframe id="ugPf" sandbox="allow-scripts"></iframe></div>
   <details class="ugdoc"><summary>📖 راهنمای دستورها</summary><ul>
@@ -3765,6 +3866,19 @@ function ugEditor(body, game, preset) {
   $('#ugRun').onclick = () => { $('#ugPv').hidden = false; $('#ugPs').textContent = '0'; $('#ugPf').srcdoc = ugDoc($('#ugC').value, { data: {}, user: (me && (me.display_name || me.username)) || '' }); };
   $('#ugPx').onclick = () => { $('#ugPv').hidden = true; $('#ugPf').srcdoc = ''; };
   $('#ugAi').onclick = async () => { try { await navigator.clipboard.writeText(UG_PROMPT); toast('کپی شد؛ ایده‌ی بازی را آخرش بنویس و به هوش مصنوعی بده'); } catch (_) { toast('کپی نشد'); } };
+  $('#ugAiOn').onclick = () => { const q = $('#ugAiP'); q.hidden = !q.hidden; };
+  $('#ugAiGo').onclick = async () => {
+    const idea = $('#ugAiT').value.trim(); if (!idea) return toast('ایده یا تغییر دلخواهت را بنویس');
+    const btn = $('#ugAiGo'); btn.disabled = true; btn.textContent = '⏳ در حال ساخت…';
+    try {
+      const cur = $('#ugC').value, isTpl = Object.values(UG_TPLS).some(t => t[1] === cur);
+      const code = await ugAskAi($('#ugAiM').value, idea, isTpl ? '' : cur);
+      if (code.length < 40) throw new Error('short');
+      $('#ugC').value = code; if (!$('#ugT').value.trim()) $('#ugT').value = idea.slice(0, 30);
+      toast('کد ساخته شد؛ اجرای آزمایشی را بزن'); $('#ugRun').click();
+    } catch (e) { toast('هوش مصنوعی پاسخ نداد؛ دوباره امتحان کن یا مدل دیگری بگذار'); }
+    btn.disabled = false; btn.textContent = '✨ ساخت / اعمال تغییر';
+  };
   $('#ugCan').onclick = () => { window.removeEventListener('message', window.__ugPrev); openGames('make'); };
   $('#ugPub').onclick = async () => {
     const row = { title: $('#ugT').value.trim(), emoji: ($('#ugE').value.trim() || '🎮'), descr: $('#ugD').value.trim(), code: $('#ugC').value };
