@@ -2183,6 +2183,18 @@ html[data-iran] .m .who{line-height:1.7!important}
 .ugai>button{padding:14px;border-radius:16px;background:var(--accent);color:#fff;font-weight:800}.ugai #ugAiP{display:flex;flex-direction:column;gap:8px}.ugai #ugAiP[hidden]{display:none}
 .ugai .ugait{height:auto!important;min-height:90px!important;font:14px/1.6 inherit!important;text-align:start!important;white-space:pre-wrap!important}
 .ugai #ugAiGo{padding:12px;border-radius:16px;background:var(--accent);color:#fff;font-weight:800}.ugai #ugAiGo[disabled]{opacity:.6}
+/* v3.2 hokm */
+.hkset{display:flex;flex-direction:column;gap:10px;width:100%;max-width:420px;text-align:center;color:var(--ink)}.hkset h3{margin:0;font-size:22px}.hkset p{margin:0;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.hkset button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.25);color:var(--ink)}.hkset button b{font-size:17px}.hkset button small{color:var(--ink-2);line-height:1.5!important}
+.hk{display:flex;flex-direction:column;gap:10px;width:100%;max-width:460px;align-items:center}.hkb{display:flex;justify-content:space-between;gap:8px;width:100%;font-size:13px;color:var(--ink);padding:8px 12px;border-radius:16px;background:rgba(0,0,0,.35)}.hkb b.r,.hkb .r{color:#ff6b81}
+.hkt{position:relative;width:100%;height:250px;border-radius:26px;background:radial-gradient(circle at 50% 50%,rgba(46,157,79,.55),rgba(10,60,40,.6));border:2px solid rgba(255,255,255,.18);box-shadow:inset 0 0 40px rgba(0,0,0,.4)}
+.hks{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px}.hks small{font-size:11px;color:#fff;text-shadow:0 1px 4px #000;line-height:1.4!important;white-space:nowrap}.hks.on small{color:#ffd166;font-weight:800}
+.hks.hp-b{bottom:8px;left:50%;transform:translateX(-50%)}.hks.hp-t{top:8px;left:50%;transform:translateX(-50%)}.hks.hp-l{left:10px;top:50%;transform:translateY(-50%)}.hks.hp-r{right:10px;top:50%;transform:translateY(-50%)}
+.pc.sm{width:44px;height:62px;font-size:15px;display:grid;place-items:center}.pc.ph{background:rgba(255,255,255,.08);box-shadow:none;border:2px dashed rgba(255,255,255,.25)}
+.hkh .pc{width:44px;height:64px;font-size:15px;display:grid;place-items:center}.hkh .pc.dim{opacity:.4}.hkh .pc.tr{box-shadow:0 0 0 2px #ffd166,0 4px 10px rgba(0,0,0,.4)}.hkh{min-height:80px}
+.hkm{width:100%;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--ink);text-align:center;border-radius:26px;background:rgba(0,0,0,.3);padding:14px;box-sizing:border-box}.hkm p{margin:0;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.hksu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}.hksu button{padding:10px 4px;border-radius:16px;background:#fff;color:#111;font-size:28px;display:flex;flex-direction:column;align-items:center;font-family:system-ui,sans-serif}.hksu button.r{color:#d62839}.hksu small{font-size:11px;line-height:1.4!important}
+.hkm .pri{padding:12px 22px;border-radius:16px;background:var(--accent);color:#fff;font-weight:800}
 </style>
 </head>
 <body>
@@ -2264,7 +2276,7 @@ html[data-iran] .m .who{line-height:1.7!important}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۱" title="نسخه ۳٫۱">۳.۱</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۱" title="نسخه ۳٫۱">۳.۱</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۲" title="نسخه ۳٫۲">۳.۲</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۲" title="نسخه ۳٫۲">۳.۲</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -3101,7 +3113,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۳.۱)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۳.۲)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3459,7 +3471,7 @@ const GM = { stats: null, t0: 0, cur: null, tim: null, board: null };
 const gmLv = xp => { const L = Math.floor(Math.sqrt(Math.max(0, xp) / 40)) + 1, a = 40 * (L - 1) * (L - 1), b = 40 * L * L; return { L, p: Math.min(1, (xp - a) / (b - a)), a, b }; };
 const gmTitle = L => L >= 20 ? 'سیمرغ' : L >= 15 ? 'شاهین' : L >= 10 ? 'کفتر طلایی' : L >= 6 ? 'کفتر چابک' : L >= 3 ? 'کفتر نوپا' : 'جوجه کفتر';
 const gmDur = s => { s = Math.floor(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + ' ساعت و ' + m + ' دقیقه' : m ? m + ' دقیقه و ' + (s % 60) + ' ثانیه' : s + ' ثانیه'; };
-const GM_LIST = [['memory', '🧠', 'حافظه', 'جفت‌های یکسان را پیدا کن'], ['g2048', '🔢', '۲۰۴۸', 'عددها را ادغام کن'], ['snake', '🐍', 'مار', 'غذا بخور و بزرگ شو'], ['tap', '🕊️', 'شکار کفتر', '۳۰ ثانیه، به کفترها بزن'], ['pasur', '🃏', 'پاسور', 'مقابل کامپیوتر؛ جمع ۱۱ و سور'], ['xo', '⭕', 'دوز', 'مقابل هوش مصنوعی'], ['simon', '🎨', 'سایمون', 'ترتیب رنگ‌ها را تکرار کن'], ['mines', '💣', 'مین‌یاب', 'مین‌ها را پیدا نکن، خانه‌های سالم را باز کن']];
+const GM_LIST = [['memory', '🧠', 'حافظه', 'جفت‌های یکسان را پیدا کن'], ['g2048', '🔢', '۲۰۴۸', 'عددها را ادغام کن'], ['snake', '🐍', 'مار', 'غذا بخور و بزرگ شو'], ['tap', '🕊️', 'شکار کفتر', '۳۰ ثانیه، به کفترها بزن'], ['hokm', '🃏', 'حکم', '۲ تا ۴ نفره؛ کارت‌بازی با کامپیوتر'], ['xo', '⭕', 'دوز', 'مقابل هوش مصنوعی'], ['simon', '🎨', 'سایمون', 'ترتیب رنگ‌ها را تکرار کن'], ['mines', '💣', 'مین‌یاب', 'مین‌ها را پیدا نکن، خانه‌های سالم را باز کن']];
 async function gmLoad() {
   try { const { data } = await sb.rpc('game_board'); GM.board = data || []; GM.stats = (GM.board.find(x => x.id === me.id)) || { xp: 0, play_seconds: 0, games: 0 }; } catch (_) { GM.board = GM.board || []; GM.stats = GM.stats || { xp: 0, play_seconds: 0, games: 0 }; }
 }
@@ -3607,54 +3619,87 @@ function gmPlay(g) {
     const flood = i => { const st = [i]; while (st.length) { const j = st.pop(), c = cells[j]; if (c.o || c.f) continue; c.o = 1; open++; if (!c.n) nb(j).forEach(k => { if (!cells[k].o) st.push(k); }); } };
     const tap = i => { if (over || done) return; if (!cells) init(i); const c = cells[i]; if (flagMode) { if (!c.o) c.f = !c.f; draw(); return; } if (c.f || c.o) return; if (c.m) { over = true; cells.forEach(x => { if (x.m) x.o = 1; }); draw(); return finish(open * 2, 'روی مین رفتی 💥'); } flood(i); draw(); setSc(open + '/' + (N * N - M)); if (open >= N * N - M) { over = true; finish(Math.max(80, 300 - Math.round((Date.now() - GM.t0) / 1000) * 2), 'همه را پیدا کردی! 🎉'); } };
     draw();
-  } else if (g === 'pasur') {
-    const SU = ['♣', '♦', '♥', '♠'], RK = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
-    let deck = []; for (let s = 0; s < 4; s++)for (let r = 1; r <= 13; r++) deck.push({ s, r, id: s * 13 + r });
-    deck.sort(() => Math.random() - .5);
-    let table = []; while (table.length < 4) { const c = deck.pop(); if (c.r === 11) { deck.unshift(c); continue; } table.push(c); }
-    const hand = [[], []], caps = [[], []], sur = [0, 0]; let turn = 0, last = 0, sel = [], armed = null, over = false;
-    const deal = () => { for (let k = 0; k < 4; k++) { hand[0].push(deck.pop()); hand[1].push(deck.pop()); } };
-    deal();
-    const lab = c => RK[c.r - 1] + SU[c.s], red = c => c.s === 1 || c.s === 2;
-    const pts = c => (c.s === 1 && c.r === 10 ? 4 : c.s === 0 && c.r === 2 ? 2 : c.r === 1 || c.r === 11 ? 2 : c.s === 0 ? 1.2 : 1);
-    const part = (cs, t) => { if (!cs.length) return true; const [f, ...rest] = cs; const n = rest.length; for (let m = 0; m < (1 << n); m++) { let sum = f.r, grp = []; const rem = []; for (let i = 0; i < n; i++) { if (m & (1 << i)) { sum += rest[i].r; grp.push(i); } else rem.push(rest[i]); } if (sum === t && part(rem, t)) return true; } return false; };
-    const valid = (card, cs) => {
-      if (card.r === 11) return cs.length > 0 && cs.every(c => c.r < 12) && cs.length === table.filter(c => c.r < 12).length;
-      if (card.r >= 12) return cs.length === 1 && cs[0].r === card.r;
-      return cs.length > 0 && cs.every(c => c.r <= 10) && part(cs, 11 - card.r);
+  } else if (g === 'hokm') {
+    const SU = ['♣', '♦', '♥', '♠'], SN = ['خاج', 'خشت', 'دل', 'پیک'], RL = { 11: 'J', 12: 'Q', 13: 'K', 14: 'A' }, rl = r => RL[r] || r, red = c => c.s === 1 || c.s === 2;
+    let n = 4, hands = [], rest = [], trump = -1, hakem = 0, leader = 0, turn = 0, trick = [], won = [], pts = [], phase = 'setup', msg = '', lock = false, hn = 0;
+    const sides = () => n === 4 ? 2 : n, sideOf = s => n === 4 ? s % 2 : s, TARGET = 3;
+    const names = () => n === 4 ? ['تو', 'حریف ۱', 'هم‌تیمی', 'حریف ۲'] : n === 3 ? ['تو', 'حریف ۱', 'حریف ۲'] : ['تو', 'حریف'];
+    const posOf = s => (n === 4 ? ['b', 'l', 't', 'r'] : n === 3 ? ['b', 'l', 'r'] : ['b', 't'])[s];
+    const sortH = h => h.sort((a, b) => a.s - b.s || b.r - a.r);
+    const live = () => !!$('#gmPlay') && !done;
+    const later = (f, t) => setTimeout(() => { if (live()) f(); }, t);
+    const setup = () => {
+      phase = 'setup'; setSc('');
+      P.innerHTML = `<div class="hkset"><h3>🃏 حکم</h3><p>چند نفره بازی می‌کنی؟ (جای خالی را کامپیوتر پر می‌کند)</p>
+      <button type="button" data-n="4"><b>👥 ۴ نفره</b><small>دو تیم؛ هم‌تیمی‌ات کامپیوتر است</small></button>
+      <button type="button" data-n="3"><b>🧑‍🤝‍🧑 ۳ نفره</b><small>هرکس برای خودش</small></button>
+      <button type="button" data-n="2"><b>⚔️ ۲ نفره</b><small>رودررو با یک حریف</small></button>
+      <p class="gmhint">هر دست: حاکم حکم را بعد از دیدن ۵ کارت اول انتخاب می‌کند. باید خال بازی‌شده را دنبال کنی، وگرنه هرچه خواستی. اول به ${TARGET} دست برنده‌ی بازی است.</p></div>`;
+      P.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { n = +b.dataset.n; pts = Array(sides()).fill(0); hakem = Math.floor(Math.random() * n); hn = 0; newHand(); });
     };
-    const best = (card) => { // AI: best capture set
-      if (card.r === 11) { const t = table.filter(c => c.r < 12); return t.length ? t : null; }
-      if (card.r >= 12) { const t = table.filter(c => c.r === card.r); return t.length ? [t[0]] : null; }
-      const nums = table.filter(c => c.r <= 10); let bs = null, bv = 0; const n = nums.length;
-      for (let m = 1; m < (1 << n); m++) { const cs = nums.filter((_, i) => m & (1 << i)); const v = cs.reduce((a, c) => a + pts(c), 0); if (v > bv && part(cs, 11 - card.r)) { bv = v; bs = cs; } }
-      return bs;
+    const newHand = () => {
+      let deck = []; for (let s = 0; s < 4; s++)for (let r = 2; r <= 14; r++) { if (n === 3 && s === 0 && r === 2) continue; deck.push({ s, r, id: s * 20 + r }); }
+      deck.sort(() => Math.random() - .5); const per = n === 3 ? 17 : 13;
+      hands = []; rest = []; for (let i = 0; i < n; i++) { const h = deck.splice(0, per); hands.push(sortH(h.slice(0, 5))); rest.push(h.slice(5)); }
+      won = Array(n).fill(0); trump = -1; trick = []; phase = 'trump'; hn++; msg = '';
+      if (hakem === 0) draw(); else { draw(); later(() => { pickTrump(aiTrump(hakem)); }, 1200); }
     };
-    const take = (who, card, cs) => {
-      hand[who] = hand[who].filter(c => c.id !== card.id);
-      if (cs && cs.length) { const ids = cs.map(c => c.id); table = table.filter(c => !ids.includes(c.id)); caps[who].push(card, ...cs); last = who; if (!table.length && card.r !== 11) sur[who]++; }
-      else table.push(card);
+    const aiTrump = s => { const sc = [0, 0, 0, 0]; hands[s].forEach(c => { sc[c.s] += 2 + (c.r >= 11 ? c.r - 9 : 0); }); return sc.indexOf(Math.max(...sc)); };
+    const pickTrump = t => { trump = t; for (let i = 0; i < n; i++) { hands[i] = sortH(hands[i].concat(rest[i])); } phase = 'play'; leader = turn = hakem; msg = ''; step(); };
+    const legal = (s) => { const h = hands[s]; if (!trick.length) return h; const ls = trick[0].card.s; const f = h.filter(c => c.s === ls); return f.length ? f : h; };
+    const beats = (c, b) => c.s === b.s ? c.r > b.r : (c.s === trump && b.s !== trump);
+    const curBest = () => trick.reduce((b, t) => (!b || beats(t.card, b.card)) ? t : b, null);
+    const low = a => a.slice().sort((x, y) => x.r - y.r)[0];
+    const aiPick = s => {
+      const L = legal(s), cb = curBest(), pw = n === 4 && cb && sideOf(cb.seat) === sideOf(s);
+      if (!trick.length) { const nt = L.filter(c => c.s !== trump); const ace = nt.find(c => c.r === 14); if (ace) return ace; const hi = nt.sort((a, b) => b.r - a.r)[0]; if (hi && hi.r >= 13) return hi; return low(nt.length ? nt : L); }
+      const ls = trick[0].card.s;
+      if (L[0].s === ls) { if (pw) return low(L); const bt = L.filter(c => beats(c, cb.card)); return bt.length ? low(bt) : low(L); }
+      const nt = L.filter(c => c.s !== trump), tr = L.filter(c => c.s === trump);
+      if (pw) return low(nt.length ? nt : L);
+      const bt = tr.filter(c => beats(c, cb.card)); if (bt.length) return low(bt); return low(nt.length ? nt : L);
     };
-    const finishGame = () => {
-      over = true; caps[last].push(...table); table = [];
-      const pt = [0, 0]; for (let w = 0; w < 2; w++) { caps[w].forEach(c => { if (c.s === 1 && c.r === 10) pt[w] += 3; if (c.s === 0 && c.r === 2) pt[w] += 2; if (c.r === 1 || c.r === 11) pt[w] += 1; }); pt[w] += sur[w] * 5; if (caps[w].filter(c => c.s === 0).length >= 7) pt[w] += 7; }
-      if (caps[0].length > caps[1].length) pt[0] += 3; else if (caps[1].length > caps[0].length) pt[1] += 3;
-      draw(); const sc = Math.max(10, Math.min(300, 100 + (pt[0] - pt[1]) * 8));
-      finish(sc, (pt[0] > pt[1] ? '🎉 بردی! ' : pt[0] < pt[1] ? 'باختی؛ ' : 'مساوی؛ ') + pt[0] + ' به ' + pt[1]);
+    const step = () => { draw(); if (turn !== 0) later(() => { const c = aiPick(turn); play(turn, c); }, 750); };
+    const play = (s, c) => {
+      if (lock) return; hands[s] = hands[s].filter(x => x.id !== c.id); trick.push({ seat: s, card: c }); turn = (turn + 1) % n;
+      if (trick.length < n) return step();
+      lock = true; draw(); later(() => {
+        const w = curBest().seat; won[w]++; trick = []; leader = turn = w; lock = false;
+        if (!hands[0].length) endHand(); else step();
+      }, 1100);
     };
-    const next = () => { if (!hand[0].length && !hand[1].length) { if (deck.length) deal(); else return finishGame(); } draw(); if (turn === 1) setTimeout(aiMove, 800); };
-    const aiMove = () => { if (over || done || !$('#gmPlay')) return; let bc = null, bs = null, bv = -1; hand[1].forEach(c => { const s = best(c); const v = s ? s.reduce((a, x) => a + pts(x), 0) + pts(c) + (s.length === table.length && c.r !== 11 ? 6 : 0) - (c.r === 11 && s.length < 2 ? 3 : 0) : -1; if (v > bv) { bv = v; bc = c; bs = s; } }); if (!bs) { bc = hand[1].slice().sort((a, b) => pts(a) - pts(b))[0]; } take(1, bc, bs); turn = 0; sel = []; armed = null; next(); };
+    const endHand = () => {
+      const sc = Array(sides()).fill(0); won.forEach((w, s) => sc[sideOf(s)] += w);
+      let win = -1; const total = sc.reduce((a, b) => a + b, 0), mx = Math.max(...sc);
+      if (n === 3) { if (sc.filter(x => x === mx).length === 1) win = sc.indexOf(mx); } else win = sc[0] > sc[1] ? 0 : sc[1] > sc[0] ? 1 : -1;
+      let add = 1; if (win >= 0 && mx === total && n !== 3) add = 2;
+      if (win >= 0) pts[win] += add;
+      msg = (win < 0 ? 'این دست مساوی شد' : win === 0 ? `✅ این دست را بردی${add === 2 ? ' (کوت! ۲ امتیاز)' : ''}` : `این دست را ${n === 4 ? 'تیم حریف' : n === 3 ? 'حریف ' + win : 'حریف'} برد`) + ` — ${sc.join(' به ')}`;
+      if (win >= 0 && sideOf(hakem) !== win) hakem = (hakem + 1) % n;
+      phase = 'sum';
+      const fin = pts.findIndex(p => p >= TARGET);
+      if (fin >= 0) { phase = 'over'; draw(); const mine = pts[0], other = Math.max(...pts.slice(1)); const scr = fin === 0 ? Math.min(300, 120 + (mine - other) * 30) : Math.max(10, 30 + mine * 20); return later(() => finish(scr, (fin === 0 ? '🎉 بردی! ' : 'باختی؛ ') + pts.join(' - ')), 1500); }
+      draw();
+    };
+    const slot = (s) => {
+      const t = trick.find(x => x.seat === s), cnt = hands[s] ? hands[s].length : 0;
+      return `<div class="hks hp-${posOf(s)}${turn === s && phase === 'play' ? ' on' : ''}"><small>${names()[s]}${hakem === s ? ' 👑' : ''}${s ? ' · ' + cnt + ' کارت' : ''}</small>${t ? `<span class="pc sm${red(t.card) ? ' r' : ''}">${rl(t.card.r)}${SU[t.card.s]}</span>` : '<span class="pc sm ph"></span>'}</div>`;
+    };
     const draw = () => {
-      P.innerHTML = `<div class="gmps"><div class="psi">🤖 حریف: ${hand[1].length} کارت در دست · ${caps[1].length} کارت گرفته</div><div class="pst">${table.map(c => `<button type="button" class="pc${red(c) ? ' r' : ''}${sel.includes(c.id) ? ' s' : ''}" data-t="${c.id}">${lab(c)}</button>`).join('') || '<small>میز خالی</small>'}</div>
-      <div class="psi">${turn === 0 ? (armed ? 'کارت‌های روی میز را انتخاب کن و «بگیر» را بزن، یا بینداز' : 'یک کارت از دستت بزن') : 'نوبت حریف…'} · تو: ${caps[0].length} کارت${sur[0] ? ' · سور ' + sur[0] : ''}</div>
-      <div class="psh">${hand[0].map(c => `<button type="button" class="pc${red(c) ? ' r' : ''}${armed && armed.id === c.id ? ' a' : ''}" data-h="${c.id}">${lab(c)}</button>`).join('')}</div>
-      <div class="ugb"><button type="button" id="psGo" class="pri"${armed && turn === 0 ? '' : ' disabled'}>${sel.length ? 'بگیر' : 'بینداز روی میز'}</button></div><p class="gmhint">J همه را می‌گیرد (به‌جز Q و K) · Q و K هم‌خودشان را · عددها مجموع ۱۱ (A=۱)</p></div>`;
-      setSc((hand[0].length + deck.length / 2 | 0) + ' کارت مانده');
-      P.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { if (turn || over) return; armed = hand[0].find(c => c.id === +b.dataset.h); sel = armed.r === 11 ? table.filter(c => c.r < 12).map(c => c.id) : []; draw(); });
-      P.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { if (turn || !armed || armed.r === 11) return; const id = +b.dataset.t; sel = sel.includes(id) ? sel.filter(x => x !== id) : sel.concat(id); draw(); });
-      $('#psGo').onclick = () => { if (!armed || turn || over) return; const cs = table.filter(c => sel.includes(c.id)); if (cs.length) { if (!valid(armed, cs)) return toast('این ترکیب درست نیست'); take(0, armed, cs); } else take(0, armed, null); armed = null; sel = []; turn = 1; next(); };
+      if (phase === 'setup') return setup();
+      const mine = hands[0] || [], L = phase === 'play' && turn === 0 && !lock ? legal(0) : [];
+      const top = `<div class="hkb"><span>${trump >= 0 ? 'حکم: <b class="' + (trump === 1 || trump === 2 ? 'r' : '') + '">' + SU[trump] + ' ' + SN[trump] + '</b>' : 'حکم هنوز انتخاب نشده'}</span><span>امتیاز: ${pts.join(' - ')}</span><span>دست‌ها: ${won.length ? sideOf(0) === 0 && n === 4 ? won[0] + won[2] : won[0] : 0}</span></div>`;
+      let mid = '';
+      if (phase === 'trump') mid = hakem === 0 ? `<div class="hkm"><p>تو حاکمی 👑 — حکم را انتخاب کن:</p><div class="hksu">${SU.map((s, i) => `<button type="button" data-hsu="${i}" class="${i === 1 || i === 2 ? 'r' : ''}">${s}<small>${SN[i]}</small></button>`).join('')}</div></div>` : `<div class="hkm"><p>${names()[hakem]} حاکم است و حکم را انتخاب می‌کند…</p></div>`;
+      else if (phase === 'sum' || phase === 'over') mid = `<div class="hkm"><p>${msg}</p>${phase === 'sum' ? '<button type="button" id="hkNext" class="pri">دست بعدی ▶</button>' : ''}</div>`;
+      else mid = `<div class="hkt">${[...Array(n).keys()].map(slot).join('')}</div>`;
+      P.innerHTML = `<div class="hk">${top}${mid}<div class="psh hkh">${mine.map(c => `<button type="button" class="pc${red(c) ? ' r' : ''}${phase === 'play' && turn === 0 && !lock && !L.includes(c) ? ' dim' : ''}${c.s === trump ? ' tr' : ''}" data-c="${c.id}">${rl(c.r)}${SU[c.s]}</button>`).join('')}</div><p class="gmhint">${phase === 'play' ? (turn === 0 && !lock ? 'نوبت توست — یک کارت بزن' : 'نوبت ' + names()[turn] + '…') : ''}</p></div>`;
+      setSc((hands[0] ? hands[0].length : 0) + ' کارت');
+      P.querySelectorAll('[data-hsu]').forEach(b => b.onclick = () => pickTrump(+b.dataset.hsu));
+      P.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { if (phase !== 'play' || turn !== 0 || lock) return; const c = hands[0].find(x => x.id === +b.dataset.c); if (!legal(0).includes(c)) return toast('باید خال بازی‌شده را دنبال کنی'); play(0, c); });
+      if ($('#hkNext')) $('#hkNext').onclick = newHand;
     };
-    draw();
+    setup();
   } else if (g === 'tap') {
     let sc = 0, left = 30; P.innerHTML = '<div class="gmtap" id="gmTap"></div><p class="gmhint" id="gmT">۳۰ ثانیه</p>'; const A = $('#gmTap');
     const spawn = () => { const b = document.createElement('button'), bomb = Math.random() < .2; b.type = 'button'; b.className = 'gmt'; b.textContent = bomb ? '💣' : '🕊️'; b.style.left = Math.random() * 82 + '%'; b.style.top = Math.random() * 82 + '%'; b.onpointerdown = () => { sc = Math.max(0, sc + (bomb ? -3 : 2)); setSc(sc); b.remove(); }; A.appendChild(b); setTimeout(() => b.remove(), bomb ? 1500 : 1100); };
@@ -5928,7 +5973,7 @@ function renderStoryRow() {
 }
 $('#storyRow').addEventListener('click', e => {
   if (e.target.closest('[data-sadd]')) { e.stopPropagation(); return openStoryCreate(); }
-  const it = e.target.closest('[data-su]'); if (!it) return;
+  const it = e.target.closest('[data-hsu]'); if (!it) return;
   const uid = it.dataset.su, list = storiesOf(uid);
   if (!list.length) { if (uid === me.id) openStoryCreate(); return; }
   const first = list.findIndex(s => !seenStories.has(s.id));
