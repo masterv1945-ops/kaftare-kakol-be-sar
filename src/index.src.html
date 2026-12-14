@@ -2327,7 +2327,7 @@ html[data-iran] .ugr .uge{line-height:1.4!important;padding:12px 0!important;tex
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۱۳" title="نسخه ۳٫۱۳">۳.۱۳</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۱۳" title="نسخه ۳٫۱۳">۳.۱۳</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۱۴" title="نسخه ۳٫۱۴">۳.۱۴</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۱۴" title="نسخه ۳٫۱۴">۳.۱۴</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -3217,7 +3217,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۳.۱۳)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۳.۱۴)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3931,14 +3931,14 @@ function gmPlay(g) {
   } else if (g === 'crash') {
     let st = null, off = 0, raf = 0, busy = false, polling = false, lastRound = 0, notified = 0, boomAt = 0, parts = [], curPh = 'bet', curMult = 1, keys = {}, lastBtn = '';
     const live = () => !!$('#crCv'); P.classList.add('crscroll');
-    P.innerHTML = `<div class="cr"><div class="crme"><span>💰 <b id="crBal">…</b></span><span>🎮 <b id="crRd">0</b> دور</span><span>🏅 <b id="crBest">0</b>x</span><span>📈 <b id="crWon">0</b></span></div>
+    P.innerHTML = `<div class="cr"><div class="crme"><span>⭐ تجربه <b id="crBal">…</b></span><span>🎮 <b id="crRd">0</b> دور</span><span>🏅 <b id="crBest">0</b>x</span><span>📈 <b id="crWon">0</b></span></div>
       <div class="crbox"><canvas id="crCv" width="720" height="400"></canvas><div class="crx" id="crX">…</div><div class="crst" id="crSt"></div></div>
       <div class="crh" id="crH"></div>
       <div class="crctl"><div class="crrow"><button type="button" id="crHalf">½</button><input id="crAmt" type="number" inputmode="numeric" min="10" value="100" aria-label="مبلغ شرط"><button type="button" id="crDbl">×2</button><button type="button" id="crMax">همه</button></div>
       <div class="crrow"><label>برداشت خودکار در <input id="crAuto" type="number" inputmode="decimal" step="0.1" min="1.01" placeholder="مثلاً 2.0"> x</label></div>
-      <button type="button" class="crgo" id="crBtn" disabled>…</button><button type="button" id="crRf" class="crrf" hidden>🎁 دریافت امتیاز رایگان</button></div>
-      <h4 class="crt">شرط‌های این دور</h4><div class="crl" id="crL"></div><h4 class="crt">🏆 ثروتمندترین‌ها</h4><div class="crl" id="crBd"></div>
-      <p class="gmhint">امتیازها فقط مجازی‌اند؛ قبل از انفجار موشک برداشت کن. بازی‌های دیگر هم امتیاز تجربه‌ات را به موجودی اضافه می‌کنند.</p></div>`;
+      <button type="button" class="crgo" id="crBtn" disabled>…</button><button type="button" id="crRf" class="crrf" hidden>🎁 دریافت ۵۰۰ تجربه رایگان</button></div>
+      <h4 class="crt">شرط‌های این دور</h4><div class="crl" id="crL"></div><h4 class="crt">🏆 بیشترین تجربه</h4><div class="crl" id="crBd"></div>
+      <p class="gmhint">⚠️ شرط با امتیاز تجربه‌ی واقعی خودت بسته می‌شود: اگر ببازی از تجربه و لولت کم می‌شود و اگر ببری اضافه می‌شود. قبل از انفجار برداشت کن.</p></div>`;
     const cv = $('#crCv'), cx = cv.getContext('2d'), W = cv.width, H = cv.height;
     const E = n => Math.round(n).toLocaleString('fa-IR');
     const col = x => x < 2 ? '#ef476f' : x < 10 ? '#2fd1c0' : '#a78bfa';
@@ -3947,7 +3947,7 @@ function gmPlay(g) {
     const put = (id, html) => { if (cache[id] !== html) { cache[id] = html; const e = $('#' + id); if (e) e.innerHTML = html; } };
     const apply = d => {
       if (!d || d.error) return; const old = st; st = d; off = d.now * 1000 - Date.now();
-      put('crBal', E(d.me.balance)); put('crRd', E(d.me.rounds)); put('crBest', (+d.me.best_x).toFixed(2)); put('crWon', E(d.me.total_won)); setSc('💰 ' + E(d.me.balance));
+      put('crBal', E(d.me.balance) + ' · لول ' + gmLv(d.me.balance).L); if (GM.stats) GM.stats.xp = d.me.balance; put('crRd', E(d.me.rounds)); put('crBest', (+d.me.best_x).toFixed(2)); put('crWon', E(d.me.total_won)); setSc('⭐ ' + E(d.me.balance));
       put('crH', d.history.map(h => `<i style="--c:${col(+h.x)}" title="دور ${h.id}">${(+h.x).toFixed(2)}x</i>`).join(''));
       put('crL', d.bets.length ? d.bets.map(b => `<div class="${b.cashed_x ? 'w' : ''}"><span>${esc(b.name)}</span><b>${E(b.amount)}</b><em>${b.cashed_x ? '✅ ' + (+b.cashed_x).toFixed(2) + 'x · +' + E(b.payout) : (d.phase === 'crash' ? '💥' : '🎲')}</em></div>`).join('') : '<p class="gmhint">هنوز کسی شرط نبسته</p>');
       put('crBd', d.board.map((b, i) => `<div class="${b.me ? 'me' : ''}"><span>${i + 1}. ${esc(b.name)}</span><b>${E(b.balance)}</b></div>`).join(''));
@@ -3955,15 +3955,15 @@ function gmPlay(g) {
       if (d.phase === 'crash' && lastRound !== d.round) {
         lastRound = d.round; boomAt = performance.now(); parts = Array.from({ length: 30 }, () => ({ a: Math.random() * 6.28, v: 1 + Math.random() * 4, c: ['#ffd166', '#ef476f', '#ff9f1c', '#fff'][Math.floor(Math.random() * 4)] }));
         try { navigator.vibrate && navigator.vibrate([60, 40, 90]); } catch (_) {}
-        if (d.bet && d.bet.cashed_x == null && notified !== d.round) { notified = d.round; toast('💥 باختی: −' + E(d.bet.amount)); }
+        if (d.bet && d.bet.cashed_x == null && notified !== d.round) { notified = d.round; toast('💥 باختی: −' + E(d.bet.amount) + ' تجربه'); }
       }
-      if (d.bet && d.bet.cashed_x != null && notified !== d.round) { notified = d.round; toast('✅ برداشت ×' + (+d.bet.cashed_x).toFixed(2) + ' · +' + E(d.bet.payout - d.bet.amount) + ' سود'); }
+      if (d.bet && d.bet.cashed_x != null && notified !== d.round) { notified = d.round; toast('✅ برداشت ×' + (+d.bet.cashed_x).toFixed(2) + ' · +' + E(d.bet.payout - d.bet.amount) + ' تجربه سود'); }
     };
     const rpc = async (fn, args) => {
       try { const { data, error } = await sb.rpc(fn, args); if (error) throw error; apply(data); return true; }
       catch (e) {
         const m = String((e && e.message) || e);
-        toast(/closed/.test(m) ? 'زمان شرط‌بندی این دور تمام شد' : /funds/.test(m) ? 'به سقف بدهی (۵٬۰۰۰− امتیاز) رسیده‌ای' : /min/.test(m) ? 'حداقل شرط ۱۰ امتیاز است' : /duplicate|already/.test(m) ? 'در این دور قبلاً شرط بسته‌ای' : /refill/.test(m) ? 'هنوز نمی‌توانی امتیاز رایگان بگیری' : 'ارتباط با سرور برقرار نشد');
+        toast(/closed/.test(m) ? 'زمان شرط‌بندی این دور تمام شد' : /funds/.test(m) ? 'به سقف بدهی (۵٬۰۰۰− تجربه) رسیده‌ای' : /min/.test(m) ? 'حداقل شرط ۱۰ تجربه است' : /duplicate|already/.test(m) ? 'در این دور قبلاً شرط بسته‌ای' : /refill/.test(m) ? 'هنوز نمی‌توانی تجربه رایگان بگیری' : 'ارتباط با سرور برقرار نشد');
         return false;
       }
     };
