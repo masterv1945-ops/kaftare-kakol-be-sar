@@ -2224,6 +2224,7 @@ html[data-iran] .ugr .uge{line-height:1.4!important;padding:12px 0!important;tex
 .bk{display:flex;flex-direction:column;gap:10px;color:var(--ink)}.bkc{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:20px;background:linear-gradient(145deg,rgba(255,209,102,.16),rgba(0,0,0,.3));border:1px solid rgba(255,209,102,.35)}.bkc b{font-size:22px}.bkc.loan{border-color:rgba(239,71,111,.6)}.bkc input[type=range]{width:100%}.bkban{padding:12px;border-radius:16px;background:rgba(239,71,111,.25);border:1px solid #ef476f;font-weight:700;margin:6px 0}
 .gmtabs{overflow-x:auto;overflow-y:hidden;flex:0 0 auto;min-height:52px;scrollbar-width:none}.gmtabs::-webkit-scrollbar{display:none}.gmtabs button{flex:0 0 auto;white-space:nowrap;padding:10px 14px}
 #gmBody .bkc input[list],#gmBody .bkc #svA,#gmBody .bkc #svW,#gmBody .bkc #sdA{width:100%}
+.gmbdg{display:inline-block;margin:2px 0;padding:1px 8px;border-radius:10px;background:linear-gradient(90deg,#d4a017,#f5d76e);color:#3a2a00;font-size:11px;font-weight:800}
 </style>
 </head>
 <body>
@@ -2330,7 +2331,7 @@ html[data-iran] .ugr .uge{line-height:1.4!important;padding:12px 0!important;tex
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۱۸" title="نسخه ۳٫۱۸">۳.۱۸</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۱۸" title="نسخه ۳٫۱۸">۳.۱۸</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۱۹" title="نسخه ۳٫۱۹">۳.۱۹</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۱۹" title="نسخه ۳٫۱۹">۳.۱۹</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -3220,7 +3221,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۳.۱۸)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۳.۱۹)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3579,8 +3580,11 @@ const gmLv = xp => { const L = Math.floor(Math.sqrt(Math.max(0, xp) / 40)) + 1, 
 const gmTitle = L => L >= 20 ? 'سیمرغ' : L >= 15 ? 'شاهین' : L >= 10 ? 'کفتر طلایی' : L >= 6 ? 'کفتر چابک' : L >= 3 ? 'کفتر نوپا' : 'جوجه کفتر';
 const gmDur = s => { s = Math.floor(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + ' ساعت و ' + m + ' دقیقه' : m ? m + ' دقیقه و ' + (s % 60) + ' ثانیه' : s + ' ثانیه'; };
 const GM_LIST = [['memory', '🧠', 'حافظه', 'جفت‌های یکسان را پیدا کن'], ['g2048', '🔢', '۲۰۴۸', 'عددها را ادغام کن'], ['snake', '🐍', 'مار', 'غذا بخور و بزرگ شو'], ['tap', '🕊️', 'شکار کفتر', '۳۰ ثانیه، به کفترها بزن'], ['hokm', '🃏', 'حکم', '۲ تا ۴ نفره؛ کارت‌بازی با کامپیوتر'], ['xo', '⭕', 'دوز', 'مقابل هوش مصنوعی'], ['simon', '🎨', 'سایمون', 'ترتیب رنگ‌ها را تکرار کن'], ['mines', '💣', 'مین‌یاب', 'مین‌ها را پیدا نکن، خانه‌های سالم را باز کن'], ['crash', '🚀', 'کرش', 'موشک را قبل از انفجار بگیر؛ با امتیاز شرط ببند'], ['horror', '👻', 'عمارت متروک', 'ترسناک سه‌بعدی؛ ۵ شمع را پیدا کن و از هیولا فرار کن']];
+const gmBadge = u => { const k = []; if (GM.chiefU && GM.chiefU === u) k.push('👑 رئیس بانک'); const t = (GM.titles || {})[u]; if (t === 1) k.push('💰 پولدار شهر'); else if (t === 2) k.push('🕴 بابک زنجانی'); return k.length ? `<span class="gmbdg">${k.join(' · ')}</span>` : ''; };
 async function gmLoad() {
   try { const { data } = await sb.rpc('game_board'); GM.board = data || []; GM.stats = (GM.board.find(x => x.id === me.id)) || { xp: 0, play_seconds: 0, games: 0 }; } catch (_) { GM.board = GM.board || []; GM.stats = GM.stats || { xp: 0, play_seconds: 0, games: 0 }; }
+  try { const { data } = await sb.rpc('wealth_titles'); GM.titles = {}; (data || []).forEach(x => GM.titles[x.username] = x.rank); } catch (_) {}
+  try { const { data } = await sb.rpc('chief_state'); if (data) { GM.chief = data.me; GM.chiefU = data.chief && data.chief.username; } } catch (_) {}
   try { const { data } = await sb.rpc('bank_state'); if (data && data.me) { GM.banned = !!data.me.banned; GM.banReason = data.me.ban_reason; } } catch (_) {}
 }
 async function gmReport(game, score, fin) {
@@ -3596,12 +3600,12 @@ function closeGm() { gmStop(); const el = $('#gm'); if (el) { el.hidden = true; 
 function gmStop() { clearInterval(GM.tim); GM.tim = null; if (GM.off) { const f = GM.off; GM.off = null; f(); } if (GM.cl) { GM.cl(); GM.cl = null; } if (GM.kd) { document.removeEventListener('keydown', GM.kd); GM.kd = null; } }
 function gmCard() {
   const s = GM.stats || { xp: 0, play_seconds: 0, games: 0 }, l = gmLv(s.xp);
-  return (GM.banned ? '<div class="bkban">⛔ تو به‌خاطر وام پرداخت‌نشده برای همیشه از بازی محروم شده‌ای.</div>' : '') + `<div class="gmme"><div class="gmlv"><b>${l.L}</b><small>لول</small></div><div class="gminf"><div class="gmtt">${gmTitle(l.L)}</div><div class="gmbar"><i style="width:${Math.round(l.p * 100)}%"></i></div><small>${Math.round(s.xp - l.a)} / ${l.b - l.a} امتیاز تا لول بعدی</small><small>⏱ ${gmDur(s.play_seconds)} · 🎮 ${s.games} بازی</small></div></div>`;
+  return (GM.banned ? '<div class="bkban">⛔ تو به‌خاطر وام پرداخت‌نشده برای همیشه از بازی محروم شده‌ای.</div>' : '') + `<div class="gmme"><div class="gmlv"><b>${l.L}</b><small>لول</small></div><div class="gminf"><div class="gmtt">${gmTitle(l.L)}</div>${me ? gmBadge(me.username) : ''}<div class="gmbar"><i style="width:${Math.round(l.p * 100)}%"></i></div><small>${Math.round(s.xp - l.a)} / ${l.b - l.a} امتیاز تا لول بعدی</small><small>⏱ ${gmDur(s.play_seconds)} · 🎮 ${s.games} بازی</small></div></div>`;
 }
 function openGames(tab) {
   const el = $('#gm'); el.hidden = false; gmStop(); tab = tab || 'games';
   const draw = () => {
-    el.innerHTML = `<div class="mkh"><button type="button" id="gmBack" aria-label="بازگشت">→</button><b>🎮 مینی‌اپ</b></div>${gmCard()}<div class="gmtabs"><button type="button" data-t="games" class="${tab === 'games' ? 'on' : ''}">بازی‌ها</button><button type="button" data-t="bank" class="${tab === 'bank' ? 'on' : ''}">🏦 بانک</button><button type="button" data-t="sv" class="${tab === 'sv' ? 'on' : ''}">💰 سپرده</button><button type="button" data-t="send" class="${tab === 'send' ? 'on' : ''}">💸 انتقال</button><button type="button" data-t="lv" class="${tab === 'lv' ? 'on' : ''}">🏆 لول‌ها</button><button type="button" data-t="make" class="${tab === 'make' ? 'on' : ''}">🛠 بازی‌ساز</button></div><div class="gmbody" id="gmBody"></div>`;
+    el.innerHTML = `<div class="mkh"><button type="button" id="gmBack" aria-label="بازگشت">→</button><b>🎮 مینی‌اپ</b></div>${gmCard()}<div class="gmtabs"><button type="button" data-t="games" class="${tab === 'games' ? 'on' : ''}">بازی‌ها</button><button type="button" data-t="bank" class="${tab === 'bank' ? 'on' : ''}">🏦 بانک</button><button type="button" data-t="sv" class="${tab === 'sv' ? 'on' : ''}">💰 سپرده</button><button type="button" data-t="send" class="${tab === 'send' ? 'on' : ''}">💸 انتقال</button><button type="button" data-t="chr" class="${tab === 'chr' ? 'on' : ''}">🤝 خیریه</button>${GM.chief ? `<button type="button" data-t="chief" class="${tab === 'chief' ? 'on' : ''}">👑 رئیس بانک</button>` : ''}<button type="button" data-t="lv" class="${tab === 'lv' ? 'on' : ''}">🏆 لول‌ها</button><button type="button" data-t="make" class="${tab === 'make' ? 'on' : ''}">🛠 بازی‌ساز</button></div><div class="gmbody" id="gmBody"></div>`;
     $('#gmBack').onclick = closeGm;
     el.querySelectorAll('.gmtabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
     const body = $('#gmBody');
@@ -3617,22 +3621,24 @@ function openGames(tab) {
       draw2(); if (!GM.ug) ugLoad().then(() => { if ($('#gmBody') === body && tab === 'make' && !$('#ugT')) draw2(); });
     } else if (tab === 'bank') gmBank(body);
     else if (tab === 'sv' || tab === 'send') gmXp(body, tab);
+    else if (tab === 'chr') gmCharity(body);
+    else if (tab === 'chief') gmChief(body);
     else gmBoard(body);
   };
   draw(); gmLoad().then(() => { if (!el.hidden && !$('#gmPlay')) draw(); });
 }
-const BK_ERR = { no_savings: 'این مقدار در سپرده‌ات نیست.', no_user: 'کاربری با این نام پیدا نشد.', self: 'نمی‌شود به خودت انتقال بدهی.', banned: 'تو از بازی محروم شده‌ای.', has_loan: 'هنوز وام قبلی‌ات را پرداخت نکرده‌ای.', not_needy: 'وام فقط برای کسی است که کم آورده (تجربه‌ی کمتر از ۲۰٬۰۰۰).', amount: 'مبلغ درست نیست.', empty: 'خزانه به اندازه‌ی کافی پول ندارد.', funds: 'تجربه‌ی کافی نداری.', no_loan: 'وام فعالی نداری.', };
+const BK_ERR = { not_chief: 'فقط رئیس بانک می‌تواند.', not_poor: 'این فرد زیر خط فقر نیست (تجربه‌ی کمتر از ۲۰٬۰۰۰ لازم است).', charity_empty: 'صندوق خیریه این‌قدر پول ندارد.', no_deposit: 'این مقدار سرمایه در خزانه نداری.', no_savings: 'این مقدار در سپرده‌ات نیست.', no_user: 'کاربری با این نام پیدا نشد.', self: 'نمی‌شود به خودت انتقال بدهی.', banned: 'تو از بازی محروم شده‌ای.', has_loan: 'هنوز وام قبلی‌ات را پرداخت نکرده‌ای.', not_needy: 'وام فقط برای کسی است که کم آورده (تجربه‌ی کمتر از ۲۰٬۰۰۰).', amount: 'مبلغ درست نیست.', empty: 'خزانه به اندازه‌ی کافی پول ندارد.', funds: 'تجربه‌ی کافی نداری.', no_loan: 'وام فعالی نداری.', };
 function gmXp(body, mode) {
   let d = null, timer = 0;
   const E = n => Math.round(n).toLocaleString('fa-IR');
   const call = async (fn, args) => { try { const { data, error } = await sb.rpc(fn, args); if (error) throw error; d = data; d.t0 = Date.now(); if (GM.stats) GM.stats.xp = d.xp; draw(); return true; } catch (e) { const m = String((e && e.message) || e); const k = Object.keys(BK_ERR).find(x => m.includes(x)); toast(k ? BK_ERR[k] : 'ارتباط برقرار نشد'); return false; } };
-  const live = () => d.interest + d.balance * 0.5 * (Date.now() - d.t0) / 86400000;
+  const live = () => d.interest + d.balance * 0.75 * (Date.now() - d.t0) / 86400000;
   const draw = () => {
     if (!$('#gmBody') || $('#gmBody') !== body) return clearInterval(timer);
     if (!d) { body.innerHTML = '<p class="gmhint">در حال اتصال…</p>'; return; }
     let h = `<div class="bk"><p class="gmhint">موجودی تو: <b>${E(d.xp)}</b> سکه</p>`;
     if (mode === 'sv') {
-      h += `<div class="bkc"><small>💰 سپرده‌ی تو</small><b>${E(d.balance)} سکه</b><small>سود جمع‌شده: <b id="svI">${E(live())}</b> سکه · روزانه ۵۰٪ سود</small><small>سود هر لحظه حساب می‌شود و برداشت هر وقت بخواهی آزاد است.</small></div>`;
+      h += `<div class="bkc"><small>💰 سپرده‌ی تو</small><b>${E(d.balance)} سکه</b><small>سود جمع‌شده: <b id="svI">${E(live())}</b> سکه · روزانه ۷۵٪ سود</small><small>سود هر لحظه حساب می‌شود و برداشت هر وقت بخواهی آزاد است.</small></div>`;
       h += `<div class="bkc"><small>واریز به سپرده</small><div class="crrow"><input id="svA" type="number" inputmode="numeric" min="1" placeholder="مبلغ"><button type="button" id="svDep">سپرده‌گذاری</button></div><small>برداشت (از سود و سپرده)</small><div class="crrow"><input id="svW" type="number" inputmode="numeric" min="1" placeholder="مبلغ"><button type="button" id="svWd">برداشت</button></div><button type="button" id="svAll">برداشت همه (${E(d.balance + live())})</button></div></div>`;
     } else {
       const rows = (GM.board || []).filter(r => !me || r.username !== me.username);
@@ -3662,17 +3668,53 @@ function gmBank(body) {
     if (m.banned) h += `<div class="bkban">⛔ برای همیشه از بازی محروم شده‌ای — ${esc(m.ban_reason || '')}</div>`;
     else if (ln) h += `<div class="bkc loan"><small>📄 وام فعال تو</small><b>بدهی: ${E(ln.repay)} سکه</b><small>گرفته‌ای: ${E(ln.principal)} · سود ${Math.round(ln.rate * 1000) / 10}٪</small><small>⏳ مهلت: <span id="bkLeft">${left(ln.due)}</span></small><button type="button" class="pri" id="bkPay">پرداخت وام</button><small>اگر تا پایان مهلت پرداخت نکنی، برای همیشه از بازی محروم می‌شوی.</small></div>`;
     else h += `<div class="bkc"><small>💸 دریافت وام (تا ۵۰۰٬۰۰۰ سکه)</small><b>${E(amt)} سکه</b><input type="range" id="bkAmt" min="1000" max="500000" step="1000" value="${amt}"><small>سود ${Math.round(o.r * 1000) / 10}٪ — باید ${E(o.rep)} سکه تا <b>${o.h} ساعت</b> دیگر پس بدهی (شرایط را بانک تعیین می‌کند)</small><label class="sw"><span>تعهد می‌دهم به‌موقع با سود پرداخت کنم؛ وگرنه برای همیشه از بازی محروم شوم</span><input type="checkbox" id="bkOk"></label><button type="button" class="pri" id="bkGet">دریافت وام</button><small>وام فقط برای کسی است که کم آورده (تجربه‌ی کمتر از ۲۰٬۰۰۰).</small></div>`;
-    h += `<div class="bkc"><small>🤝 پر کردن خزانه</small><small>هرکس هر وقت بخواهد می‌تواند به خزانه پول بدهد. سودِ وام‌هایی که با پول تو داده شود (و خود پولت) بعد از پرداخت وام به جیب خودت برمی‌گردد.</small><div class="crrow"><input id="bkDep" type="number" inputmode="numeric" min="1000" placeholder="مبلغ (حداقل ۱٬۰۰۰)"><button type="button" id="bkDepGo">واریز</button></div><small>سرمایه‌ی تو در خزانه: ${E(m.deposit)} · سود دریافتی: ${E(m.earned)}</small></div>`;
+    h += `<div class="bkc"><small>🤝 پر کردن خزانه</small><small>هرکس هر وقت بخواهد می‌تواند به خزانه پول بدهد. سودِ وام‌هایی که با پول تو داده شود (و خود پولت) بعد از پرداخت وام به جیب خودت برمی‌گردد.</small><div class="crrow"><input id="bkDep" type="number" inputmode="numeric" min="1000" placeholder="مبلغ (حداقل ۱٬۰۰۰)"><button type="button" id="bkDepGo">واریز</button></div><div class="crrow"><input id="bkWd" type="number" inputmode="numeric" min="1" placeholder="برداشت از سرمایه‌ات"><button type="button" id="bkWdGo">برداشت</button></div><small>سرمایه‌ی تو در خزانه: ${E(m.deposit)} · سود دریافتی: ${E(m.earned)}</small></div>`;
     h += `<h4 class="crt">سرمایه‌گذاران خزانه</h4><div class="crl">${d.investors.map(i => `<div class="${i.me ? 'me' : ''}"><span>${esc(i.name)}</span><b>${E(i.deposit)}</b><em>+${E(i.earned)} سود</em></div>`).join('') || '<p class="gmhint">هنوز کسی خزانه را پر نکرده</p>'}</div>`;
     h += `<h4 class="crt">وام‌های اخیر</h4><div class="crl">${d.loans.map(l => `<div><span>${esc(l.name)}</span><b>${E(l.principal)}</b><em>${l.status === 'repaid' ? '✅ پرداخت شد' : l.status === 'defaulted' ? '⛔ محروم شد' : '⏳ ' + left(l.due)}</em></div>`).join('') || '<p class="gmhint">هنوز وامی داده نشده</p>'}</div></div>`;
     body.innerHTML = h;
     const a = $('#bkAmt'); if (a) a.oninput = () => { amt = +a.value; const o2 = offer(amt); a.previousElementSibling.textContent = E(amt) + ' سکه'; a.nextElementSibling.innerHTML = `سود ${Math.round(o2.r * 1000) / 10}٪ — باید ${E(o2.rep)} سکه تا <b>${o2.h} ساعت</b> دیگر پس بدهی (شرایط را بانک تعیین می‌کند)`; };
     if ($('#bkGet')) $('#bkGet').onclick = () => { if (!$('#bkOk').checked) return toast('اول تعهد را تیک بزن'); call('bank_borrow', { p_amount: amt }).then(ok => ok && toast('وام به حسابت واریز شد')); };
     if ($('#bkPay')) $('#bkPay').onclick = () => call('bank_repay').then(ok => ok && toast('وام پرداخت شد'));
+    if ($('#bkWdGo')) $('#bkWdGo').onclick = () => { const v = Math.floor(+$('#bkWd').value || 0); call('bank_withdraw', { p_amount: v }).then(ok => ok && toast('از خزانه برداشت شد')); };
     if ($('#bkDepGo')) $('#bkDepGo').onclick = () => { const v = Math.floor(+$('#bkDep').value || 0); call('bank_deposit', { p_amount: v }).then(ok => ok && toast('به خزانه واریز شد')); };
   };
   call('bank_state');
   timer = setInterval(() => { if ($('#gmBody') !== body) return clearInterval(timer); const e = $('#bkLeft'); if (e && d && d.loan) e.textContent = left(d.loan.due); }, 30000);
+}
+function gmCharity(body) {
+  let d = null;
+  const E = n => Math.round(n).toLocaleString('fa-IR');
+  const call = async (fn, args) => { try { const { data, error } = await sb.rpc(fn, args); if (error) throw error; d = data; if (GM.stats) GM.stats.xp = d.xp; draw(); return true; } catch (e) { const m = String((e && e.message) || e); const k = Object.keys(BK_ERR).find(x => m.includes(x)); toast(k ? BK_ERR[k] : 'ارتباط برقرار نشد'); return false; } };
+  const draw = () => {
+    if (!$('#gmBody') || $('#gmBody') !== body) return;
+    if (!d) { body.innerHTML = '<p class="gmhint">در حال اتصال…</p>'; return; }
+    let h = `<div class="bk"><div class="bkc"><small>🤝 امور خیریه</small><b>${E(d.charity)} سکه</b><small>رئیس بانک (${esc(d.chief.name)}) این پول را بین کسانی که زیر خط فقرند (تجربه‌ی کمتر از ۲۰٬۰۰۰) پخش می‌کند.</small></div>`;
+    h += `<div class="bkc"><small>کمک به صندوق خیریه (موجودی تو: ${E(d.xp)})</small><div class="crrow"><input id="chA" type="number" inputmode="numeric" min="1" placeholder="مبلغ"><button type="button" id="chGo">اهدا</button></div></div>`;
+    if (d.me) h += `<div class="bkc"><small>👑 پرداخت به نیازمند (ویژه‌ی رئیس بانک)</small><input id="chT" list="chL" placeholder="نام کاربری نیازمند" autocomplete="off"><datalist id="chL">${d.needy.map(n => `<option value="${esc(n.username)}">${esc(n.name)} — ${E(n.xp)}</option>`).join('')}</datalist><div class="crrow"><input id="chB" type="number" inputmode="numeric" min="1" placeholder="مبلغ"><button type="button" id="chPay">پرداخت</button></div><small>نیازمندان الان: ${d.needy.map(n => esc(n.name) + ' (' + E(n.xp) + ')').join('، ') || 'کسی نیست'}</small></div>`;
+    h += `<h4 class="crt">تاریخچه</h4><div class="crl">${d.log.map(l => `<div><span>${l.kind === 'give' ? 'کمک به ' : 'اهدا از '}${esc(l.who)}</span><b>${E(l.amount)}</b><em>${new Date(l.at * 1000).toLocaleDateString('fa-IR')}</em></div>`).join('') || '<p class="gmhint">هنوز چیزی ثبت نشده</p>'}</div></div>`;
+    body.innerHTML = h;
+    const v = id => Math.floor(+$(id).value || 0);
+    $('#chGo').onclick = () => call('charity_donate', { p_amount: v('#chA') }).then(ok => ok && toast('ممنون از مهربانی‌ات 💚'));
+    if ($('#chPay')) $('#chPay').onclick = () => { const t = $('#chT').value.trim(); if (!t) return toast('نام کاربری را بنویس'); call('charity_give', { p_to: t, p_amount: v('#chB') }).then(ok => ok && toast('پرداخت شد')); };
+  };
+  call('chief_state');
+}
+function gmChief(body) {
+  let d = null;
+  const E = n => Math.round(n).toLocaleString('fa-IR');
+  const call = async (fn, args) => { try { const { data, error } = await sb.rpc(fn, args); if (error) throw error; if (data.rows) d = data; else { GM.chiefU = data.chief.username; GM.chief = data.me; } draw(); if (!data.rows && !data.me) openGames('games'); return true; } catch (e) { const m = String((e && e.message) || e); const k = Object.keys(BK_ERR).find(x => m.includes(x)); toast(k ? BK_ERR[k] : 'ارتباط برقرار نشد'); return false; } };
+  const draw = () => {
+    if (!$('#gmBody') || $('#gmBody') !== body) return;
+    if (!d) { body.innerHTML = '<p class="gmhint">در حال اتصال…</p>'; return; }
+    let h = `<div class="bk"><div class="bkc"><small>👑 جمع دارایی همه (موجودی + سپرده + خزانه)</small><b>${E(d.total)} سکه</b><small>سهم بانک: ${E(d.pool)} · صندوق خیریه: ${E(d.charity)}</small></div>`;
+    h += `<div class="bkc"><small>🎁 واریز به حساب همه از خزانه‌ی بانک</small><small>به هر نفر این مبلغ از سهم بانک (${E(d.pool)}) داده می‌شود.</small><div class="crrow"><input id="chfA" type="number" inputmode="numeric" min="1" placeholder="مبلغ برای هر نفر"><button type="button" id="chfGo">واریز به همه</button></div></div>`;
+    h += `<div class="bkc"><small>تحویل مقام رئیس بانک به کس دیگر</small><div class="crrow"><input id="chfU" placeholder="نام کاربری"><button type="button" id="chfSet">تحویل</button></div></div>`;
+    h += `<h4 class="crt">دارایی هر نفر</h4><div class="crl">${d.rows.map(r => `<div><span>${esc(r.name)}</span><b>${E(r.total)}</b><em>موجودی ${E(r.xp)} · سپرده ${E(r.savings)} · خزانه ${E(r.bank)}${r.debt ? ' · بدهی ' + E(r.debt) : ''}</em></div>`).join('')}</div></div>`;
+    body.innerHTML = h;
+    $('#chfGo').onclick = () => { const n = Math.floor(+$('#chfA').value || 0); call('chief_payout', { p_each: n }).then(ok => ok && toast('به حساب همه واریز شد')); };
+    $('#chfSet').onclick = () => { const t = $('#chfU').value.trim(); if (t && confirm('مقام رئیس بانک به ' + t + ' داده شود؟')) call('chief_set', { p_to: t }).then(ok => ok && toast('مقام تحویل داده شد')); };
+  };
+  call('chief_overview');
 }
 function gmBoard(body) {
   let k = GM.bk || 'lv';
@@ -3685,8 +3727,8 @@ function gmBoard(body) {
     const av = r => avatar(r.display_name || r.username, false, 'sm', r.avatar_url);
     const top = rows.slice(0, 3), ord = [top[1], top[0], top[2]].map((r, i) => r && { r, pos: [2, 1, 3][i] }).filter(Boolean);
     body.innerHTML = `<div class="gmseg"><button type="button" data-k="lv" class="${k === 'lv' ? 'on' : ''}">بیشترین لول</button><button type="button" data-k="tm" class="${k === 'tm' ? 'on' : ''}">بیشترین زمان بازی</button><button type="button" data-k="old" class="${k === 'old' ? 'on' : ''}">قدیمی‌ترین‌ها</button></div>
-    <div class="gmpod">${ord.map(o => `<div class="pd p${o.pos}"><span class="medal">${['', '🥇', '🥈', '🥉'][o.pos]}</span>${av(o.r)}<b>${esc(o.r.display_name || o.r.username)}</b><small>${val(o.r)}</small></div>`).join('')}</div>
-    <div class="gmrows">${rows.slice(3).map((r, i) => `<div class="gmrow${r.id === (me && me.id) ? ' me' : ''}"><i>${i + 4}</i>${av(r)}<span><b>${esc(r.display_name || r.username)}</b><small>${sub(r)}</small></span><em>${val(r)}</em></div>`).join('')}</div>`;
+    <div class="gmpod">${ord.map(o => `<div class="pd p${o.pos}"><span class="medal">${['', '🥇', '🥈', '🥉'][o.pos]}</span>${av(o.r)}<b>${esc(o.r.display_name || o.r.username)}</b>${gmBadge(o.r.username)}<small>${val(o.r)}</small></div>`).join('')}</div>
+    <div class="gmrows">${rows.slice(3).map((r, i) => `<div class="gmrow${r.id === (me && me.id) ? ' me' : ''}"><i>${i + 4}</i>${av(r)}<span><b>${esc(r.display_name || r.username)}</b>${gmBadge(r.username)}<small>${sub(r)}</small></span><em>${val(r)}</em></div>`).join('')}</div>`;
     body.querySelectorAll('.gmseg button').forEach(b => b.onclick = () => { k = b.dataset.k; draw(); });
   };
   draw();
