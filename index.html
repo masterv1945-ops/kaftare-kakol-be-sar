@@ -2265,6 +2265,8 @@ html[data-iran] .ugr .uge{line-height:1.4!important;padding:12px 0!important;tex
 #gm .gmtabs button{line-height:2.6;padding-block:2px;min-height:52px;overflow:visible}
 #gm .bkc small,#gm .bkc b,#gm .gmtile b,#gm .gmtile small,#gm .gmtt,#gm .crt{line-height:2.2;overflow:visible}
 #gm .bkc>b{line-height:2.1;padding-block:4px}
+.crme{flex-wrap:wrap;row-gap:4px}.crme span{white-space:nowrap}.crme b{overflow-wrap:anywhere}.crl div b{white-space:nowrap}.crl div span{overflow:hidden;text-overflow:ellipsis}
+#gm .crme{line-height:2.2}
 </style>
 </head>
 <body>
@@ -2371,7 +2373,7 @@ html[data-iran] .ugr .uge{line-height:1.4!important;padding:12px 0!important;tex
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۲۶" title="نسخه ۳٫۲۶">۳.۲۶</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۲۶" title="نسخه ۳٫۲۶">۳.۲۶</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۲۷" title="نسخه ۳٫۲۷">۳.۲۷</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۲۷" title="نسخه ۳٫۲۷">۳.۲۷</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -3261,7 +3263,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۳.۲۶)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۳.۲۷)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -4085,21 +4087,22 @@ function gmPlay(g) {
       <p class="gmhint">⚠️ شرط با امتیاز تجربه‌ی واقعی خودت بسته می‌شود: اگر ببازی از تجربه و لولت کم می‌شود و اگر ببری اضافه می‌شود. قبل از انفجار برداشت کن.</p></div>`;
     const cv = $('#crCv'), cx = cv.getContext('2d'), W = cv.width, H = cv.height;
     const E = n => Math.round(n).toLocaleString('fa-IR');
+    const S = n => { n = Math.round(n); const a = Math.abs(n), f = (v, u) => (n < 0 ? '−' : '') + (Math.round(v * 10) / 10).toLocaleString('fa-IR') + ' ' + u; return a >= 1e12 ? f(a / 1e12, 'همت') : a >= 1e9 ? f(a / 1e9, 'میلیارد') : a >= 1e6 ? f(a / 1e6, 'میلیون') : E(n); };
     const col = x => x < 2 ? '#ef476f' : x < 10 ? '#2fd1c0' : '#a78bfa';
     const sNow = () => (Date.now() + off) / 1000;
     const cache = {};
     const put = (id, html) => { if (cache[id] !== html) { cache[id] = html; const e = $('#' + id); if (e) e.innerHTML = html; } };
     const apply = d => {
       if (!d || d.error) return; const old = st; st = d; off = d.now * 1000 - Date.now();
-      put('crBal', E(d.me.balance) + ' · لول ' + gmLv(d.me.balance).L); if (GM.stats) GM.stats.xp = d.me.balance; put('crRd', E(d.me.rounds)); put('crBest', (+d.me.best_x).toFixed(2)); put('crWon', E(d.me.total_won)); setSc('⭐ ' + E(d.me.balance));
+      put('crBal', S(d.me.balance) + ' · لول ' + gmLv(d.me.balance).L); if (GM.stats) GM.stats.xp = d.me.balance; put('crRd', E(d.me.rounds)); put('crBest', (+d.me.best_x).toFixed(2)); put('crWon', S(d.me.total_won)); setSc('⭐ ' + S(d.me.balance));
       put('crH', d.history.map(h => `<i style="--c:${col(+h.x)}" title="دور ${h.id}">${(+h.x).toFixed(2)}x</i>`).join(''));
-      put('crL', d.bets.length ? d.bets.map(b => `<div class="${b.cashed_x ? 'w' : ''}"><span>${esc(b.name)}</span><b>${E(b.amount)}</b><em>${b.cashed_x ? '✅ ' + (+b.cashed_x).toFixed(2) + 'x · +' + E(b.payout) : (d.phase === 'crash' ? '💥' : '🎲')}</em></div>`).join('') : '<p class="gmhint">هنوز کسی شرط نبسته</p>');
-      put('crBd', d.board.map((b, i) => `<div class="${b.me ? 'me' : ''}"><span>${i + 1}. ${esc(b.name)}</span><b>${E(b.balance)}</b></div>`).join(''));
+      put('crL', d.bets.length ? d.bets.map(b => `<div class="${b.cashed_x ? 'w' : ''}"><span>${esc(b.name)}</span><b>${S(b.amount)}</b><em>${b.cashed_x ? '✅ ' + (+b.cashed_x).toFixed(2) + 'x · +' + S(b.payout) : (d.phase === 'crash' ? '💥' : '🎲')}</em></div>`).join('') : '<p class="gmhint">هنوز کسی شرط نبسته</p>');
+      put('crBd', d.board.map((b, i) => `<div class="${b.me ? 'me' : ''}"><span>${i + 1}. ${esc(b.name)}</span><b>${S(b.balance)}</b></div>`).join(''));
       $('#crRf').hidden = !(d.me.balance < 50 && !(d.bet && d.bet.cashed_x == null && d.phase !== 'crash'));
       if (d.phase === 'crash' && lastRound !== d.round) {
         lastRound = d.round; boomAt = performance.now(); parts = Array.from({ length: 30 }, () => ({ a: Math.random() * 6.28, v: 1 + Math.random() * 4, c: ['#ffd166', '#ef476f', '#ff9f1c', '#fff'][Math.floor(Math.random() * 4)] }));
         try { navigator.vibrate && navigator.vibrate([60, 40, 90]); } catch (_) {}
-        if (d.bet && d.bet.cashed_x == null && notified !== d.round) { notified = d.round; toast('💥 باختی: −' + E(d.bet.amount) + ' تجربه'); }
+        if (d.bet && d.bet.cashed_x == null && notified !== d.round) { notified = d.round; toast('💥 باختی: −' + S(d.bet.amount) + ' تجربه'); }
       }
       if (d.bet && d.bet.cashed_x != null && notified !== d.round) { notified = d.round; toast('✅ برداشت ×' + (+d.bet.cashed_x).toFixed(2) + ' · +' + E(d.bet.payout - d.bet.amount) + ' تجربه سود'); }
     };
@@ -4107,14 +4110,14 @@ function gmPlay(g) {
       try { const { data, error } = await sb.rpc(fn, args); if (error) throw error; apply(data); return true; }
       catch (e) {
         const m = String((e && e.message) || e);
-        toast(/closed/.test(m) ? 'زمان شرط‌بندی این دور تمام شد' : /funds/.test(m) ? 'به سقف بدهی (۵٬۰۰۰− تجربه) رسیده‌ای' : /min/.test(m) ? 'حداقل شرط ۱۰ تجربه است' : /duplicate|already/.test(m) ? 'در این دور قبلاً شرط بسته‌ای' : /refill/.test(m) ? 'هنوز نمی‌توانی تجربه رایگان بگیری' : 'ارتباط با سرور برقرار نشد');
+        toast(/closed/.test(m) ? 'زمان شرط‌بندی این دور تمام شد' : /funds/.test(m) ? 'به سقف بدهی (۵٬۰۰۰− تجربه) رسیده‌ای' : /min/.test(m) ? 'حداقل شرط ۱۰ تجربه است' : /max/.test(m) ? 'حداکثر شرط ۱ کوادریلیون است' : /banned/.test(m) ? 'حساب تو برای بازی محروم شده است' : /duplicate|already/.test(m) ? 'در این دور قبلاً شرط بسته‌ای' : /refill/.test(m) ? 'هنوز نمی‌توانی تجربه رایگان بگیری' : 'ارتباط با سرور برقرار نشد');
         return false;
       }
     };
     const poll = async () => { if (polling || !live()) return; polling = true; try { const { data } = await sb.rpc('crash_state'); if (data && live()) apply(data); } catch (_) {} polling = false; };
     $('#crHalf').onclick = () => { const a = $('#crAmt'); a.value = Math.max(10, Math.floor((+a.value || 10) / 2)); };
     $('#crDbl').onclick = () => { const a = $('#crAmt'); a.value = Math.max(10, Math.floor((+a.value || 10) * 2)); };
-    $('#crMax').onclick = () => { if (st) $('#crAmt').value = Math.max(10, st.me.balance); };
+    $('#crMax').onclick = () => { if (st) $('#crAmt').value = Math.max(10, Math.min(st.me.balance, 1e15)); };
     $('#crRf').onclick = () => rpc('crash_refill');
     $('#crBtn').onclick = async () => {
       if (busy || !st) return; busy = true;
