@@ -2267,6 +2267,30 @@ html[data-iran] .ugr .uge{line-height:1.4!important;padding:12px 0!important;tex
 #gm .bkc>b{line-height:2.1;padding-block:4px}
 .crme{flex-wrap:wrap;row-gap:4px}.crme span{white-space:nowrap}.crme b{overflow-wrap:anywhere}.crl div b{white-space:nowrap}.crl div span{overflow:hidden;text-overflow:ellipsis}
 #gm .crme{line-height:2.2}
+
+/* v3.30 visual fixes */
+#callui.mini #callAv,#callui.mini .av,#callui.mini.aud #callinfo .av{width:42px!important;height:42px!important;min-width:42px;font-size:17px!important;box-shadow:none!important;animation:none!important;flex:none}
+#callui.mini:not(.aud) #callAv{width:56px!important;height:56px!important;font-size:22px!important}
+#callui.mini.aud{overflow:hidden}
+#callui.mini.aud #callinfo{inset-inline-end:96px}
+html[data-wallh] #callui{background:linear-gradient(rgba(4,9,12,.58),rgba(4,9,12,.8)),var(--wallh) center/cover no-repeat}
+#gm .sw,.bkc .sw{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#gm .sw span,.bkc .sw span{flex:1;min-width:0;line-height:1.9}
+#gm .sw input[type=checkbox],.bkc .sw input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:44px!important;height:26px!important;min-width:44px;max-width:44px;padding:0!important;margin:0!important;border:0!important;border-radius:999px;background:color-mix(in oklab,var(--ink-2) 40%,transparent);position:relative;box-shadow:none!important}
+#gm .sw input[type=checkbox]::after,.bkc .sw input[type=checkbox]::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+#gm .sw input[type=checkbox]:checked,.bkc .sw input[type=checkbox]:checked{background:var(--accent)}
+html[dir=rtl] #gm .sw input[type=checkbox]:checked::after{transform:translateX(-18px)}
+html:not([dir=rtl]) #gm .sw input[type=checkbox]:checked::after{transform:translateX(18px)}
+#mkt .mkr{gap:14px}
+#mkt .mkr .mknm{overflow:visible;white-space:normal;text-overflow:clip;padding-inline:8px;line-height:1.9}
+#mkt .mkr .mknm small{overflow:visible;text-overflow:clip;white-space:normal;line-height:1.8}
+#mkt .mkr .mkic{margin-inline-start:2px}
+.brand h1{line-height:2;padding:.3em .6em .2em;margin:8px 0 6px;overflow:visible}
+#auth .brand{overflow:visible}
+label.pw input{height:60px!important;padding-inline-end:50px!important;box-sizing:border-box}
+label.pw .eye{bottom:12px!important;right:8px;width:36px;height:36px}
+/* lighter: no decorative infinite animations */
+.brand .logo,.logo,.pigeon,.gd-hero .pigeon,.pg-sheen,#main>.empty::before,#main>.empty::after,#auth::before,#auth::after,.av .dot,.av i.on{animation:none!important}
 </style>
 </head>
 <body>
@@ -2373,7 +2397,7 @@ html[data-iran] .ugr .uge{line-height:1.4!important;padding:12px 0!important;tex
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۲۹" title="نسخه ۳٫۲۹">۳.۲۹</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۲۹" title="نسخه ۳٫۲۹">۳.۲۹</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۳۰" title="نسخه ۳٫۳۰">۳.۳۰</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۳۰" title="نسخه ۳٫۳۰">۳.۳۰</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2453,8 +2477,7 @@ const DEFAULT_ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.goog
 const RTC_OPTS = { iceCandidatePoolSize: 4, bundlePolicy: 'max-bundle', rtcpMuxPolicy: 'require' };
 let authTok = '';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { realtime: { params: { eventsPerSecond: 40 } } });
-addEventListener('error', e => { try { toast('خطای برنامه: ' + (e.message || '')); } catch (_) {} });
-addEventListener('unhandledrejection', e => { try { toast('خطا: ' + ((e.reason && e.reason.message) || e.reason || '')); } catch (_) {} });
+addEventListener('unhandledrejection', e => { e.preventDefault(); });
 
 /* ================= helpers ================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -3263,7 +3286,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۳.۲۹)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۳.۳۰)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -6853,14 +6876,7 @@ function attachStream(peer) {
   t.classList.toggle('novid', !peer.stream.getVideoTracks().some(x => x.readyState === 'live' && !x.muted));
   v.play().catch(() => {});
 }
-function renderDiag() {
-  const el = $('#diag'); if (!el) return;
-  if (!call) { el.textContent = ''; return; }
-  const parts = [];
-  call.peers.forEach(p => parts.push((call.group ? nameOf(p.uid) + ' ' : '') + (p.pc ? p.pc.iceConnectionState : 'waiting') + ' [host ' + p.cand.host + ' · stun ' + p.cand.srflx + ' · relay ' + p.cand.relay + ']'));
-  const okAll = call.peers.size && [...call.peers.values()].every(p => p.pc && /^(connected|completed)$/.test(p.pc.iceConnectionState));
-  el.textContent = okAll ? '' : parts.join(' | ') + (call.dbg ? ' | ' + call.dbg : '');
-}
+function renderDiag() { const el = $('#diag'); if (el) el.textContent = ''; }
 function diag(t) { if (call) { call.dbg = t; renderDiag(); } }
 
 /* ---------- signaling ---------- */
@@ -8650,7 +8666,7 @@ if (window.__LANG === 'en') (async () => {
     const pc = window.confirm.bind(window), pp = window.prompt.bind(window), pa = window.alert.bind(window);
     window.confirm = m => pc(T(String(m))); window.prompt = (m, d) => pp(T(String(m)), d); window.alert = m => pa(T(String(m)));
     window.__T = T;
-  } catch (e) { console.warn('translation failed', e); }
+  } catch (e) { }
   done();
 
 })();
