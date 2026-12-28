@@ -1398,7 +1398,7 @@ function scrProfile() {
   function render() {
     $('wst').textContent = mode === 'death' ? L('اسلحهٔ بعدی رو انتخاب کن', 'Pick your next weapon') : L('اسلحه‌ات رو انتخاب کن', 'Choose your weapon'); $('wh1').textContent = L('اسلحهٔ اصلی', 'Primary'); $('wh2').textContent = L('اسلحهٔ فرعی', 'Secondary');
     $('wsp').innerHTML = PRIM.map(function (i) { return card(i, LOAD.p === i); }).join(''); $('wss').innerHTML = SECO.map(function (i) { return card(i, LOAD.s === i); }).join('');
-    $('wsn').textContent = L('نارنجک: دودزا ۲ تا (G) · فلش ۲ تا (F) — موبایل: دکمه‌های 💨 و ⚡', 'Grenades: 2 smoke (G) · 2 flash (F) — mobile: 💨 and ⚡ buttons'); $('wok').textContent = mode === 'death' ? L('تأیید (با ریسپاون فعال می‌شه)', 'Confirm (applies on respawn)') : L('بزن بریم', 'Go');
+    $('wsn').textContent = L('نارنجک، دودزا و فلش رو باید از فروشگاه بخری (B یا 🛒)', 'Buy grenades, smoke and flash in the shop (B or 🛒)'); $('wok').textContent = mode === 'death' ? L('تأیید (با ریسپاون فعال می‌شه)', 'Confirm (applies on respawn)') : L('بزن بریم', 'Go');
     document.querySelectorAll('#wsel [data-w]').forEach(function (c) { c.onclick = function () { var id = c.getAttribute('data-w'); if (PRIM.indexOf(id) >= 0) LOAD.p = id; else LOAD.s = id; LS.set('os_load', LOAD); retrack(); render(); if (mode === 'start') { loadWeapons(); setGunView(WS[cur].id); } }; });
   }
   function showSel(m) { if (!PLAY) return; mode = m; WSEL = true; releaseInputs(); try { document.exitPointerLock && document.exitPointerLock(); } catch (e) { } render(); wsel.style.display = 'flex'; }
@@ -1408,11 +1408,11 @@ function scrProfile() {
   var _tp = teleportSpawn; teleportSpawn = function (sp) { _tp(sp); if (gunId !== WS[cur].id) setGunView(WS[cur].id); };
   var wasDead = false; setInterval(function () { if (!PLAY) { if (WSEL) hideSel(); wasDead = false; return; } var R = ROOM.R, mp = R && R.pl[ID], d = !!(mp && !mp.al && R.ph === 'play'); if (d && !wasDead) { if (!WSEL) showSel('death'); } if (d) $('wcd').textContent = L('ریسپاون تا ', 'Respawn in ') + Math.max(0, Math.ceil(mp.rs || 0)); if (!d && wasDead && WSEL && mode === 'death') hideSel(); wasDead = d; }, 200);
   /* ---- grenades ---- */
-  var GR = { smoke: 2, flash: 2, frag: 0 }, STORE = Object.assign({ cash: 1000, frag: 0, smoke: 0, flash: 0, q: {} }, LS.get('os_store', {})), gP = [], gC = [], gT = Date.now();
+  var GR = { smoke: 0, flash: 0, frag: 0 }, STORE = Object.assign({ cash: 1000, frag: 0, smoke: 0, flash: 0, q: {} }, LS.get('os_store', {})), gP = [], gC = [], gT = Date.now();
   function saveStore() { LS.set('os_store', STORE); }
   function have(t) { return (GR[t] || 0) + (STORE[t] || 0); }
   function useG(t) { if ((GR[t] || 0) > 0) GR[t]--; else STORE[t]--; saveStore(); }
-  var _lw = loadWeapons; loadWeapons = function () { _lw(); GR.smoke = 2; GR.flash = 2; GR.frag = 0; gHud(); var q = STORE.q || {}; ['arm', 'med', 'ammo'].forEach(function (k) { if (q[k]) { q[k] = 0; applyNow(k); } }); saveStore(); };
+  var _lw = loadWeapons; loadWeapons = function () { _lw(); GR.smoke = 0; GR.flash = 0; GR.frag = 0; gHud(); var q = STORE.q || {}; ['arm', 'med', 'ammo'].forEach(function (k) { if (q[k]) { q[k] = 0; applyNow(k); } }); saveStore(); };
   function gHud() { gh.innerHTML = '💣 ' + have('frag') + ' <small>H</small><br>💨 ' + have('smoke') + ' <small>G</small><br>⚡ ' + have('flash') + ' <small>F</small><br><span style="color:#7dff9a">$' + STORE.cash + '</span> <small>B</small>'; var a = $('nSmk'), b = $('nFls'), c = $('nFrg'); if (a) a.textContent = have('smoke'); if (b) b.textContent = have('flash'); if (c) c.textContent = have('frag'); }
   gHud();
   var gGeo = new T.CylinderGeometry(.045, .045, .14, 10), gMS = new T.MeshStandardMaterial({ color: 0x8a9096, metalness: .6, roughness: .45 }), gMF = new T.MeshStandardMaterial({ color: 0x2a2d32, metalness: .5, roughness: .5 }), gBand = new T.MeshStandardMaterial({ color: 0xffd040, roughness: .5 });
@@ -1508,13 +1508,13 @@ function scrProfile() {
   ];
   function shopRender() {
     $('sht').textContent = L('🛒 فروشگاه', '🛒 Shop'); $('shc').textContent = L('اعتبار: ', 'Credits: ') + '$' + STORE.cash + L('  — هر کیل ۲۵۰$ (هدشات +۱۰۰$)', '  — $250 per kill (+$100 headshot)');
-    $('shg').innerHTML = ITEMS.map(function (it) { var own = it.inv ? have(it.id) : 0, full = it.inv && have(it.id) >= it.max + (it.id === 'frag' ? 0 : 2), can = STORE.cash >= it.p && !full; return '<div class="wc' + (can ? '' : ' dis') + '" data-i="' + it.id + '"><b>' + it.ic + ' ' + it.n[FA() ? 0 : 1] + '</b><small>' + it.d[FA() ? 0 : 1] + '</small><br><small style="color:#7dff9a">$' + it.p + (it.inv ? ' · ' + L('داری: ', 'owned: ') + own : '') + '</small></div>'; }).join('');
+    $('shg').innerHTML = ITEMS.map(function (it) { var own = it.inv ? have(it.id) : 0, full = it.inv && have(it.id) >= it.max, can = STORE.cash >= it.p && !full; return '<div class="wc' + (can ? '' : ' dis') + '" data-i="' + it.id + '"><b>' + it.ic + ' ' + it.n[FA() ? 0 : 1] + '</b><small>' + it.d[FA() ? 0 : 1] + '</small><br><small style="color:#7dff9a">$' + it.p + (it.inv ? ' · ' + L('داری: ', 'owned: ') + own : '') + '</small></div>'; }).join('');
     $('shn').textContent = L('سپر و کیت درمان و مهمات: اگه زنده‌ای همون لحظه اعمال می‌شن، وگرنه موقع ریسپاون.', 'Armor, medkit and ammo apply now if alive, otherwise on respawn.'); $('shx').textContent = L('بستن (B)', 'Close (B)');
     document.querySelectorAll('#shop [data-i]').forEach(function (c) { c.onclick = function () { buy(c.getAttribute('data-i')); }; });
   }
   function buy(id) {
     var it = ITEMS.filter(function (x) { return x.id === id; })[0]; if (!it || STORE.cash < it.p) { gO(0, 200, 120, .1, .25, 'square'); return; }
-    if (it.inv) { if (have(id) >= it.max + (id === 'frag' ? 0 : 2)) return; STORE[id]++; } else if (ME.al && PLAY) applyNow(id); else (STORE.q || (STORE.q = {}))[id] = 1;
+    if (it.inv) { if (have(id) >= it.max) return; STORE[id]++; } else if (ME.al && PLAY) applyNow(id); else (STORE.q || (STORE.q = {}))[id] = 1;
     STORE.cash -= it.p; saveStore(); gHud(); shopRender(); gO(0, 900, 1500, .08, .22, 'triangle');
   }
   function toggleShop() {
