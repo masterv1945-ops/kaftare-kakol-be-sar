@@ -1558,7 +1558,7 @@ function scrProfile() {
     }
   }
   /* ---- minimap ---- */
-  var cvs = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1), SZ = MOBILE ? 112 : 150; cvs.id = 'gxmm'; cvs.width = cvs.height = Math.round(SZ * dpr); cvs.style.cssText = 'position:fixed;left:8px;top:56px;width:' + SZ + 'px;height:' + SZ + 'px;border-radius:50%;border:2px solid rgba(120,200,255,.65);box-shadow:0 2px 10px rgba(0,0,0,.6);z-index:5;pointer-events:none;display:none;background:#0a121b';
+  var cvs = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1), SZ = MOBILE ? 96 : 150; cvs.id = 'gxmm'; cvs.width = cvs.height = Math.round(SZ * dpr); cvs.style.cssText = 'position:fixed;left:8px;top:56px;width:' + SZ + 'px;height:' + SZ + 'px;border-radius:50%;border:2px solid rgba(120,200,255,.65);box-shadow:0 2px 10px rgba(0,0,0,.6);z-index:5;pointer-events:none;display:none;background:#0a121b';
   document.body.appendChild(cvs); var cx2 = cvs.getContext('2d'), off = null, Hm = 0, SC = 3, lastDraw = 0;
   function mmBuild(M) {
     Hm = M.H + 2; var o = document.createElement('canvas'); o.width = o.height = Math.round(Hm * 2 * SC); var x = o.getContext('2d'); x.fillStyle = '#16212d'; x.fillRect(0, 0, o.width, o.height); x.fillStyle = 'rgba(255,255,255,.04)'; for (var g = -Hm; g < Hm; g += 10) { x.fillRect((g + Hm) * SC, 0, 1, o.height); x.fillRect(0, (g + Hm) * SC, o.width, 1); }
@@ -1625,12 +1625,12 @@ function scrProfile() {
     var o = line ? new T.LineSegments(g, new T.LineBasicMaterial({ color: color, transparent: true, opacity: op, depthWrite: false })) : new T.Points(g, new T.PointsMaterial({ color: color, size: size, transparent: true, opacity: op, depthWrite: false })); o.frustumCulled = false; scene.add(o); fxg.push(o); return o;
   }
   var _bw = buildWorld; buildWorld = function (mi) {
-    wx = (ROOM.R && ROOM.R.wx) || 0; var M = MAPS[mi], t = TH[wx], keep = { sky: M.sky, top: M.top, sun: M.sun, hemi: M.hemi, fog: M.fog };
+    wx = VIEW.t === 'day' ? 0 : VIEW.t === 'night' ? 2 : (ROOM.R && ROOM.R.wx) || 0; var M = MAPS[mi], t = TH[wx], keep = { sky: M.sky, top: M.top, sun: M.sun, hemi: M.hemi, fog: M.fog };
     fxg.forEach(function (o) { scene.remove(o); o.geometry.dispose(); o.material.dispose(); }); fxg = []; pool.forEach(function (l) { scene.remove(l); }); pool = []; pts = null;
     if (t) { M.sky = t[0]; M.top = t[1]; M.sun = t[2]; M.hemi = [t[3], t[4]]; M.fog = t[5]; }
     try { _bw(mi); } finally { for (var k in keep) M[k] = keep[k]; }
-    renderer.toneMappingExposure = t ? t[9] : 1.25; scene.environmentIntensity = t ? t[10] : .6;
-    if (t) { sunL.intensity = t[6]; hemiL.intensity = t[7]; ambL.intensity = t[8]; skyM.material.uniforms.sun.value.set(t[11][0], t[11][1], t[11][2]).normalize(); }
+    baseExp = t ? t[9] * (wx === 2 || wx === 3 ? 1.25 : 1) : 1.25; renderer.toneMappingExposure = baseExp * VIEW.b; scene.environmentIntensity = t ? t[10] : .6;
+    if (t) { sunL.intensity = t[6]; hemiL.intensity = t[7] * (wx === 2 || wx === 3 ? 1.25 : 1); ambL.intensity = t[8]; skyM.material.uniforms.sun.value.set(t[11][0], t[11][1], t[11][2]).normalize(); }
     hemi0 = hemiL.intensity; var night = wx === 2 || wx === 3, gm = groundM.material;
     if (night) {
       lampLights.forEach(function (l) { scene.remove(l); }); lampLights.length = 0;
@@ -1642,7 +1642,7 @@ function scrProfile() {
     if (wx === 3) { pts = cloud(SET.q > 0 ? 900 : 350, true, 0x9fb4d0, 0, .5); pts.userData.v = 17; if (gm.isMeshStandardMaterial) { gm.roughness = .28; gm.metalness = .35; gm.color.multiplyScalar(.6); } }
     if (wx === 4) { pts = cloud(SET.q > 0 ? 1400 : 500, false, 0xffffff, .07, .95); pts.userData.v = 1.6; gm.color.setRGB(1.9, 2, 2.15); }
     if (wx === 5) { pts = cloud(SET.q > 0 ? 900 : 350, false, 0xe0b880, .05, .8); pts.userData.v = .2; pts.userData.wind = 9; }
-    toast(NAMES[wx][SET.lang === 'fa' ? 0 : 1]);
+    toast(NAMES[wx][SET.lang === 'fa' ? 0 : 1]); setTimeout(apply, 200);
   };
   var tick = 0; var _uf = updateFx; updateFx = function (dt) {
     _uf(dt);
@@ -1674,6 +1674,42 @@ function scrProfile() {
       P.fin.uniforms.t.value = P.s.texture; P.fin.uniforms.g.value = P.a.texture; pass(P.fin, null);
     } catch (e) { ok = false; renderer.setRenderTarget(null); orig(sc, cam); }
   };
+  /* ---- view settings (day/night, brightness) + HUD layout editor ---- */
+  var VIEW = Object.assign({ b: 1, t: 'auto' }, LS.get('os_view', {})), HUD = LS.get('os_hud', {}), baseExp = 1.25, ed = null, sel = null;
+  var IDS = ['bFire', 'bAim', 'bJump', 'bCrouch', 'bRel', 'bSw', 'bFrg', 'bSmk', 'bFls', 'gxmm', 'hp', 'ammo'], ORIG = {};
+  var css = document.createElement('style');
+  css.textContent = '.cb{opacity:.82}#bFire{right:18px;bottom:26px;width:78px;height:78px}#bAim{right:108px;bottom:64px;width:54px;height:54px}#bJump{right:22px;bottom:116px;width:50px;height:50px}#bCrouch{right:106px;bottom:10px;width:44px;height:44px}#bRel{right:160px;bottom:10px;width:44px;height:44px}#bSw{right:82px;bottom:130px;width:44px;height:44px}#bFrg,#bSmk,#bFls{width:40px;height:40px;bottom:10px}#bFrg{right:220px}#bSmk{right:266px}#bFls{right:312px}#bFrg span,#bSmk span,#bFls span{font-size:16px}body.mob.in #hp{left:196px}body.mob #gxg{top:112px;right:12px;transform:none;font-size:0}body.mob #gxg small{display:none}body.mob #gxg span{font-size:13px}#bCfg{position:absolute;left:146px;top:8px;width:40px;height:40px;border-radius:10px;background:rgba(8,14,22,.7);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:18px;pointer-events:auto}body:not(.mob) #bCfg{left:auto;right:12px;top:auto;bottom:80px}#cfg,#edb{position:fixed;left:50%;transform:translateX(-50%);z-index:90;background:rgba(10,18,28,.95);border:1px solid #58b6ff;border-radius:14px;padding:10px 14px;color:#fff;font:14px sans-serif;text-align:center;direction:rtl}#cfg{top:12%;width:min(92vw,340px);display:none}#edb{top:8px;white-space:nowrap}#cfg button,#edb button{margin:4px;padding:8px 12px;border-radius:8px;border:0;background:#33465c;color:#fff;font:inherit}#cfg button.on{background:#2f9bff}#cfg input{width:100%}#edo{position:fixed;inset:0;z-index:80;touch-action:none}.gxsel{outline:3px dashed #ffe14a}';
+  document.head.appendChild(css);
+  function fa(a, b) { return SET.lang === 'fa' ? a : b; }
+  function apply() {
+    IDS.forEach(function (id) {
+      var e = $(id); if (!e) return; if (!(id in ORIG)) ORIG[id] = { l: e.style.left, t: e.style.top, r: e.style.right, b: e.style.bottom, x: e.style.transform, p: e.style.position };
+      var o = ORIG[id], h = HUD[id], s = e.style;
+      if (!h) { s.left = o.l; s.top = o.t; s.right = o.r; s.bottom = o.b; s.transform = o.x; s.position = o.p; return; }
+      if (!e.offsetWidth) return; s.position = 'fixed'; s.right = s.bottom = 'auto'; s.left = (h.x * innerWidth - e.offsetWidth / 2) + 'px'; s.top = (h.y * innerHeight - e.offsetHeight / 2) + 'px'; s.transform = 'scale(' + h.s + ')';
+    });
+  }
+  addEventListener('resize', function () { setTimeout(apply, 150); });
+  function item(id) { var e = $(id), r = e.getBoundingClientRect(); return HUD[id] || (HUD[id] = { x: (r.left + r.width / 2) / innerWidth, y: (r.top + r.height / 2) / innerHeight, s: 1 }); }
+  function pickAt(x, y) { var best = null, area = 1e12; IDS.forEach(function (id) { var e = $(id); if (!e) return; var r = e.getBoundingClientRect(); if (r.width && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && r.width * r.height < area) { best = id; area = r.width * r.height; } }); return best; }
+  function choose(id) { if (sel && $(sel)) $(sel).classList.remove('gxsel'); sel = id; if (id) $(id).classList.add('gxsel'); }
+  function edit() {
+    cfg.style.display = 'none'; releaseInputs();
+    var o = document.createElement('div'); o.id = 'edo'; var bar = document.createElement('div'); bar.id = 'edb'; bar.innerHTML = '<span>' + fa('دکمه رو بکش', 'Drag a button') + '</span><button data-a="+">＋</button><button data-a="-">－</button><button data-a="r">' + fa('پیش‌فرض', 'Reset') + '</button><button data-a="ok">' + fa('تمام', 'Done') + '</button>';
+    document.body.appendChild(o); document.body.appendChild(bar); var drag = false; ed = o;
+    o.onpointerdown = function (ev) { var id = pickAt(ev.clientX, ev.clientY); if (id) { choose(id); drag = true; o.setPointerCapture(ev.pointerId); } };
+    o.onpointermove = function (ev) { if (!drag || !sel) return; var h = item(sel); h.x = Math.max(.02, Math.min(.98, ev.clientX / innerWidth)); h.y = Math.max(.04, Math.min(.96, ev.clientY / innerHeight)); apply(); };
+    o.onpointerup = o.onpointercancel = function () { drag = false; };
+    bar.onclick = function (ev) { var a = ev.target.getAttribute('data-a'); if (!a) return; if (a === 'ok') { LS.set('os_hud', HUD); choose(null); o.remove(); bar.remove(); ed = null; } else if (a === 'r') { HUD = {}; LS.set('os_hud', HUD); apply(); } else if (sel) { var h = item(sel); h.s = Math.max(.6, Math.min(1.8, h.s + (a === '+' ? .1 : -.1))); apply(); } };
+  }
+  var cfg = document.createElement('div'); cfg.id = 'cfg'; document.body.appendChild(cfg);
+  function cfgDraw() {
+    cfg.innerHTML = '<div>' + fa('روشنایی', 'Brightness') + '</div><input id="cbr" type="range" min="0.5" max="2.2" step="0.05" value="' + VIEW.b + '"><div>' + [['auto', fa('خودکار', 'Auto')], ['day', fa('روز ☀️', 'Day')], ['night', fa('شب 🌙', 'Night')]].map(function (a) { return '<button data-t="' + a[0] + '" class="' + (VIEW.t === a[0] ? 'on' : '') + '">' + a[1] + '</button>'; }).join('') + '</div><div><button data-t="edit">' + fa('چیدن دکمه‌ها', 'Edit HUD') + '</button><button data-t="x">' + fa('بستن', 'Close') + '</button></div>';
+    $('cbr').oninput = function () { VIEW.b = +this.value; LS.set('os_view', VIEW); renderer.toneMappingExposure = baseExp * VIEW.b; };
+    [].forEach.call(cfg.querySelectorAll('[data-t]'), function (b) { b.onclick = function () { var t = b.getAttribute('data-t'); if (t === 'x') cfg.style.display = 'none'; else if (t === 'edit') edit(); else { VIEW.t = t; LS.set('os_view', VIEW); if (ROOM.R && PLAY) buildWorld(ROOM.R.map); cfgDraw(); } }; });
+  }
+  var bc = document.createElement('button'); bc.id = 'bCfg'; bc.textContent = '⚙️'; $('hud').appendChild(bc); bc.onclick = function () { if (cfg.style.display === 'block') { cfg.style.display = 'none'; return; } releaseInputs(); try { document.exitPointerLock && document.exitPointerLock(); } catch (e) { } cfgDraw(); cfg.style.display = 'block'; };
+  setInterval(function () { if (!PLAY) { cfg.style.display = 'none'; if (ed) { ed.remove(); ed = null; choose(null); var b = $('edb'); if (b) b.remove(); } } }, 500);
 })();
 
 if (!GL_OK || !window.supabase) noGL(); else { applyQuality(); show('main'); }
