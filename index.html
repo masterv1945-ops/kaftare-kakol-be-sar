@@ -2397,7 +2397,7 @@ label.pw .eye{bottom:12px!important;right:8px;width:36px;height:36px}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۳۵" title="نسخه ۳٫۳۵">۳.۳۵</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۳۵" title="نسخه ۳٫۳۵">۳.۳۵</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۳۶" title="نسخه ۳٫۳۶">۳.۳۶</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۳۶" title="نسخه ۳٫۳۶">۳.۳۶</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -3286,7 +3286,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۳.۳۵)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۳.۳۶)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -4181,7 +4181,7 @@ function gmPlay(g) {
     GM.cl = () => cancelAnimationFrame(raf);
     GM.tim = setInterval(poll, 600); poll(); frame();
   } else if (g === 'fps') {
-    const fr = document.createElement('iframe'); fr.src = 'fps.html?embed=1&v=335&u=' + encodeURIComponent(me?.id || '') + '&n=' + encodeURIComponent(nameOf(me?.id) || ''); fr.setAttribute('allow', 'autoplay; fullscreen'); fr.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#06080c';
+    const fr = document.createElement('iframe'); fr.src = 'fps.html?embed=1&v=336&u=' + encodeURIComponent(me?.id || '') + '&n=' + encodeURIComponent(nameOf(me?.id) || ''); fr.setAttribute('allow', 'autoplay; fullscreen'); fr.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#06080c';
     document.body.appendChild(fr);
     const onMsg = e => { const d = e.data; if (!d || d.kk !== 'fps' || e.source !== fr.contentWindow) return; if (d.exit) { gmStop(); openGames('games'); } else if (typeof d.score === 'number') gmReport('fps', Math.max(0, Math.min(2000, Math.floor(d.score))), true); };
     window.addEventListener('message', onMsg);
@@ -6925,7 +6925,9 @@ function removePeer(uid) {
 function opusLow(sdp) {
   try {
     const m = /a=rtpmap:(\d+) opus\/48000/i.exec(sdp); if (!m) return sdp;
-    const pt = m[1], extra = 'useinbandfec=1;usedtx=1;stereo=0;maxaveragebitrate=24000;maxplaybackrate=16000';
+    const pt = m[1]; /* 40 ms packets: half the header overhead on weak links */
+    sdp = sdp.replace(/a=ptime:\d+\r\n/g, '').replace(new RegExp('(a=rtpmap:' + pt + ' opus[^\\r\\n]*\\r\\n)', 'i'), '$1a=ptime:40\r\n');
+    const extra = 'useinbandfec=1;usedtx=1;stereo=0;maxaveragebitrate=24000;maxplaybackrate=16000';
     const re = new RegExp('(a=fmtp:' + pt + ' )([^\\r\\n]*)');
     if (re.test(sdp)) return sdp.replace(re, (_, a, b) => a + b.replace(/(useinbandfec|usedtx|stereo|maxaveragebitrate|maxplaybackrate)=[^;]*;?/g, '').replace(/;$/, '') + (b.trim() ? ';' : '') + extra);
     return sdp.replace(m[0], m[0] + '\r\na=fmtp:' + pt + ' ' + extra);
@@ -7138,6 +7140,9 @@ function startQuality() {
     let lvl = (worst >= .2 || rtt > 1.2) ? 3 : (worst >= .07 || rtt > .6) ? 2 : (worst >= .02 || rtt > .3) ? 1 : 0;
     if (c.kind === 'video' && aob && c.t0 && Date.now() - c.t0 > 15000) lvl = Math.max(lvl, aob < 60000 ? 3 : aob < 120000 ? 2 : 0);
     c.net = lvl; setCallStatusSuffix();
+    /* weak link: a longer receive buffer trades a little delay for unbroken voice */
+    const jt = lvl >= 2 ? 350 : lvl === 1 ? 180 : null;
+    for (const p of c.peers.values()) if (p.pc) p.pc.getReceivers().forEach(r => { if (r.track && r.track.kind === 'audio' && 'jitterBufferTarget' in r) { try { r.jitterBufferTarget = jt; } catch (_) {} } });
     const floorQ = c.kind === 'video' ? (c.peers.size >= 5 ? 2 : c.peers.size >= 3 ? 1 : 0) : 0;
     if (c.vq < floorQ) c.vq = floorQ;
     for (const p of c.peers.values()) {
