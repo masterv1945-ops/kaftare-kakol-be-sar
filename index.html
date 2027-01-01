@@ -2292,6 +2292,7 @@ label.pw .eye{bottom:12px!important;right:8px;width:36px;height:36px}
 /* lighter: no decorative infinite animations */
 .brand .logo,.logo,.pigeon,.gd-hero .pigeon,.pg-sheen,#main>.empty::before,#main>.empty::after,#auth::before,#auth::after,.av .dot,.av i.on{animation:none!important}
 </style>
+<style>html[data-wallc][data-wallc] #callui,html[data-wallc][data-wallc] #incoming .card{background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),var(--wallc) center/cover no-repeat!important}html[data-wallc] #incoming .card,html[data-wallc] #incoming .card small{color:#fff}html[data-wallc][data-wallc] #callui .tile.novid,html[data-wallc][data-wallc] #tiles.audio .tile{background:rgba(0,0,0,.28)!important}</style>
 </head>
 <body>
 
@@ -2397,7 +2398,7 @@ label.pw .eye{bottom:12px!important;right:8px;width:36px;height:36px}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۳۶" title="نسخه ۳٫۳۶">۳.۳۶</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۳۶" title="نسخه ۳٫۳۶">۳.۳۶</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۳۷" title="نسخه ۳٫۳۷">۳.۳۷</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۳۷" title="نسخه ۳٫۳۷">۳.۳۷</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -2898,6 +2899,8 @@ function applyUi() {
   const w = ui.wall;
   if (w) r.dataset.wall = '1'; else delete r.dataset.wall;
   { const sp = ui.splashBg; if (sp) { r.dataset.spl = '1'; r.style.setProperty('--spl', sp.startsWith('data:') ? 'url("' + sp + '")' : sp); } else { delete r.dataset.spl; r.style.removeProperty('--spl'); } }
+  const wc = ui.wallC;
+  if (wc) { r.dataset.wallc = '1'; r.style.setProperty('--wallc', wc.startsWith('data:') ? 'url("' + wc + '")' : wc); } else { delete r.dataset.wallc; r.style.removeProperty('--wallc'); }
   const wh = ui.wallH;
   if (wh) { r.dataset.wallh = '1'; r.style.setProperty('--wallh', wh.startsWith('data:') ? 'url("' + wh + '")' : wh); } else { delete r.dataset.wallh; r.style.removeProperty('--wallh'); }
   if (w) { const dm = ui.t && ui.t.dim ? ui.t.dim / 100 : 0; let wv = w.startsWith('data:') ? 'url("' + w + '")' : w; if (dm) wv = 'linear-gradient(rgba(0,0,0,' + dm + '),rgba(0,0,0,' + dm + ')),' + wv; r.style.setProperty('--wall', wv); r.style.setProperty('--wallsize', 'cover'); } else { r.style.removeProperty('--wall'); r.style.removeProperty('--wallsize'); }
@@ -3270,6 +3273,9 @@ function openSettings() {
     <div class="sec"><b>پس‌زمینه صفحه‌ی اصلی (لیست گفتگوها)</b>
       <div class="walls"><button type="button" data-wallh="" class="${ui.wallH ? '' : 'on'}">ساده</button>${irWalls('wallh')}<label class="up">عکس من<input type="file" id="wallHF" accept="image/*" hidden></label></div>
     </div>
+    <div class="sec"><b>پس‌زمینه‌ی تماس‌ها (همه‌ی تماس‌ها)</b>
+      <div class="walls">${WALLS.map(([v, t]) => `<button type="button" data-wallc="${esc(v)}" style="${v ? 'background:' + v : ''}" class="${(ui.wallC || '') === v ? 'on' : ''}">${t}</button>`).join('')}${(ui.iran && LANG !== 'en') ? irWallList().map(([v, t]) => `<button type="button" data-wallc="${esc(v)}" style="background:${esc(v)} center/cover" class="${(ui.wallC || '') === v ? 'on' : ''}"><span class="wl">${t}</span></button>`).join('') : ''}<label class="up">عکس من<input type="file" id="wallCF" accept="image/*" hidden></label></div>
+    </div>
     <div class="sec"><b>پس‌زمینه‌ی صفحه‌ی ورود (لودینگ کفتر)</b>
       <div class="walls"><button type="button" data-spl="" class="${ui.splashBg ? '' : 'on'}">پیش‌فرض</button>${irWallList().map(([v, t]) => `<button type="button" data-spl="${esc(v)}" style="background:${esc(v)} center/cover" class="${(ui.splashBg || '') === v ? 'on' : ''}"><span class="wl">${t}</span></button>`).join('')}<label class="up">عکس من<input type="file" id="splF" accept="image/*" hidden></label></div>
       <button type="button" id="splPrev" class="btn" style="margin-top:10px;width:100%">پیش‌نمایش</button>
@@ -3286,7 +3292,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۳.۳۶)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۳.۳۷)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -3321,6 +3327,7 @@ function openSettings() {
     if (t.dataset.th) { await saveSettings({ theme: t.dataset.th }); c.querySelectorAll('[data-th]').forEach(b => b.classList.toggle('on', b === t)); }
     if (t.dataset.ac) { ui.accent = t.dataset.ac === ACCENTS[0] ? '' : t.dataset.ac; saveUi(); c.querySelectorAll('[data-ac]').forEach(b => b.classList.toggle('on', b === t)); }
     if (t.dataset.spl !== undefined) { ui.splashBg = t.dataset.spl; saveUi(); c.querySelectorAll('[data-spl]').forEach(b => b.classList.toggle('on', b === t)); splash(1600); return; }
+    if (t.dataset.wallc !== undefined) { ui.wallC = t.dataset.wallc; saveUi(); c.querySelectorAll('[data-wallc]').forEach(b => b.classList.toggle('on', b === t)); toast('پس‌زمینه‌ی تماس عوض شد'); }
     if (t.dataset.wallh !== undefined) { ui.wallH = t.dataset.wallh; saveUi(); c.querySelectorAll('[data-wallh]').forEach(b => b.classList.toggle('on', b === t)); }
     if (t.dataset.wall !== undefined) { ui.wall = t.dataset.wall; saveUi(); c.querySelectorAll('[data-wall]').forEach(b => b.classList.toggle('on', b === t)); }
   };
@@ -3339,6 +3346,12 @@ function openSettings() {
     const rt = wallRatio($('#side'));
     const blob = await pickCrop(f, { ratio: rt, round: false, out: rt >= 1 ? 1400 : Math.round(1400 * rt), q: .8, title: 'بخش دلخواه عکس را برای صفحه‌ی اصلی انتخاب کنید' }); if (!blob) return;
     const r = new FileReader(); r.onload = () => { ui.wallH = r.result; saveUi(); toast('پس‌زمینه‌ی صفحه‌ی اصلی عوض شد'); }; r.readAsDataURL(blob);
+  };
+  $('#wallCF').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rt = wallRatio(null);
+    const blob = await pickCrop(f, { ratio: rt, round: false, out: rt >= 1 ? 1400 : Math.round(1400 * rt), q: .8, title: 'بخش دلخواه عکس را برای صفحه‌ی تماس انتخاب کنید' }); if (!blob) return;
+    const r = new FileReader(); r.onload = () => { ui.wallC = r.result; saveUi(); toast('پس‌زمینه‌ی تماس عوض شد'); }; r.readAsDataURL(blob);
   };
   $('#splF').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
@@ -4181,7 +4194,7 @@ function gmPlay(g) {
     GM.cl = () => cancelAnimationFrame(raf);
     GM.tim = setInterval(poll, 600); poll(); frame();
   } else if (g === 'fps') {
-    const fr = document.createElement('iframe'); fr.src = 'fps.html?embed=1&v=336&u=' + encodeURIComponent(me?.id || '') + '&n=' + encodeURIComponent(nameOf(me?.id) || ''); fr.setAttribute('allow', 'autoplay; fullscreen'); fr.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#06080c';
+    const fr = document.createElement('iframe'); fr.src = 'fps.html?embed=1&v=337&u=' + encodeURIComponent(me?.id || '') + '&n=' + encodeURIComponent(nameOf(me?.id) || ''); fr.setAttribute('allow', 'autoplay; fullscreen'); fr.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#06080c';
     document.body.appendChild(fr);
     const onMsg = e => { const d = e.data; if (!d || d.kk !== 'fps' || e.source !== fr.contentWindow) return; if (d.exit) { gmStop(); openGames('games'); } else if (typeof d.score === 'number') gmReport('fps', Math.max(0, Math.min(2000, Math.floor(d.score))), true); };
     window.addEventListener('message', onMsg);
