@@ -2294,6 +2294,33 @@ label.pw .eye{bottom:12px!important;right:8px;width:36px;height:36px}
 </style>
 <style>html[data-wallc][data-wallc] #callui,html[data-wallc][data-wallc] #incoming .card{background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),var(--wallc) center/cover no-repeat!important}html[data-wallc] #incoming .card,html[data-wallc] #incoming .card small{color:#fff}html[data-wallc][data-wallc] #callui .tile.novid,html[data-wallc][data-wallc] #tiles.audio .tile{background:rgba(0,0,0,.28)!important}</style>
 <style>.gmtabs{flex-wrap:wrap}.gmsub button{font-size:12px}.gmin{width:100%;box-sizing:border-box;margin:6px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line,#8884);background:var(--panel);color:var(--ink);font:inherit}.gmtile{position:relative}.gmfav{position:absolute;top:4px;inset-inline-end:8px;font-style:normal;font-size:20px;color:#e0a100;padding:4px}.gmgrid.gm3{grid-template-columns:repeat(3,minmax(0,1fr))}.gmtool{display:flex;flex-direction:column;gap:6px}.gmbtn{padding:10px 12px;border-radius:12px;border:1px solid var(--line,#8884);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}.gmout{font-size:26px;font-weight:700;text-align:center;min-height:40px;word-break:break-all}.gmkeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.gmrow{display:flex;gap:6px;margin:4px 0}.gmgrow{flex:1;text-align:start}</style>
+<style id="kk-look">
+/* ===== ظاهر ۳٫۴۰: عمق، نور و حرکت نرم؛ رنگ‌ها از قالب خود کاربر میان ===== */
+#side{background-image:radial-gradient(420px 260px at 100% 0,color-mix(in oklab,var(--accent) 16%,transparent),transparent 70%),radial-gradient(380px 300px at 0 100%,color-mix(in oklab,var(--accent) 10%,transparent),transparent 70%)}
+.side-h,.chat-h{box-shadow:0 6px 18px -12px rgba(0,0,0,.45);position:relative;z-index:2}
+.side-h::after,.chat-h::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.65;pointer-events:none}
+#list .row{margin:5px 8px;width:calc(100% - 16px);border-radius:18px;background:color-mix(in oklab,var(--panel) 82%,transparent);border:1px solid color-mix(in oklab,var(--line) 70%,transparent);box-shadow:0 2px 8px -4px rgba(0,0,0,.25);transition:transform .18s,box-shadow .18s,background .18s;animation:kkUp .35s ease both}
+#list .row:nth-child(2){animation-delay:.03s}#list .row:nth-child(3){animation-delay:.06s}#list .row:nth-child(4){animation-delay:.09s}#list .row:nth-child(n+5){animation-delay:.12s}
+@media (hover:hover){#list .row:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px color-mix(in oklab,var(--accent) 60%,#000)}}
+#list .row.on{background:color-mix(in oklab,var(--accent) 16%,var(--panel));border-color:color-mix(in oklab,var(--accent) 55%,transparent)}
+#list .row.on::before{display:none}
+#list .row .av{box-shadow:0 0 0 2px var(--panel),0 0 0 4px color-mix(in oklab,var(--accent) 55%,transparent)}
+.badge:not(.mute){background:linear-gradient(135deg,var(--accent),color-mix(in oklab,var(--accent) 60%,#a855f7));box-shadow:0 3px 10px -2px var(--accent)}
+.m{box-shadow:0 2px 10px -5px rgba(0,0,0,.4)}
+.m.mine{background-image:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%)}
+.composer{margin:0 8px 8px;border:1px solid var(--line);border-radius:26px;box-shadow:0 10px 26px -14px rgba(0,0,0,.5)}
+.composer .ib.send{box-shadow:0 6px 16px -6px var(--accent)}
+.btn:not(.ghost){background-image:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,0) 60%)}
+.card{box-shadow:0 18px 44px -20px rgba(0,0,0,.45)}
+[id^="nv"] .ni{transition:transform .2s,filter .2s}
+[id^="nv"]:active .ni{transform:translateY(-3px) scale(1.15)}
+[id^="nv"].on .ni{transform:translateY(-2px);filter:drop-shadow(0 4px 6px color-mix(in oklab,var(--accent) 70%,transparent))}
+.gmtile{box-shadow:0 10px 22px -14px rgba(0,0,0,.5);background-image:linear-gradient(160deg,color-mix(in oklab,var(--accent) 16%,transparent),transparent 60%);transition:transform .18s}
+.gmtile:active{transform:scale(.96)}
+.gmtile .gme{filter:drop-shadow(0 5px 6px rgba(0,0,0,.3))}
+@keyframes kkUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#list .row{animation:none;transition:none}}
+</style>
 </head>
 <body>
 
@@ -2399,7 +2426,7 @@ label.pw .eye{bottom:12px!important;right:8px;width:36px;height:36px}
     <div id="list"><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div><div class="row sk"><span class="av"></span><div class="rm"><b></b><small></small></div></div></div>
     <div class="side-f"><button class="btn ghost block" id="newGroup" type="button"></button></div>
     <button type="button" id="fabNew" aria-label="جدید"></button>
-    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۳۹" title="نسخه ۳٫۳۹">۳.۳۹</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۳۹" title="نسخه ۳٫۳۹">۳.۳۹</i></button></nav>
+    <nav id="tgNav" aria-label="ناوبری"><button type="button" id="nvChats" class="on"><span class="ni"></span><span class="nl">گفتگوها</span><i class="nb" id="nvBadge" hidden></i></button><button type="button" id="nvUsers"><span class="ni"></span><span class="nl">افراد</span></button><button type="button" id="nvMkt"><span class="ni"></span><span class="nl">بازار</span></button><button type="button" id="nvAi"><span class="ni"></span><span class="nl">هوش مصنوعی</span></button><button type="button" id="nvSet"><span class="ni"></span><span class="nl">تنظیمات</span></button><button type="button" id="nvGm"><span class="ni"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18.5" cy="14" r=".6"/></svg></span><span class="nl">مینی‌اپ</span></button><button type="button" id="nvMe"><span class="ni"></span><span class="nl">پروفایل</span><i class="nver" aria-label="نسخه ۳٫۴۰" title="نسخه ۳٫۴۰">۳.۴۰</i></button><button type="button" id="nvCal"><span class="ni"></span><span class="nl">تقویم</span><i class="nver" aria-label="نسخه ۳٫۴۰" title="نسخه ۳٫۴۰">۳.۴۰</i></button></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -3293,7 +3320,7 @@ function openSettings() {
       <label class="f">تماس گروهی<select id="sGrp">${[['auto', 'خودکار (پیشنهادی)'], ['direct', 'فقط مستقیم'], ['lk', 'فقط LiveKit'], ['relay', 'فقط سرور (نت فیلترشده)']].map(o => `<option value="${o[0]}"${grpMode() === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">«خودکار»: مستقیم، اگر نفرات زیاد شد یا وصل نشد LiveKit و بعد سرور. «فقط مستقیم»: بدون LiveKit. «فقط LiveKit»: از همان اول با سرور LiveKit. «فقط سرور»: صدا از سرور برنامه (برای نت فیلترشده). اگر اعضا گزینه‌های متفاوت داشته باشند هم همه به هم وصل می‌شوند.</p>
       ${sw('sMirror', 'تصویر خودم در تماس آینه‌ای دیده شود (دوربین جلو)', mirrorPref())}
-      ${sw('sVer', 'نمایش نشان نسخه (۳.۳۹)', !hideVer())}
+      ${sw('sVer', 'نمایش نشان نسخه (۳.۴۰)', !hideVer())}
       ${sw('sApx', 'آخرین بازدید تقریبی (متقابل)', !!(profiles[me.id] && profiles[me.id].seen_approx))}
       <p class="sub" style="font-size:11.5px;margin:-2px 0 6px">با روشن بودنش دیگران فقط «اخیراً / این هفته / این ماه» می‌بینند؛ شما هم زمان دقیق آنلاین‌بودن دیگران را نمی‌بینید.</p>
       ${sw('sRead', 'نمایش تیک خوانده‌شدن', settings.read_receipts)}
@@ -4291,7 +4318,7 @@ function gmPlay(g) {
     GM.cl = () => cancelAnimationFrame(raf);
     GM.tim = setInterval(poll, 600); poll(); frame();
   } else if (g === 'fps') {
-    const fr = document.createElement('iframe'); fr.src = 'fps.html?embed=1&v=339&u=' + encodeURIComponent(me?.id || '') + '&n=' + encodeURIComponent(nameOf(me?.id) || ''); fr.setAttribute('allow', 'autoplay; fullscreen'); fr.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#06080c';
+    const fr = document.createElement('iframe'); fr.src = 'fps.html?embed=1&v=340&u=' + encodeURIComponent(me?.id || '') + '&n=' + encodeURIComponent(nameOf(me?.id) || ''); fr.setAttribute('allow', 'autoplay; fullscreen'); fr.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#06080c';
     document.body.appendChild(fr);
     const onMsg = e => { const d = e.data; if (!d || d.kk !== 'fps' || e.source !== fr.contentWindow) return; if (d.exit) { gmStop(); openGames('games'); } else if (typeof d.score === 'number') gmReport('fps', Math.max(0, Math.min(2000, Math.floor(d.score))), true); };
     window.addEventListener('message', onMsg);
